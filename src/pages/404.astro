@@ -1,0 +1,35 @@
+---
+/** Page 404 utile : renvoie vers les trois activités. Jamais indexée. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ActivityCard from '@/components/ui/ActivityCard.astro';
+import { site } from '@/config/site';
+---
+
+<BaseLayout
+  title="Page introuvable"
+  description="Cette page n’existe pas ou a été déplacée. Retrouvez nos trois univers : Bloc Nomade, Masterclass et Shop."
+  noindex
+  breadcrumbs={[{ name: 'Page introuvable' }]}
+>
+  <section class="container-site pt-10 pb-8 md:pt-16">
+    <p class="eyebrow">Erreur 404</p>
+    <h1 class="text-title mt-6 max-w-3xl">Cette page s’est évaporée.</h1>
+    <p class="text-lead text-ink-muted mt-6 max-w-prose">
+      Elle n’existe pas ou a été déplacée. Reprenez par l’un de nos univers, ou
+      <a href="/" class="text-ink underline underline-offset-4">
+        revenez à l’accueil
+      </a>
+      .
+    </p>
+  </section>
+  <section aria-labelledby="univers" class="container-site mt-12">
+    <h2 id="univers" class="sr-only">
+      Nos univers
+    </h2>
+    <div class="grid gap-12 md:grid-cols-3 md:gap-8">
+      {site.activities.map((a, i) => (
+        <ActivityCard activity={a} index={i} compact />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

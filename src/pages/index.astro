@@ -1,0 +1,50 @@
+---
+/**
+ * Accueil : proposition de valeur + trois portes vers les activités.
+ * Pas de carrousel. Phase 4 : atelier à venir et sélection de produits.
+ *
+ * Textes de travail tirés du cahier des charges, à valider par le client.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ActivityCard from '@/components/ui/ActivityCard.astro';
+import { site } from '@/config/site';
+import { organizationSchema, websiteSchema } from '@/lib/seo';
+
+const base = Astro.site ?? new URL(Astro.url.origin);
+---
+
+<BaseLayout
+  title={`${site.name} · Café de spécialité, coffee shop mobile et ateliers café`}
+  rawTitle
+  description={site.description}
+  schema={[organizationSchema(base), websiteSchema(base)]}
+>
+  <section class="container-site pt-16 pb-20 md:pt-28 md:pb-32">
+    <p class="eyebrow">{site.tagline}</p>
+    <h1 class="text-display mt-8 max-w-5xl">
+      Le café de spécialité, <em class="text-accent">du grain au geste.</em>
+    </h1>
+    <div class="mt-10 grid gap-8 md:mt-14 md:grid-cols-12">
+      <p class="text-lead text-ink-muted md:col-span-6 md:col-start-7">
+        Une sélection de cafés et de matériel, un coffee shop mobile qui se déplace jusqu’à vous, et
+        des ateliers pour apprendre les gestes. Trois façons de vivre le café, une même exigence.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="activites" class="container-site">
+    <div class="border-line flex items-baseline justify-between border-t pt-6">
+      <h2 id="activites" class="eyebrow font-sans">
+        Nos univers
+      </h2>
+      <p class="text-ink-muted text-xs tracking-wide" aria-hidden="true">
+        {String(site.activities.length).padStart(2, '0')}
+      </p>
+    </div>
+    <div class="mt-10 grid gap-16 md:mt-14 md:grid-cols-3 md:gap-8 lg:gap-12">
+      {site.activities.map((a, i) => (
+        <ActivityCard activity={a} index={i} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

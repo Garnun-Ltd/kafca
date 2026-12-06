@@ -1,0 +1,64 @@
+---
+/**
+ * Porte d'entrée vers une activité. Toute la carte est cliquable
+ * (un seul lien, accessible : le nom de l'activité en est l'intitulé).
+ */
+import Placeholder from './Placeholder.astro';
+import type { Activity } from '@/config/site';
+
+interface Props {
+  activity: Activity;
+  index: number;
+  /** Niveau du titre selon la page qui l'accueille. */
+  headingLevel?: 2 | 3;
+  compact?: boolean;
+}
+
+const { activity, index, headingLevel = 3, compact = false } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const number = String(index + 1).padStart(2, '0');
+---
+
+<article class:list={['group relative flex flex-col', activity.id === 'bloc' && 'theme-bloc']}>
+  <div class="overflow-hidden">
+    <Placeholder
+      ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[4/5]'}
+      class="transition-transform duration-[1200ms] ease-(--ease-soft) group-hover:scale-[1.03]"
+    />
+  </div>
+
+  <div class="mt-6 flex items-baseline gap-4">
+    <span class="font-display text-accent text-lg italic" aria-hidden="true">
+      {number}
+    </span>
+    <span class="eyebrow">{activity.tagline}</span>
+  </div>
+
+  <Heading
+    class:list={[
+      'font-display mt-3 leading-none',
+      compact ? 'text-3xl' : 'text-[2.5rem] md:text-5xl',
+    ]}
+  >
+    <a href={activity.href} class="after:absolute after:inset-0 focus-visible:outline-none">
+      {activity.name}
+    </a>
+  </Heading>
+
+  {!compact && (
+    <p class="text-ink-muted mt-4 max-w-sm text-[0.95rem] leading-relaxed">{activity.summary}</p>
+  )}
+
+  <p class="mt-6 flex items-center gap-3 text-sm font-medium" aria-hidden="true">
+    <span class="link-underline">{activity.cta}</span>
+    <span class="transition-transform duration-500 ease-(--ease-soft) group-hover:translate-x-1.5">
+      →
+    </span>
+  </p>
+
+  <!-- Focus clavier visible sur toute la carte. -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute -inset-2 hidden outline-2 outline-offset-0 outline-(--color-focus) group-has-[a:focus-visible]:block"
+  ></span>
+</article>

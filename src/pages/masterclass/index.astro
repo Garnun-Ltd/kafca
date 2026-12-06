@@ -1,0 +1,23 @@
+---
+/**
+ * MASTERCLASS — page d'attente (phase 0). Contenu complet en phase 2 :
+ * collection `masterclass`, fiches atelier, liens Luma.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import ComingSoon from '@/components/ui/ComingSoon.astro';
+---
+
+<BaseLayout
+  title="Masterclass, ateliers café de spécialité"
+  description="Les masterclasses KAFCA : ateliers slow coffee (V60, Chemex) et espresso pour découvrir le café de spécialité et maîtriser les gestes essentiels."
+  breadcrumbs={[{ name: 'Masterclass' }]}
+>
+  <SectionIntro
+    eyebrow="Ateliers café"
+    title="Masterclass, apprendre les gestes du café"
+    lead="Des ateliers pour découvrir le café de spécialité, les méthodes d’extraction et les gestes essentiels : slow coffee avec V60 et Chemex, ou espresso à la maison."
+  >
+    <ComingSoon phase="phase 2" />
+  </SectionIntro>
+</BaseLayout>

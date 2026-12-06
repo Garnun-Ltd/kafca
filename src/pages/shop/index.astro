@@ -1,0 +1,23 @@
+---
+/**
+ * SHOP — page d'attente (phase 0). Contenu complet en phase 3 :
+ * catalogue Shopify (API Storefront), collections, fiches, panier.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import ComingSoon from '@/components/ui/ComingSoon.astro';
+---
+
+<BaseLayout
+  title="Shop, café de spécialité et matériel en ligne"
+  description="La boutique KAFCA : cafés de spécialité en grains et moulus, matériel d’extraction douce, équipement et kits V60 et Chemex."
+  breadcrumbs={[{ name: 'Shop' }]}
+>
+  <SectionIntro
+    eyebrow="Cafés & matériel"
+    title="Le shop, cafés de spécialité et matériel"
+    lead="Une sélection de cafés de spécialité et le matériel pour les préparer : extraction douce, équipement et kits pour bien commencer."
+  >
+    <ComingSoon phase="phase 3" />
+  </SectionIntro>
+</BaseLayout>

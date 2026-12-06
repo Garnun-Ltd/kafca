@@ -1,0 +1,11 @@
+---
+/** Mention d'une section en cours de construction. */
+interface Props {
+  phase: string;
+}
+const { phase } = Astro.props;
+---
+
+<p class="border-line text-ink-muted mt-10 border-l-2 pl-4 text-sm">
+  Section en cours de construction ({phase}). Le contenu détaillé arrive prochainement.
+</p>
