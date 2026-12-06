@@ -20,7 +20,8 @@
  *    date visible (<time datetime>) et lien de réservation présent ;
  *  - fiche atelier : un lien Luma ou la mention « Dates à venir » ;
  *  - liens target="_blank" avec rel="noopener" ;
- *  - fiches d'exemple (data-draft) en noindex et hors sitemap ;
+ *  - fiches d'exemple (data-draft) et pages à compléter (data-incomplete)
+ *    en noindex et hors sitemap ;
  *  - site indexable : aucune page noindex dans le sitemap ;
  *  - Product (avec Offer complètes, prix affichés) sur chaque fiche produit
  *    et seulement là.
@@ -250,7 +251,13 @@ for (const file of files) {
   // --- Sitemap : pas de page non indexable ---------------------------------------------
   const isDraft = Boolean(root.querySelector('[data-draft]'));
   if (isDraft && !robots.includes('noindex')) err(route, 'fiche d’exemple sans noindex');
-  if ((isDraft || (homeIndexable && robots.includes('noindex'))) && sitemapPaths.has(route))
+  const isIncomplete = Boolean(root.querySelector('[data-incomplete]'));
+  if (isIncomplete && !robots.includes('noindex'))
+    err(route, 'page à compléter (TODO client) sans noindex');
+  if (
+    (isDraft || isIncomplete || (homeIndexable && robots.includes('noindex'))) &&
+    sitemapPaths.has(route)
+  )
     err(route, 'page non indexable listée dans le sitemap');
 
   // --- Formulaires : chaque champ a un libellé -------------------------------------

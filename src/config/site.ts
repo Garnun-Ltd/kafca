@@ -119,10 +119,10 @@ export const site = {
   /** Liens secondaires du pied de page. */
   footerNav: [
     { label: 'Guides', href: '/guides/', ready: false },
-    { label: 'Mentions légales', href: '/mentions-legales/', ready: false },
-    { label: 'Confidentialité', href: '/confidentialite/', ready: false },
-    { label: 'CGV', href: '/cgv/', ready: false },
-    { label: 'Cookies', href: '/cookies/', ready: false },
+    { label: 'Mentions légales', href: '/mentions-legales/', ready: true },
+    { label: 'Confidentialité', href: '/confidentialite/', ready: true },
+    { label: 'CGV', href: '/cgv/', ready: true },
+    { label: 'Cookies', href: '/cookies/', ready: true },
   ] satisfies NavItem[],
 
   /**

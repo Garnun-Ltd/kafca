@@ -164,6 +164,65 @@
   }
 }
 
+/* Texte long issu du Markdown (pages légales, guides, à propos). */
+@layer components {
+  .prose-kafca {
+    @apply max-w-prose leading-relaxed text-ink;
+  }
+  .prose-kafca > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-kafca h2 {
+    @apply text-subtitle mt-16 mb-6;
+  }
+  .prose-kafca h3 {
+    @apply mt-10 mb-4 text-2xl;
+  }
+  .prose-kafca h2 + *,
+  .prose-kafca h3 + * {
+    margin-top: 0;
+  }
+  .prose-kafca ul,
+  .prose-kafca ol {
+    @apply space-y-2 pl-5;
+  }
+  .prose-kafca ul {
+    list-style: '–  ';
+  }
+  .prose-kafca ol {
+    @apply list-decimal;
+  }
+  .prose-kafca li::marker {
+    @apply text-ink-muted;
+  }
+  .prose-kafca a {
+    @apply underline decoration-(--color-ink-muted) decoration-1 underline-offset-4 transition-colors duration-500;
+  }
+  .prose-kafca a:hover {
+    @apply decoration-ink;
+  }
+  .prose-kafca strong {
+    font-weight: 560;
+  }
+  .prose-kafca table {
+    @apply w-full border-collapse text-sm;
+  }
+  .prose-kafca th,
+  .prose-kafca td {
+    @apply border-line border-b py-3 pr-4 text-left align-top;
+  }
+  .prose-kafca th {
+    @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
+  }
+  .prose-kafca code {
+    @apply bg-washi px-1 text-[0.9em];
+  }
+  /* Blocs « À compléter » : visibles tant que le client n'a pas fourni le texte. */
+  .prose-kafca blockquote {
+    @apply border-accent bg-washi text-ink-muted border-l-2 px-5 py-4 text-sm;
+  }
+}
+
 /* Lien d'évitement pour la navigation au clavier. */
 .skip-link {
   @apply absolute left-4 top-4 z-50 -translate-y-24 bg-ink px-4 py-2 text-sm text-paper;

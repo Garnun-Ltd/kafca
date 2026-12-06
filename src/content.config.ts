@@ -116,4 +116,25 @@ const masterclass = defineCollection({
   }),
 });
 
-export const collections = { bloc, masterclass };
+/**
+ * Pages légales : gabarits à compléter par le client.
+ * Tant que `complete` n'est pas vrai, la page est affichée avec ses blocs
+ * « à compléter », en noindex et hors sitemap.
+ */
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    order: z.number().int(),
+    /** Libellé du pied de page et du fil d'Ariane. */
+    label: z.string(),
+    seoTitle: z.string().max(52),
+    description: z.string().min(70).max(160),
+    title: z.string(),
+    /** Date de dernière mise à jour validée (AAAA-MM-JJ). */
+    updated: z.iso.date().nullable().default(null),
+    /** Le client a fourni et validé tout le texte. */
+    complete: z.boolean().default(false),
+  }),
+});
+
+export const collections = { bloc, masterclass, legal };

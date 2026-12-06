@@ -25,13 +25,34 @@ const SITE_URL = (
 const INDEXABLE = process.env.CONTEXT === 'production' && process.env.SITE_INDEXABLE === 'true';
 
 /**
- * Fiches d'exemple (draft: true) : construites hors production pour la
- * recette, toujours en noindex, donc exclues du sitemap.
+ * Chemins des entrées d'une collection dont le front matter correspond (ou
+ * ne correspond pas) à un motif. Sert à exclure du sitemap les pages en
+ * noindex : fiches d'exemple, pages légales et guides pas encore validés.
+ * @param {string} dir dossier de la collection
+ * @param {RegExp} frontmatter motif cherché dans le fichier
+ * @param {boolean} matches true : garder les fichiers qui contiennent le motif
+ * @param {(id: string) => string} toPath id → chemin de la page
  */
-const draftMasterclassPaths = readdirSync('src/content/masterclass')
-  .filter((f) => /\.mdx?$/.test(f))
-  .filter((f) => /^draft:\s*true\s*$/m.test(readFileSync(`src/content/masterclass/${f}`, 'utf8')))
-  .map((f) => new RegExp(`^/masterclass/${f.replace(/\.mdx?$/, '')}/$`));
+function pagesWhere(dir, frontmatter, matches, toPath) {
+  return readdirSync(dir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .filter((f) => frontmatter.test(readFileSync(`${dir}/${f}`, 'utf8')) === matches)
+    .map((f) => new RegExp(`^${toPath(f.replace(/\.mdx?$/, ''))}$`));
+}
+
+/** Fiches d'exemple (draft: true) : construites hors production, toujours en noindex. */
+const draftMasterclassPaths = pagesWhere(
+  'src/content/masterclass',
+  /^draft:\s*true\s*$/m,
+  true,
+  (id) => `/masterclass/${id}/`,
+);
+
+/** Pages légales et guides tant que le client ne les a pas validés : noindex. */
+const incompletePaths = [
+  ...pagesWhere('src/content/legal', /^complete:\s*true\s*$/m, false, (id) => `/${id}/`),
+  ...pagesWhere('src/content/guides', /^relu:\s*true\s*$/m, false, (id) => `/guides/${id}/`),
+];
 
 /** Pages jamais indexées, même en production (panier, confirmations). */
 /**
@@ -49,6 +70,7 @@ const NOINDEX_PATHS = [
   /\/merci\/$/,
   /^\/panier\/$/,
   ...draftMasterclassPaths,
+  ...incompletePaths,
   ...fixturePaths,
 ];
 

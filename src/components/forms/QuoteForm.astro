@@ -210,8 +210,11 @@ const error = 'mt-2 text-sm text-error empty:hidden';
       />
       <label for="consentement" class="text-ink-muted max-w-prose text-sm leading-relaxed">
         J’accepte que {site.name} utilise les informations saisies pour traiter ma demande de devis
-        et me recontacter. <span class="text-ink">(obligatoire)</span>
-        <!-- TODO(client) : lien vers /confidentialite/ dès que la page existe (phase 4). -->
+        et me recontacter (
+        <a href="/confidentialite/" class="link-underline text-ink">
+          politique de confidentialité
+        </a>
+        ). <span class="text-ink">(obligatoire)</span>
       </label>
     </div>
     <p id="err-consentement" data-error="consentement" class={error}></p>
