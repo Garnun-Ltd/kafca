@@ -1,0 +1,53 @@
+---
+/**
+ * Index des guides et recettes. Non indexé tant qu'aucun guide n'est relu
+ * par le client (exclusion du sitemap dans astro.config.mjs).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
+import GuideCard from '@/components/guides/GuideCard.astro';
+import { site } from '@/config/site';
+import { getGuides } from '@/lib/guides';
+
+const guides = await getGuides();
+const anyReviewed = guides.some((g) => g.data.relu);
+---
+
+<BaseLayout
+  title="Guides et recettes café"
+  description="Guides et recettes pour préparer un café de spécialité chez soi : V60, Chemex, réglage de la mouture. Les bons gestes, pas à pas."
+  noindex={!anyReviewed}
+  image={site.ogImages.guides}
+  breadcrumbs={[{ name: 'Guides' }]}
+>
+  {!anyReviewed && <IncompleteBanner label="Guides en cours de relecture · page non indexée" />}
+
+  <SectionIntro
+    eyebrow="Guides · Recettes et méthodes"
+    title="Les guides,"
+    titleItalic="du grain à la tasse."
+    lead="Des recettes et des repères pour préparer un café de spécialité chez soi : méthodes douces, ratios, mouture. Chaque guide renvoie vers l’atelier et le matériel correspondants."
+    photo="v60"
+  />
+
+  <section aria-labelledby="liste-guides" class="container-site pb-section">
+    <h2 id="liste-guides" class="sr-only">
+      Tous les guides
+    </h2>
+    <ul class="grid gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.map((g) => (
+        <li>
+          <GuideCard guide={g} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Bandeau décoratif qui dérive au défilement -->
+  <div aria-hidden="true" class="overflow-clip pb-section">
+    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none whitespace-nowrap italic">
+      ratio · mouture · température · temps · ratio · mouture · température · temps
+    </p>
+  </div>
+</BaseLayout>

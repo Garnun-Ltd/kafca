@@ -1,0 +1,40 @@
+---
+/**
+ * Photo éditoriale (src/data/photos.ts), en AVIF et WebP avec dimensions
+ * explicites. Chargement différé par défaut ; `eager` pour une image au-dessus
+ * de la ligne de flottaison (priorité haute, candidate au LCP).
+ */
+import { Picture } from 'astro:assets';
+import { photos, type PhotoKey } from '@/data/photos';
+
+interface Props {
+  photo: PhotoKey;
+  /** Ratio en classes Tailwind, ex. "aspect-[3/4]". */
+  ratioClass: string;
+  /** Attribut sizes : largeur affichée selon l'écran. */
+  sizes: string;
+  eager?: boolean;
+  /** Texte alternatif propre à la page (sinon celui du registre). */
+  alt?: string;
+  class?: string;
+}
+
+const { photo, ratioClass, sizes, eager = false, alt, class: className } = Astro.props;
+const { src, alt: defaultAlt } = photos[photo];
+const widths = [400, 640, 960, 1280].filter((w) => w <= src.width);
+if (!widths.includes(src.width) && src.width < 1280) widths.push(src.width);
+---
+
+<div class:list={['bg-placeholder relative overflow-hidden', ratioClass, className]}>
+  <Picture
+    src={src}
+    alt={alt ?? defaultAlt}
+    formats={['avif', 'webp']}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding={eager ? 'sync' : 'async'}
+    class="absolute inset-0 size-full object-cover"
+  />
+</div>

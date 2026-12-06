@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------
+# KAFCA — configuration Netlify
+# Site Netlify DÉDIÉ. Ne jamais réutiliser ni modifier le projet BLOC PASS.
+# ---------------------------------------------------------------------------
+
+[build]
+  command = "npm run build && npm run audit:seo"
+  publish = "dist"
+
+# Fonctions serveur : devis (/api/devis), panier (/api/panier), prix à jour
+# (/api/produit), webhook Shopify → rebuild (/api/shopify/webhook).
+[functions]
+  directory = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22.23.5"
+
+# Prévisualisations et branches : jamais indexables (le verrou est aussi
+# appliqué dans le code via CONTEXT ; on le force ici par sécurité).
+[context.deploy-preview.environment]
+  SITE_INDEXABLE = "false"
+
+[context.branch-deploy.environment]
+  SITE_INDEXABLE = "false"
+
+# HTTPS forcé : Netlify redirige automatiquement http → https dès que le
+# certificat est actif (Domain management > HTTPS). Les redirections 301
+# éditoriales sont dans public/_redirects.
+
+# --- En-têtes de sécurité -------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Shopify : images servies par cdn.shopify.com ; l'API Storefront est
+    # appelée par les fonctions Netlify (connect-src 'self'), et le départ
+    # vers le checkout est une navigation (non soumise à form-action).
+    # À élargir lors du choix de l'outil de mesure d'audience.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
+# --- Cache ----------------------------------------------------------------
+# Fichiers à empreinte (hash) : cache long et immuable.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

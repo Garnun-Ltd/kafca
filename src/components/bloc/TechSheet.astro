@@ -1,0 +1,43 @@
+---
+/**
+ * Fiche technique du module, alimentée par src/data/bloc-specs.ts.
+ * N'affiche jamais un champ non confirmé (valeur null).
+ */
+import { blocSpecs, confirmedSpecs } from '@/data/bloc-specs';
+
+const specs = confirmedSpecs();
+const pending = blocSpecs.specs.length - specs.length;
+---
+
+<section aria-labelledby="fiche-technique" class="container-site pt-section">
+  <div class="grid gap-12 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="eyebrow reveal">Le module</p>
+      <h2 id="fiche-technique" class="text-subtitle reveal mt-5">
+        Fiche
+        <br />
+        <em>technique.</em>
+      </h2>
+    </div>
+    <div class="md:col-span-6 md:col-start-7">
+      {specs.length > 0 && (
+        <dl class="border-line border-t">
+          {specs.map((s) => (
+            <div class="border-line reveal grid grid-cols-[9rem_1fr] gap-6 border-b py-4">
+              <dt class="eyebrow pt-1">{s.label}</dt>
+              <dd class="font-display text-xl">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {pending > 0 && (
+        <p class="text-ink-muted reveal border-line mt-6 border-l-2 pl-4 text-sm leading-relaxed">
+          {specs.length === 0
+            ? 'La fiche technique détaillée du module (équipements, eau, électricité, dimensions, installation) est en cours de finalisation.'
+            : 'Les autres caractéristiques du module sont en cours de finalisation.'}{' '}
+          Une question technique ? Précisez-la dans votre demande de devis.
+        </p>
+      )}
+    </div>
+  </div>
+</section>

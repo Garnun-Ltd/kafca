@@ -1,0 +1,34 @@
+---
+/** Grille des ateliers (index et « autres ateliers » sur une fiche). */
+import AtelierCard from './AtelierCard.astro';
+import { getAteliers } from '@/lib/masterclass';
+
+interface Props {
+  exclude?: string;
+  eyebrow: string;
+  title: string;
+  titleItalic: string;
+}
+
+const { exclude, eyebrow, title, titleItalic } = Astro.props;
+// Les fiches d'exemple (draft) ne figurent jamais dans les grilles.
+const ateliers = (await getAteliers()).filter((a) => a.id !== exclude && !a.data.draft);
+---
+
+{ateliers.length > 0 && (
+  <section aria-labelledby="ateliers" class="container-site pt-section">
+    <p class="eyebrow reveal">{eyebrow}</p>
+    <h2 id="ateliers" class="text-title reveal mt-6">
+      {title}
+      <br />
+      <em>{titleItalic}</em>
+    </h2>
+    <ul class="mt-14 grid gap-16 sm:grid-cols-2 md:mt-20 md:gap-10 lg:grid-cols-3">
+      {ateliers.map((a, i) => (
+        <li>
+          <AtelierCard atelier={a} index={i} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

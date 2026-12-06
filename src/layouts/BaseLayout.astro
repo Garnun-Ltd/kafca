@@ -1,0 +1,69 @@
+---
+/**
+ * Mise en page commune à tout le site.
+ * - Balises SEO (composant Seo) sur chaque page.
+ * - Fil d'Ariane visible + JSON-LD sur toutes les pages sauf l'accueil.
+ * - Thème « bloc » : BLOC NOMADE garde son identité sous l'en-tête KAFCA.
+ */
+import '@/styles/global.css';
+import Seo, { type SeoProps } from '@/components/seo/Seo.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import Breadcrumb from '@/components/seo/Breadcrumb.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import ScrollMarker from '@/components/layout/ScrollMarker.astro';
+import CartDrawer from '@/components/shop/CartDrawer.astro';
+import { getCatalog, shopIsOpen } from '@/lib/shop';
+import { site } from '@/config/site';
+import type { Crumb } from '@/lib/seo';
+import type { Thing, WithContext } from 'schema-dts';
+// Polices critiques (sous-ensemble latin) préchargées pour l'affichage du h1.
+import displayFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+interface Props extends SeoProps {
+  /** Miettes après l'accueil. Obligatoire hors accueil. */
+  breadcrumbs?: Crumb[];
+  /** Données structurées propres à la page. */
+  schema?: WithContext<Thing>[];
+  theme?: 'default' | 'bloc';
+}
+
+const { breadcrumbs, schema = [], theme = 'default', ...seo } = Astro.props;
+const withCart = shopIsOpen(await getCatalog());
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <Seo {...seo} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {schema.map((s) => (
+      <JsonLd schema={s} />
+    ))}
+  </head>
+  <body class:list={['flex min-h-dvh flex-col', theme === 'bloc' && 'theme-bloc']}>
+    <a href="#contenu" class="skip-link">
+      Aller au contenu
+    </a>
+    <Header />
+    {breadcrumbs && (
+      <div class="container-site pt-8">
+        <Breadcrumb items={breadcrumbs} />
+      </div>
+    )}
+    <main id="contenu" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <ScrollMarker />
+    {withCart && <CartDrawer />}
+  </body>
+</html>

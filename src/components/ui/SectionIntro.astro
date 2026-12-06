@@ -1,0 +1,68 @@
+---
+/**
+ * En-tête de page de section : sur-titre, h1, chapeau, visuel.
+ * Le h1 émerge de la brume, le visuel se dévoile en rideau.
+ */
+import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
+import SplitText from './SplitText.astro';
+import type { PhotoKey } from '@/data/photos';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** Seconde ligne du titre, en italique. */
+  titleItalic?: string;
+  lead: string;
+  /** Texte alternatif prévu pour le futur visuel (relecture client). */
+  visualAlt?: string;
+  /** Photo fournie par le client ; sinon bloc gris. */
+  photo?: PhotoKey | undefined;
+}
+
+const { eyebrow, title, titleItalic, lead, visualAlt, photo } = Astro.props;
+---
+
+<section class="container-site pt-12 pb-16 md:pt-20 md:pb-24">
+  <div class="grid gap-14 md:grid-cols-12 md:items-end">
+    <div class="md:col-span-7">
+      <slot name="before" />
+      <p class="eyebrow anim-fade">{eyebrow}</p>
+      <h1 class="text-title mt-8">
+        <span class="block">
+          <SplitText text={title} pieceClass="anim-word" />
+        </span>
+        {titleItalic && (
+          <span class="block">
+            <em class="anim-ink-line" style={{ '--line-delay': '1100ms' }}>
+              <SplitText
+                text={titleItalic}
+                pieceClass="anim-word"
+                offset={title.split(' ').length}
+              />
+            </em>
+          </span>
+        )}
+      </h1>
+      <p
+        class="text-lead text-ink-muted anim-fade mt-10 max-w-prose"
+        style={{ '--delay': '600ms' }}
+      >
+        {lead}
+      </p>
+      <slot />
+    </div>
+    <div class="anim-fade md:col-span-5" style={{ '--delay': '300ms' }}>
+      {photo ? (
+        <Photo
+          photo={photo}
+          ratioClass="aspect-[3/4]"
+          sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+          eager
+        />
+      ) : (
+        <Placeholder ratioClass="aspect-[3/4]" plannedAlt={visualAlt} />
+      )}
+    </div>
+  </div>
+</section>

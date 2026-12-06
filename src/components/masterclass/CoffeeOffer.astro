@@ -1,0 +1,20 @@
+---
+/**
+ * Vente complémentaire de café aux participants.
+ * Affiché seulement quand le client a validé le texte (drapeau).
+ */
+import { masterclassSettings } from '@/data/masterclass';
+
+const { showCoffeeOffer, coffeeOffer } = masterclassSettings;
+---
+
+{showCoffeeOffer && (
+  <section class="container-site pt-section">
+    <div class="bg-washi grid gap-6 px-8 py-12 md:grid-cols-12 md:px-16">
+      <p class="font-display text-subtitle reveal md:col-span-4">{coffeeOffer.title}</p>
+      <p class="text-ink-muted reveal leading-relaxed md:col-span-7 md:col-start-6">
+        {coffeeOffer.text}
+      </p>
+    </div>
+  </section>
+)}

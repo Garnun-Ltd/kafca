@@ -1,0 +1,712 @@
+/*
+ * KAFCA — styles globaux et design tokens.
+ *
+ * Direction artistique provisoire : « finesse japonaise ».
+ * Fond blanc, beaucoup de vide (ma 間), encre sumi, filets très fins,
+ * serif élégant, italiques pour la seconde voix, mouvements lents.
+ * Références étudiées : Meiso (The Offsite), Yushi Design Studio, Nogiku,
+ * 9bar. L'identité définitive se branche ici, en ne modifiant que les tokens.
+ */
+
+@import 'tailwindcss';
+
+/* Polices auto-hébergées (deux familles maximum, brief section 5). */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+@theme {
+  /* --- Couleurs -------------------------------------------------------- */
+  --color-paper: #ffffff; /* fond principal */
+  --color-washi: #f7f5f0; /* papier washi : sections alternées, pied de page */
+  --color-ink: #1c1b19; /* encre sumi, contraste ≈ 17:1 */
+  --color-ink-muted: #5f5b54; /* texte secondaire, contraste ≈ 6,6:1 (AA) */
+  --color-line: #e4e0d8; /* filets */
+  --color-placeholder: #ecebe6; /* blocs gris remplaçant les photos */
+  --color-sand: #c0b4a2; /* décor uniquement (jamais pour du texte) */
+  --color-sage: #9a9c80; /* décor uniquement (vapeur, repères) */
+  --color-accent: #6a5442; /* brun torréfié, italiques, contraste ≈ 7,3:1 */
+  --color-focus: #1d4ed8; /* anneau de focus clavier */
+  --color-error: #9b1c1c; /* erreurs de formulaire, contraste ≈ 7,9:1 */
+
+  /* BLOC NOMADE peut avoir sa propre palette (brief section 6).
+     TODO(client) : valeurs à remplacer par l'identité BLOC NOMADE. */
+  --color-bloc-ink: #1c1b19;
+  --color-bloc-accent: #6a5442;
+
+  /* --- Typographies ---------------------------------------------------- */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Échelle fluide : mobile → desktop. */
+  --text-display: clamp(2.9rem, 1.6rem + 5.6vw, 6.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.01em;
+  --text-subtitle: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  --text-subtitle--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --text-lead--line-height: 1.75;
+
+  /* --- Espacements, rayons, largeurs ----------------------------------- */
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3.75rem);
+  --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
+  --radius-card: 0;
+  --container-site: 88rem;
+  --container-prose: 38rem;
+
+  /* --- Mouvements ------------------------------------------------------ */
+  /* Décélération longue et douce, sans rebond. */
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-breath: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-weight: 380;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-weight: 360;
+  }
+
+  em {
+    @apply text-accent;
+    font-weight: 330;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-ink text-paper;
+  }
+
+  /* Focus visible, net et cohérent (brief section 8). */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-gutter;
+  }
+
+  /* Étiquette en capitales très espacées. */
+  .eyebrow {
+    @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
+  }
+
+  /* Étiquette entre crochets fins : [ Bloc Nomade ]. */
+  .bracket::before {
+    content: '[\2009';
+  }
+  .bracket::after {
+    content: '\2009]';
+  }
+
+  /* Texte vertical (tategaki), purement décoratif. */
+  .vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Lien texte avec soulignement qui se trace. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.7s var(--ease-soft);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible,
+  .group:hover .link-underline {
+    background-size: 100% 1px;
+  }
+
+  /* Bouton au filet fin, rempli à l'encre au survol. */
+  .btn-line {
+    @apply border-ink text-ink relative inline-flex items-center gap-3 overflow-hidden border px-7 py-3.5 text-[0.7rem] font-medium tracking-[0.24em] uppercase;
+    transition: color 0.6s var(--ease-soft);
+    isolation: isolate;
+  }
+  .btn-line::before {
+    content: '';
+    @apply bg-ink absolute inset-0 -z-10;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s var(--ease-soft);
+  }
+  .btn-line:hover {
+    @apply text-paper;
+  }
+  .btn-line:hover::before {
+    transform: scaleY(1);
+  }
+}
+
+/* Texte long issu du Markdown (pages légales, guides, à propos). */
+@layer components {
+  .prose-kafca {
+    @apply max-w-prose leading-relaxed text-ink;
+  }
+  .prose-kafca > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-kafca h2 {
+    @apply text-subtitle mt-16 mb-6;
+  }
+  .prose-kafca h3 {
+    @apply mt-10 mb-4 text-2xl;
+  }
+  .prose-kafca h2 + *,
+  .prose-kafca h3 + * {
+    margin-top: 0;
+  }
+  .prose-kafca ul,
+  .prose-kafca ol {
+    @apply space-y-2 pl-5;
+  }
+  .prose-kafca ul {
+    list-style: '–  ';
+  }
+  .prose-kafca ol {
+    @apply list-decimal;
+  }
+  .prose-kafca li::marker {
+    @apply text-ink-muted;
+  }
+  .prose-kafca a {
+    @apply underline decoration-(--color-ink-muted) decoration-1 underline-offset-4 transition-colors duration-500;
+  }
+  .prose-kafca a:hover {
+    @apply decoration-ink;
+  }
+  .prose-kafca strong {
+    font-weight: 560;
+  }
+  .prose-kafca table {
+    @apply w-full border-collapse text-sm;
+  }
+  .prose-kafca th,
+  .prose-kafca td {
+    @apply border-line border-b py-3 pr-4 text-left align-top;
+  }
+  /* Mobile : les cellules (noms de cookies, valeurs) passent à la ligne. */
+  .prose-kafca td,
+  .prose-kafca th {
+    overflow-wrap: anywhere;
+  }
+  .prose-kafca th {
+    @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
+  }
+  .prose-kafca code {
+    @apply bg-washi px-1 text-[0.9em];
+  }
+  /* Guides : filet d'encre au-dessus des intertitres, étapes numérotées
+     en grands chiffres. */
+  .prose-motion h2::before {
+    content: '';
+    @apply bg-sand mb-5 block h-px w-12;
+  }
+  .prose-motion ol {
+    counter-reset: step;
+    list-style: none;
+    @apply space-y-6 pl-0;
+  }
+  .prose-motion ol > li {
+    counter-increment: step;
+    @apply relative pl-14;
+  }
+  .prose-motion ol > li::before {
+    content: counter(step, decimal-leading-zero);
+    @apply font-display text-ink-muted absolute top-[-0.35rem] left-0 text-[1.75rem] leading-none;
+  }
+  /* Blocs « À compléter » : visibles tant que le client n'a pas fourni le texte. */
+  .prose-kafca blockquote {
+    @apply border-accent bg-washi text-ink-muted border-l-2 px-5 py-4 text-sm;
+  }
+}
+
+/* Lien d'évitement pour la navigation au clavier. */
+.skip-link {
+  @apply absolute left-4 top-4 z-50 -translate-y-24 bg-ink px-4 py-2 text-sm text-paper;
+  transition: transform 0.2s;
+}
+.skip-link:focus-visible {
+  @apply translate-y-0;
+}
+
+/* Thème BLOC NOMADE : surcharge les tokens dans sa section. */
+.theme-bloc {
+  --color-ink: var(--color-bloc-ink);
+  --color-accent: var(--color-bloc-accent);
+}
+
+/* =========================================================================
+ * MOUVEMENT — 100 % CSS, aucun JavaScript (brief section 5).
+ * Tout est désactivé si l'utilisateur demande moins d'animations.
+ * ========================================================================= */
+
+@keyframes mist-in {
+  /* « Émerger de la brume » : du flou au net (inspiration Yushi).
+     Opacité de départ > 0 pour ne pas retarder le LCP. */
+  from {
+    opacity: 0.08;
+    filter: blur(14px);
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes curtain {
+  /* Rideau qui se lève sur l'image (inspiration Meiso). */
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tracking-in {
+  from {
+    letter-spacing: 0.06em;
+    opacity: 0.2;
+  }
+  to {
+    letter-spacing: 0.32em;
+    opacity: 1;
+  }
+}
+
+@keyframes steam {
+  /* Vapeur / lumière : nappes floues qui respirent lentement. */
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0) scale(0.92);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1.5rem, -4rem, 0) scale(1.08);
+  }
+}
+
+@keyframes drop-in {
+  /* Lettre qui tombe comme une goutte (texte vertical). */
+  from {
+    opacity: 0;
+    transform: translateY(-0.9em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wipe-in {
+  /* Coup de pinceau : le texte se dévoile de gauche à droite. */
+  from {
+    clip-path: inset(-0.4em 100% -0.4em 0);
+  }
+  to {
+    clip-path: inset(-0.4em -0.2em -0.4em 0);
+  }
+}
+
+@keyframes wipe-mask {
+  /* Coup de pinceau pour un texte en ligne (italique sur plusieurs lignes) :
+     un masque par ligne grâce à box-decoration-break: clone. clip-path, lui,
+     ne découpe que la première ligne d'un élément en ligne. */
+  from {
+    -webkit-mask-size: 0% 100%;
+    mask-size: 0% 100%;
+  }
+  to {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
+
+@keyframes ink-draw {
+  /* Filet d'encre qui se trace sous les italiques. */
+  from {
+    background-size: 0% 1px;
+  }
+  to {
+    background-size: 100% 1px;
+  }
+}
+
+@keyframes ink-word {
+  /* Le mot s'encre : d'un gris lavé à l'encre sumi. Le gris de départ
+     (#8a857d, contraste 3,7:1) reste conforme AA pour un grand texte. */
+  from {
+    color: #8a857d;
+  }
+  to {
+    color: var(--color-ink);
+  }
+}
+
+@keyframes drift {
+  /* Grande phrase qui glisse lentement avec le défilement. */
+  from {
+    transform: translateX(6%);
+  }
+  to {
+    transform: translateX(-28%);
+  }
+}
+
+@keyframes rise {
+  /* Lettre qui monte depuis un masque (signature du pied de page). */
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wave {
+  /* Vague au survol des liens de navigation. */
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-0.32em);
+  }
+}
+
+@keyframes float {
+  /* Visuel qui flotte légèrement plus vite que la page (parallaxe douce). */
+  from {
+    transform: translateY(2.5rem);
+  }
+  to {
+    transform: translateY(-2.5rem);
+  }
+}
+
+@keyframes pixel-in {
+  /* Carré du signe Bloc qui s'allume. */
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Badge Bloc Nomade : anneau en masque (prend la couleur du texte). */
+.bloc-badge__ring {
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.bloc-mark--animated rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Filet d'encre sous les italiques des grands titres (état final, sans animation). */
+.text-display em,
+.text-title em,
+.ink-underline {
+  background-image: linear-gradient(var(--color-sand), var(--color-sand));
+  background-repeat: no-repeat;
+  background-position: 0 94%;
+  background-size: 100% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Morceaux de texte découpés (SplitText) : animables individuellement. */
+.split-piece {
+  display: inline-block;
+}
+
+/* Liens à vague : chaque lettre se soulève tour à tour. */
+.wave-char {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- Au chargement (time-based) ------------------------------------- */
+  .anim-mist {
+    animation: mist-in 1.6s var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .anim-fade {
+    animation: fade-up 1.2s var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .anim-tracking {
+    animation: tracking-in 1.8s var(--ease-soft) both;
+  }
+  .anim-steam {
+    animation: steam var(--dur, 9s) var(--ease-breath) infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  /* Mot par mot, du flou au net (titres h1). Opacité de départ > 0 : LCP. */
+  .anim-word {
+    animation: mist-in 1.5s var(--ease-soft) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 110ms);
+  }
+  /* Lettre par lettre, goutte à goutte (texte vertical décoratif). */
+  .anim-drop {
+    animation: drop-in 0.9s var(--ease-soft) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 55ms);
+  }
+  /* Filet d'encre tracé après l'apparition du titre. */
+  .anim-ink-line {
+    animation: ink-draw 1.8s var(--ease-soft) both;
+    animation-delay: var(--line-delay, 900ms);
+  }
+  /* Signe Bloc : les carrés s'allument un à un, comme des pixels. */
+  .bloc-mark--animated rect {
+    animation: pixel-in 0.5s var(--ease-soft) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 90ms);
+  }
+  /* Anneau du badge : apparition, puis rotation très lente. */
+  .bloc-badge__ring {
+    animation:
+      fade 1.4s var(--ease-soft) both,
+      spin 48s linear infinite;
+    animation-delay: var(--delay, 0ms), var(--delay, 0ms);
+  }
+  /* Vague au survol ou au focus clavier. */
+  a:hover .wave-char,
+  a:focus-visible .wave-char {
+    animation: wave 0.7s var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 28ms);
+  }
+
+  /* --- Au défilement (scroll-driven, amélioration progressive) --------- */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      /* Terminé dès que l'élément est entièrement visible : aucun texte
+         lisible ne reste semi-transparent (contraste AA). */
+      animation: fade-up auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .reveal-curtain {
+      animation: curtain auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .reveal-rule {
+      transform-origin: left;
+      animation: draw-x auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .reveal-rule-y {
+      transform-origin: top;
+      animation: draw-y auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    /* Étiquettes : dévoilées d'un coup de pinceau. */
+    .eyebrow.reveal {
+      animation: wipe-in auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+
+    /* Seconde ligne en italique des titres : pinceau, puis filet d'encre.
+       Le texte est entièrement dévoilé dès que le titre est visible. */
+    .text-title.reveal em {
+      -webkit-mask-image: linear-gradient(#000, #000);
+      mask-image: linear-gradient(#000, #000);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      animation:
+        wipe-mask auto var(--ease-soft) both,
+        ink-draw auto var(--ease-soft) both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 30% entry 100%,
+        entry 70% cover 45%;
+    }
+
+    /* Phrase qui s'encre mot à mot à mesure qu'elle entre à l'écran.
+       Chaque mot termine avant que le bloc soit entièrement visible. */
+    .ink-words {
+      view-timeline: --ink-words block;
+    }
+    .ink-words .split-piece {
+      animation: ink-word auto var(--ease-soft) both;
+      animation-timeline: --ink-words;
+      animation-range: entry calc(var(--i) / var(--n) * 75%) entry
+        calc(var(--i) / var(--n) * 75% + 25%);
+    }
+
+    /* Grande phrase décorative qui dérive avec le défilement. */
+    .drift {
+      animation: drift auto var(--ease-linear, linear) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Visuel en parallaxe douce (décor). */
+    .float {
+      animation: float auto var(--ease-linear, linear) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Grand numéro qui monte depuis un masque (parent en overflow: clip). */
+    .rise-line {
+      view-timeline: --rise-line block;
+    }
+    .rise-line > * {
+      animation: rise auto var(--ease-soft) both;
+      animation-timeline: --rise-line;
+      animation-range: entry 30% entry 100%;
+    }
+
+    /* Texte long des guides : intertitres au pinceau précédés d'un filet
+       d'encre, étapes et lignes de tableau qui entrent une à une. Tout est
+       terminé quand l'élément est entièrement visible. */
+    .prose-motion h2 {
+      view-timeline: --prose-h2 block;
+      animation: wipe-in auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+    .prose-motion h2::before {
+      transform-origin: left;
+      animation: draw-x auto var(--ease-soft) both;
+      animation-timeline: --prose-h2;
+      animation-range: entry 0% cover 30%;
+    }
+    .prose-motion li,
+    .prose-motion tr {
+      animation: fade-up auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Signature du pied de page : les lettres montent l'une après l'autre. */
+    .rise-word {
+      view-timeline: --rise-word block;
+    }
+    .rise-word .split-piece {
+      animation: rise auto var(--ease-soft) both;
+      animation-timeline: --rise-word;
+      animation-range: entry calc(var(--i) * 9%) entry calc(var(--i) * 9% + 55%);
+    }
+  }
+}
+
+/* Repère de progression vertical (inspiration de la boussole Yushi).
+   Visible uniquement si le navigateur gère scroll(). */
+.scroll-marker {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .scroll-marker {
+      display: flex;
+    }
+    .scroll-marker__fill {
+      transform-origin: top;
+      /* Timeline passée par une variable : sinon la minification fusionne
+         en un raccourci `animation` invalide (scroll() n'y est pas admis). */
+      --root-timeline: scroll(root);
+      animation: draw-y auto linear both;
+      animation-timeline: var(--root-timeline);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-steam {
+    display: none;
+  }
+}

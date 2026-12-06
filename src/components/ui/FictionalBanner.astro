@@ -1,0 +1,13 @@
+---
+/** Bandeau des contenus d'exemple fictifs (jamais en production). */
+interface Props {
+  label?: string;
+}
+const { label = 'Exemple fictif · non publié en production' } = Astro.props;
+---
+
+<p class="container-site pt-6" data-draft>
+  <span class="border-error text-error inline-block border px-3 py-1 text-xs tracking-[0.2em] uppercase">
+    {label}
+  </span>
+</p>

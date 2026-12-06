@@ -1,0 +1,64 @@
+---
+/** Carte d'atelier : prochaine date ou « Dates à venir ». */
+import Placeholder from '@/components/ui/Placeholder.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { atelierHref, formatDay, upcomingSessions, type Atelier } from '@/lib/masterclass';
+
+interface Props {
+  atelier: Atelier;
+  index: number;
+}
+
+const { atelier, index } = Astro.props;
+const next = upcomingSessions(atelier)[0];
+const { data } = atelier;
+---
+
+<article class="group relative flex flex-col">
+  <div class="reveal-curtain overflow-hidden">
+    {data.photo ? (
+      <Photo
+        photo={data.photo}
+        ratioClass="aspect-[4/3] md:aspect-[4/5]"
+        sizes="(min-width: 768px) 45vw, 100vw"
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    ) : (
+      <Placeholder
+        ratioClass="aspect-[4/3] md:aspect-[4/5]"
+        plannedAlt={data.visuals[0]?.alt}
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    )}
+  </div>
+  <div class="relative mt-7 flex items-baseline justify-between gap-4 pb-4">
+    <h3 class="font-display text-[2.2rem] leading-none md:text-[2.5rem]">
+      <a
+        href={atelierHref(atelier)}
+        class="after:absolute after:inset-0 focus-visible:outline-none"
+      >
+        {data.title.replace(/,$/, '')}
+      </a>
+    </h3>
+    <span class="text-ink-muted text-[0.7rem] tracking-[0.24em]" aria-hidden="true">
+      {String(index + 1).padStart(2, '0')}
+    </span>
+    <span aria-hidden="true" class="reveal-rule bg-line absolute inset-x-0 bottom-0 h-px">
+      <span class="bg-ink absolute inset-0 origin-left scale-x-0 transition-transform duration-1000 ease-(--ease-soft) group-hover:scale-x-100"></span>
+    </span>
+  </div>
+  <p class="text-ink-muted mt-5 max-w-sm text-[0.95rem] leading-relaxed">{data.summary}</p>
+  <p class="eyebrow mt-6">
+    {next ? (
+      <>
+        Prochaine date · <time datetime={next.start}>{formatDay(next.start)}</time>
+      </>
+    ) : (
+      'Dates à venir'
+    )}
+  </p>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
+  ></span>
+</article>

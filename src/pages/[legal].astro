@@ -1,0 +1,65 @@
+---
+/**
+ * Pages légales : mentions légales, confidentialité, CGV, cookies.
+ * Gabarits à compléter : tant que `complete` est faux, bandeau visible,
+ * noindex et exclusion du sitemap (astro.config.mjs).
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
+import { getLegalPages, type LegalEntry } from '@/lib/legal';
+import { site } from '@/config/site';
+
+export async function getStaticPaths() {
+  const pages = await getLegalPages();
+  return pages.map((entry) => ({ params: { legal: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: LegalEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const updated = data.updated
+  ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(
+      new Date(`${data.updated}T12:00:00Z`),
+    )
+  : null;
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  noindex={!data.complete}
+  breadcrumbs={[{ name: data.label }]}
+>
+  {!data.complete && <IncompleteBanner />}
+
+  <article class="container-site pt-12 pb-section md:pt-20">
+    <header class="max-w-3xl">
+      <p class="eyebrow anim-fade">Informations légales</p>
+      <h1 class="text-title anim-mist mt-8">{data.title}</h1>
+      {updated && (
+        <p class="text-ink-muted mt-6 text-sm">
+          Dernière mise à jour : <time datetime={data.updated}>{updated}</time>
+        </p>
+      )}
+    </header>
+
+    <div class="prose-kafca mt-16">
+      <Content />
+
+      {site.contact.email && (
+        <>
+          <h2>Nous écrire</h2>
+          <p>
+            Pour toute question sur cette page :{' '}
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          </p>
+        </>
+      )}
+    </div>
+  </article>
+</BaseLayout>

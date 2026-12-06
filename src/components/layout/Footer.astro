@@ -1,0 +1,74 @@
+---
+import { readyLinks, site } from '@/config/site';
+import SplitText from '@/components/ui/SplitText.astro';
+
+const main = readyLinks(site.nav).filter((l) => l.href !== '/');
+const secondary = readyLinks(site.footerNav);
+const socials = Object.entries(site.social).filter(([, url]) => url.length > 0);
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-washi mt-section">
+  <div class="container-site grid gap-14 pt-20 pb-16 md:grid-cols-12 md:pt-28">
+    <div class="md:col-span-6">
+      <p class="font-display text-[2.6rem] leading-none tracking-[0.32em] md:text-5xl">
+        {site.name}
+      </p>
+      <p class="eyebrow mt-6">{site.tagline}</p>
+    </div>
+
+    <nav aria-label="Pied de page" class="grid gap-12 sm:grid-cols-2 md:col-span-6">
+      <div>
+        <p class="eyebrow mb-6">Univers</p>
+        <ul class="border-line border-t">
+          {main.map((l) => (
+            <li class="border-line border-b">
+              <a href={l.href} class="group flex items-center justify-between py-3.5 text-sm">
+                <span>{l.label}</span>
+                <span
+                  aria-hidden="true"
+                  class="bg-ink-muted inline-block h-px w-3 transition-all duration-700 ease-(--ease-soft) group-hover:w-8"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {(secondary.length > 0 || socials.length > 0) && (
+        <div>
+          <p class="eyebrow mb-6">Informations</p>
+          <ul class="border-line border-t">
+            {secondary.map((l) => (
+              <li class="border-line border-b">
+                <a href={l.href} class="block py-3.5 text-sm">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            {socials.map(([name, url]) => (
+              <li class="border-line border-b">
+                <a href={url} rel="noopener" class="block py-3.5 text-sm capitalize">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </nav>
+  </div>
+  <!-- Signature : les lettres montent une à une quand le pied de page arrive. -->
+  <div aria-hidden="true" class="container-site">
+    <p class="rise-word font-display text-sand overflow-clip text-center text-[clamp(4.5rem,19vw,17rem)] leading-[0.95] tracking-[0.18em] pl-[0.18em]">
+      <SplitText text={site.name} by="char" decorative />
+    </p>
+  </div>
+  <div class="container-site">
+    <p class="border-line text-ink-muted flex justify-between border-t py-6 text-[0.7rem] tracking-[0.16em]">
+      <span>
+        © {year} {site.name}
+      </span>
+      <span class="uppercase">{site.area}</span>
+    </p>
+  </div>
+</footer>

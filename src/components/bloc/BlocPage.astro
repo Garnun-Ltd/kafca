@@ -1,0 +1,99 @@
+---
+/**
+ * Gabarit commun des pages BLOC NOMADE (concept et offres).
+ * - Thème « bloc » (identité propre sous l'en-tête KAFCA).
+ * - JSON-LD Service + BreadcrumbList ; FAQPage seulement si FAQ visible.
+ * - Sous-navigation et appel au devis : maillage interne exigé par le brief.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import BlocSubnav from './BlocSubnav.astro';
+import BlocBadge from './BlocBadge.astro';
+import RuledList from '@/components/ui/RuledList.astro';
+import Faq from './Faq.astro';
+import QuoteCta from './QuoteCta.astro';
+import { blocHref, type BlocEntry } from '@/lib/bloc';
+import { serviceSchema } from '@/lib/seo';
+import { site } from '@/config/site';
+
+interface Props {
+  entry: BlocEntry;
+  /** Besoin pré-sélectionné dans le formulaire de devis. */
+  need?: 'evenement' | 'location' | 'achat' | 'formation';
+}
+
+const { entry, need } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const base = Astro.site ?? new URL(Astro.url.origin);
+const isConcept = entry.id === 'concept';
+const fullTitle = [data.title, data.titleItalic].filter(Boolean).join(' ');
+
+const breadcrumbs = isConcept
+  ? [{ name: 'Bloc Nomade' }]
+  : [{ name: 'Bloc Nomade', href: '/bloc-nomade/' }, { name: data.label }];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  breadcrumbs={breadcrumbs}
+  theme="bloc"
+  image={site.ogImages.bloc}
+  schema={[
+    serviceSchema(
+      {
+        name: isConcept ? 'Bloc Nomade' : `${data.serviceType} · Bloc Nomade`,
+        description: data.description,
+        serviceType: data.serviceType,
+        path: blocHref(entry),
+      },
+      base,
+    ),
+  ]}
+>
+  <div class="pt-6">
+    <BlocSubnav />
+  </div>
+
+  <SectionIntro
+    eyebrow={data.eyebrow}
+    title={data.title}
+    titleItalic={data.titleItalic}
+    lead={data.lead}
+    visualAlt={data.visuals[0]?.alt ?? fullTitle}
+    photo={data.photo}
+  >
+    <BlocBadge slot="before" class="mb-10 w-28 md:w-36" />
+    <div
+      class="text-ink-muted anim-fade mt-8 max-w-prose leading-relaxed"
+      style={{ '--delay': '800ms' }}
+    >
+      <Content />
+    </div>
+  </SectionIntro>
+
+  <slot name="after-intro" />
+
+  <RuledList
+    id="usages"
+    eyebrow="Usages"
+    title="Pour quels"
+    titleItalic="lieux et moments ?"
+    items={data.usages}
+  />
+  <RuledList
+    id="inclus"
+    eyebrow="Inclus"
+    title="Ce que"
+    titleItalic="comprend l’offre."
+    items={data.inclus}
+  />
+
+  <slot />
+
+  <Faq items={data.faq} />
+  <QuoteCta need={need} />
+  <slot name="after-cta" />
+</BaseLayout>

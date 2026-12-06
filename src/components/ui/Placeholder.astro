@@ -1,0 +1,37 @@
+---
+/**
+ * Bloc gris à la bonne proportion, en attendant les photos du client
+ * (brief section 7 : pas de banque d'images, pas de logo provisoire).
+ * Purement décoratif : masqué aux technologies d'assistance.
+ */
+interface Props {
+  /** Ratio largeur / hauteur, ex. "4/5", "16/9". Ignoré si ratioClass est fourni. */
+  ratio?: string;
+  /** Ratio responsive en classes Tailwind, ex. "aspect-[4/3] md:aspect-[4/5]". */
+  ratioClass?: string;
+  /** Mention discrète pour la relecture client. */
+  label?: string;
+  /** Texte alternatif prévu pour la future photo (note de production). */
+  plannedAlt?: string;
+  class?: string;
+}
+
+const {
+  ratio = '4/5',
+  ratioClass,
+  label = 'Visuel à venir',
+  plannedAlt,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class:list={['bg-placeholder relative overflow-hidden', ratioClass, className]}
+  style={ratioClass ? undefined : { aspectRatio: ratio }}
+  data-planned-alt={plannedAlt}
+>
+  <span class="text-ink-muted absolute bottom-3 left-3 text-[0.65rem] tracking-[0.2em] uppercase">
+    {label}
+  </span>
+</div>

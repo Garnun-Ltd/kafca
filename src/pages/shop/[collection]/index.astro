@@ -1,0 +1,77 @@
+---
+/** Collection de la boutique : produits, dans l'ordre défini dans Shopify. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FictionalBanner from '@/components/ui/FictionalBanner.astro';
+import ProductCard from '@/components/shop/ProductCard.astro';
+import ShopSubnav from '@/components/shop/ShopSubnav.astro';
+import { site } from '@/config/site';
+import { excerpt } from '@/lib/shopify/format';
+import {
+  collectionLabel,
+  collectionProducts,
+  getCatalog,
+  productHref,
+  type Catalog,
+} from '@/lib/shop';
+import type { Collection } from '@/lib/shopify/types';
+
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  return catalog.collections
+    .filter((c) => collectionProducts(catalog, c).length > 0)
+    .map((collection) => ({
+      params: { collection: collection.handle },
+      props: { collection, catalog },
+    }));
+}
+
+interface Props {
+  collection: Collection;
+  catalog: Catalog;
+}
+
+const { collection, catalog } = Astro.props;
+const label = collectionLabel(collection);
+const products = collectionProducts(catalog, collection);
+const fixtures = catalog.source === 'fixtures';
+const description =
+  collection.seoDescription ??
+  (collection.description.length >= 70
+    ? excerpt(collection.description)
+    : `${label} : la sélection de la boutique ${site.name}, café de spécialité et matériel pour le préparer chez soi.`);
+---
+
+<BaseLayout
+  title={collection.seoTitle ?? label}
+  description={description}
+  noindex={fixtures}
+  breadcrumbs={[{ name: 'Shop', href: '/shop/' }, { name: label }]}
+>
+  {fixtures && <FictionalBanner />}
+
+  <section class="container-site pt-12 pb-10 md:pt-20">
+    <p class="eyebrow anim-fade">Shop · Collection</p>
+    <h1 class="text-title anim-mist mt-8">{label}</h1>
+    {collection.description && (
+      <p class="text-lead text-ink-muted anim-fade mt-8 max-w-prose" style={{ '--delay': '400ms' }}>
+        {collection.description}
+      </p>
+    )}
+    <div class="mt-12">
+      <ShopSubnav catalog={catalog} current={collection.handle} />
+    </div>
+  </section>
+
+  <section aria-labelledby="produits" class="container-site pt-10">
+    <h2 id="produits" class="sr-only">
+      Produits : {label}
+    </h2>
+    <ul class="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((p, i) => (
+        <li>
+          <ProductCard product={p} href={productHref(catalog, p.handle)!} eager={i < 2} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

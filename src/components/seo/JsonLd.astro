@@ -1,0 +1,17 @@
+---
+/**
+ * Injecte un bloc JSON-LD. Échappe « < » pour empêcher toute fermeture
+ * prématurée de la balise <script>.
+ * Règle : ne baliser que ce qui est visible sur la page et validé.
+ */
+import type { Thing, WithContext } from 'schema-dts';
+
+interface Props {
+  schema: WithContext<Thing> | WithContext<Thing>[];
+}
+
+const { schema } = Astro.props;
+const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

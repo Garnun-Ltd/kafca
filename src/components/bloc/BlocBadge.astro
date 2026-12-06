@@ -1,0 +1,37 @@
+---
+/**
+ * Badge Bloc Nomade : anneau « BLOC • BRING LIFE ON CALL » (extrait du logo
+ * fourni par le client) autour du signe vectoriel.
+ * - Couleur : currentColor (l'anneau est un masque, le signe un SVG).
+ * - Mouvement (CSS) : le signe se construit carré par carré, l'anneau
+ *   apparaît puis tourne très lentement. Immobile si animations réduites.
+ */
+import ring from '@/assets/brand/bloc-anneau.png';
+import BlocMark from './BlocMark.astro';
+
+interface Props {
+  class?: string;
+  /** Délai avant l'apparition (ms). */
+  delay?: number;
+}
+
+const { class: className, delay = 0 } = Astro.props;
+---
+
+<div
+  role="img"
+  aria-label="Bloc Nomade : Bring life on call"
+  class:list={['bloc-badge text-ink relative aspect-square', className]}
+  style={{ '--delay': `${delay}ms` }}
+>
+  <span
+    aria-hidden="true"
+    class="bloc-badge__ring absolute inset-0 bg-current"
+    style={{ maskImage: `url(${ring.src})`, WebkitMaskImage: `url(${ring.src})` }}
+  ></span>
+  <BlocMark
+    class="absolute top-1/2 left-1/2 h-[35%] -translate-x-1/2 -translate-y-1/2"
+    animated
+    delay={delay + 200}
+  />
+</div>

@@ -1,0 +1,52 @@
+---
+/**
+ * Découpe un texte au build pour animer mot par mot ou lettre par lettre,
+ * en CSS uniquement (variable --i = rang de l'élément, --n = total).
+ *
+ * - `word` : les mots restent des mots (lecteurs d'écran et moteurs lisent
+ *   le texte normalement). À utiliser pour les titres.
+ * - `char` : chaque lettre est un élément ; le texte découpé est masqué aux
+ *   technologies d'assistance et doublé d'un texte lisible (sr-only), sauf
+ *   si `decorative` (texte purement décoratif, entièrement masqué).
+ */
+interface Props {
+  text: string;
+  by?: 'word' | 'char';
+  /** Classe ajoutée à chaque morceau (ex. "anim-word"). */
+  pieceClass?: string;
+  /** Décalage de départ du rang (pour enchaîner deux lignes). */
+  offset?: number;
+  decorative?: boolean;
+}
+
+const { text, by = 'word', pieceClass = '', offset = 0, decorative = false } = Astro.props;
+const words = text.split(' ').filter(Boolean);
+const chars = [...text];
+const n = (by === 'word' ? words.length : chars.length) + offset;
+---
+
+{by === 'word' ? (
+  words.map((w, i) => (
+    <>
+      <span class:list={['split-piece', pieceClass]} style={{ '--i': i + offset, '--n': n }}>
+        {w}
+      </span>
+      {i < words.length - 1 && ' '}
+    </>
+  ))
+) : (
+  <>
+    {!decorative && <span class="sr-only">{text}</span>}
+    <span aria-hidden="true">
+      {chars.map((c, i) =>
+        c === ' ' ? (
+          ' '
+        ) : (
+          <span class:list={['split-piece', pieceClass]} style={{ '--i': i + offset, '--n': n }}>
+            {c}
+          </span>
+        ),
+      )}
+    </span>
+  </>
+)}

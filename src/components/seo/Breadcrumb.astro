@@ -1,0 +1,44 @@
+---
+/**
+ * Fil d'Ariane visible + JSON-LD BreadcrumbList, issus des mêmes données :
+ * le balisage ne peut pas diverger de l'affichage.
+ */
+import JsonLd from './JsonLd.astro';
+import { breadcrumbSchema, withHome, type Crumb } from '@/lib/seo';
+
+interface Props {
+  /** Miettes après l'accueil. La dernière est la page courante. */
+  items: Crumb[];
+}
+
+const crumbs = withHome(Astro.props.items);
+const base = Astro.site ?? new URL(Astro.url.origin);
+const schema = breadcrumbSchema(crumbs, base, Astro.url.pathname);
+---
+
+<nav aria-label="Fil d’Ariane" class="text-ink-muted text-xs tracking-wide">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {crumbs.map((c, i) => {
+      const isLast = i === crumbs.length - 1;
+      return (
+        <li class="flex items-center gap-2">
+          {isLast ? (
+            <span aria-current="page" class="text-ink">
+              {c.name}
+            </span>
+          ) : (
+            <a href={c.href} class="link-underline hover:text-ink">
+              {c.name}
+            </a>
+          )}
+          {!isLast && (
+            <span aria-hidden="true" class="text-ink-muted">
+              /
+            </span>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+<JsonLd schema={schema} />

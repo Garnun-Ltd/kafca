@@ -1,0 +1,44 @@
+---
+/** Carte de guide : visuel, sur-titre, titre, chapeau. */
+import Placeholder from '@/components/ui/Placeholder.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { guideHref, type Guide } from '@/lib/guides';
+
+interface Props {
+  guide: Guide;
+  headingLevel?: 2 | 3;
+}
+
+const { guide, headingLevel = 3 } = Astro.props;
+const { data } = guide;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class="group relative flex flex-col">
+  <div class="reveal-curtain overflow-hidden">
+    {data.photo ? (
+      <Photo
+        photo={data.photo}
+        ratioClass="aspect-[4/3]"
+        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    ) : (
+      <Placeholder
+        ratioClass="aspect-[4/3]"
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    )}
+  </div>
+  <p class="eyebrow reveal mt-6">{data.eyebrow}</p>
+  <Heading class="font-display reveal mt-3 text-2xl leading-tight md:text-[1.75rem]">
+    <a href={guideHref(guide)} class="after:absolute after:inset-0 focus-visible:outline-none">
+      {[data.title, data.titleItalic].filter(Boolean).join(' ')}
+    </a>
+  </Heading>
+  <p class="text-ink-muted reveal mt-3 text-[0.95rem] leading-relaxed">{data.lead}</p>
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
+  ></span>
+</article>

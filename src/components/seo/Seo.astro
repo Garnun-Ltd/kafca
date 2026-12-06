@@ -1,0 +1,71 @@
+---
+/**
+ * Balises SEO de chaque page (brief section 5) : title, description,
+ * canonical absolue, robots, Open Graph, Twitter Card.
+ */
+import { site } from '@/config/site';
+import { absoluteUrl, buildTitle, robotsContent } from '@/lib/seo';
+
+export interface SeoImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface SeoProps {
+  /** Titre de la page, sans la marque (le gabarit l'ajoute). */
+  title: string;
+  /** true : `title` est utilisé tel quel, sans gabarit (accueil). */
+  rawTitle?: boolean;
+  /** Meta description unique. Repli : description du site. */
+  description?: string;
+  /** Exclut la page de l'index, même en production. */
+  noindex?: boolean;
+  /** Image Open Graph dédiée. Repli : image par défaut du site. */
+  image?: SeoImage;
+  /** Type Open Graph. */
+  ogType?: 'website' | 'article' | 'product';
+  /** Chemin canonique, si différent de l'URL courante. */
+  canonicalPath?: string;
+}
+
+type Props = SeoProps;
+
+const {
+  title,
+  rawTitle = false,
+  description = site.description,
+  noindex = false,
+  image = site.defaultOgImage,
+  ogType = 'website',
+  canonicalPath,
+} = Astro.props;
+
+const base = Astro.site ?? new URL(Astro.url.origin);
+const fullTitle = buildTitle(title, { raw: rawTitle });
+const canonical = absoluteUrl(canonicalPath ?? Astro.url.pathname, base);
+const imageUrl = absoluteUrl(image.src, base);
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robotsContent(noindex)} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+<meta property="og:image:alt" content={image.alt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />

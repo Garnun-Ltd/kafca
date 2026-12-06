@@ -1,0 +1,83 @@
+---
+/**
+ * Porte d'entrée vers une activité. Toute la carte est cliquable
+ * (un seul lien : le nom de l'activité en est l'intitulé).
+ * Image : rideau au défilement. Titre et numéro posés sur un filet.
+ */
+import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
+import BlocMark from '@/components/bloc/BlocMark.astro';
+import type { Activity } from '@/config/site';
+
+interface Props {
+  activity: Activity;
+  index: number;
+  /** Niveau du titre selon la page qui l'accueille. */
+  headingLevel?: 2 | 3;
+  compact?: boolean;
+}
+
+const { activity, index, headingLevel = 3, compact = false } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const number = String(index + 1).padStart(2, '0');
+---
+
+<article
+  class:list={['group relative flex flex-col', activity.id === 'bloc' && 'theme-bloc']}
+  style={{ '--delay': `${index * 120}ms` }}
+>
+  <div class="reveal-curtain overflow-hidden">
+    {activity.photo ? (
+      <Photo
+        photo={activity.photo}
+        ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[3/4]'}
+        sizes="(min-width: 768px) 30vw, 100vw"
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    ) : (
+      <Placeholder
+        ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[3/4]'}
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    )}
+  </div>
+
+  <div class="relative mt-7 flex items-baseline justify-between gap-4 pb-4">
+    <Heading
+      class:list={[
+        'font-display leading-none',
+        compact ? 'text-3xl' : 'text-[2.4rem] md:text-[2.6rem]',
+      ]}
+    >
+      <a href={activity.href} class="after:absolute after:inset-0 focus-visible:outline-none">
+        {activity.id === 'bloc' && (
+          <BlocMark class="mr-3 inline-block h-[0.62em] w-auto align-baseline" />
+        )}
+        {activity.name}
+      </a>
+    </Heading>
+    <span class="text-ink-muted text-[0.7rem] tracking-[0.24em]" aria-hidden="true">
+      {number}
+    </span>
+    <!-- Filet : se trace au défilement, s'encre au survol. -->
+    <span aria-hidden="true" class="reveal-rule bg-line absolute inset-x-0 bottom-0 h-px">
+      <span class="bg-ink absolute inset-0 origin-left scale-x-0 transition-transform duration-1000 ease-(--ease-soft) group-hover:scale-x-100"></span>
+    </span>
+  </div>
+
+  <p class="eyebrow mt-5">{activity.tagline}</p>
+  {!compact && (
+    <p class="text-ink-muted mt-4 max-w-sm text-[0.95rem] leading-relaxed">{activity.summary}</p>
+  )}
+
+  <p class="mt-7 flex items-center gap-3 text-[0.8rem] tracking-wide" aria-hidden="true">
+    <span class="link-underline">{activity.cta}</span>
+    <span class="bg-ink inline-block h-px w-6 transition-all duration-700 ease-(--ease-soft) group-hover:w-12"></span>
+  </p>
+
+  <!-- Focus clavier visible sur toute la carte. -->
+  <span
+    aria-hidden="true"
+    class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
+  ></span>
+</article>
