@@ -1,0 +1,16 @@
+# build
+dist/
+.astro/
+.netlify/
+
+# dépendances
+node_modules/
+
+# environnement : ne jamais committer de secrets
+.env
+.env.*
+!.env.example
+
+# divers
+.DS_Store
+*.log

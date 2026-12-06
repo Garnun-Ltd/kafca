@@ -1,0 +1,93 @@
+// @ts-check
+import { writeFile, readFile } from 'node:fs/promises';
+import { defineConfig, envField } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+
+/**
+ * URL publique du site.
+ * Ordre de priorité : PUBLIC_SITE_URL (définie à la main), puis URL (fournie
+ * par Netlify en production), puis localhost pour le développement.
+ */
+const SITE_URL = (
+  process.env.PUBLIC_SITE_URL ||
+  process.env.URL ||
+  'http://localhost:4321'
+).replace(/\/+$/, '');
+
+/**
+ * Verrou de mise en ligne (voir CLAUDE.md, section 13).
+ * Le site n'est indexable que sur le contexte Netlify « production »
+ * ET si SITE_INDEXABLE=true. Tout le reste est en noindex.
+ */
+const INDEXABLE = process.env.CONTEXT === 'production' && process.env.SITE_INDEXABLE === 'true';
+
+/** Pages jamais indexées, même en production (panier, confirmations). */
+const NOINDEX_PATHS = [/^\/404\/?$/, /\/merci\/$/, /^\/panier\/$/];
+
+/**
+ * Ajoute au build un en-tête X-Robots-Tag: noindex sur tout le site
+ * lorsqu'il n'est pas indexable. Seconde ceinture, en plus de la balise
+ * <meta name="robots"> et du robots.txt.
+ * @returns {import('astro').AstroIntegration}
+ */
+function noindexHeaders() {
+  return {
+    name: 'kafca:noindex-headers',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        if (INDEXABLE) {
+          logger.info('Site indexable : aucun en-tête noindex global.');
+          return;
+        }
+        const file = new URL('_headers', dir);
+        let existing = '';
+        try {
+          existing = await readFile(file, 'utf8');
+        } catch {
+          // Pas de _headers existant : on le crée.
+        }
+        const block = '/*\n  X-Robots-Tag: noindex, nofollow\n';
+        await writeFile(file, `${existing}${existing ? '\n' : ''}${block}`);
+        logger.info('Site non indexable : X-Robots-Tag noindex ajouté à _headers.');
+      },
+    },
+  };
+}
+
+export default defineConfig({
+  site: SITE_URL,
+  trailingSlash: 'always',
+  // La compression HTML d'Astro supprime l'espace entre un texte et une balise
+  // en ligne renvoyée à la ligne (« ou<a>… »). Netlify compresse déjà en brotli.
+  compressHTML: false,
+  build: {
+    format: 'directory',
+  },
+  env: {
+    schema: {
+      SITE_INDEXABLE: envField.boolean({
+        context: 'server',
+        access: 'public',
+        default: false,
+      }),
+      CONTEXT: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+    },
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return !NOINDEX_PATHS.some((re) => re.test(pathname));
+      },
+    }),
+    noindexHeaders(),
+  ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});
