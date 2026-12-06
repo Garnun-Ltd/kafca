@@ -1,0 +1,40 @@
+---
+/**
+ * Confirmation d'envoi du devis. Jamais indexée (brief section 5),
+ * exclue du sitemap (filtre /merci/ dans astro.config.mjs).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Demande envoyée · Bloc Nomade"
+  description="Votre demande de devis Bloc Nomade a bien été envoyée."
+  noindex
+  breadcrumbs={[
+    { name: 'Bloc Nomade', href: '/bloc-nomade/' },
+    { name: 'Devis', href: '/bloc-nomade/devis/' },
+    { name: 'Demande envoyée' },
+  ]}
+  theme="bloc"
+>
+  <section class="container-site flex min-h-[60svh] flex-col justify-center py-20">
+    <p class="eyebrow anim-fade">Demande de devis</p>
+    <h1 class="text-display mt-8 max-w-4xl">
+      <span class="anim-mist block">Merci,</span>
+      <em class="anim-mist block" style={{ '--delay': '240ms' }}>
+        votre demande est partie.
+      </em>
+    </h1>
+    <p class="text-lead text-ink-muted anim-fade mt-10 max-w-prose" style={{ '--delay': '600ms' }}>
+      Nous l’étudions et revenons vers vous avec une proposition.
+    </p>
+    <p class="anim-fade mt-12 flex flex-wrap gap-6" style={{ '--delay': '900ms' }}>
+      <a href="/bloc-nomade/" class="btn-line">
+        Retour à Bloc Nomade
+      </a>
+      <a href="/" class="link-underline self-center text-sm">
+        Accueil
+      </a>
+    </p>
+  </section>
+</BaseLayout>

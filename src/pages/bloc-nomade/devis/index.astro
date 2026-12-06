@@ -1,0 +1,42 @@
+---
+/**
+ * BLOC NOMADE — formulaire de demande de devis (conversion).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlocSubnav from '@/components/bloc/BlocSubnav.astro';
+import QuoteForm from '@/components/forms/QuoteForm.astro';
+---
+
+<BaseLayout
+  title="Demande de devis · Bloc Nomade"
+  description="Demandez un devis Bloc Nomade : prestation café pour un événement, location ou achat du coffee shop mobile, formation de vos équipes."
+  breadcrumbs={[{ name: 'Bloc Nomade', href: '/bloc-nomade/' }, { name: 'Devis' }]}
+  theme="bloc"
+>
+  <div class="pt-6">
+    <BlocSubnav />
+  </div>
+
+  <section class="container-site pt-12 md:pt-20">
+    <div class="grid gap-14 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <div class="md:sticky md:top-36">
+          <p class="eyebrow anim-fade">Demande de devis</p>
+          <h1 class="text-title mt-8">
+            <span class="anim-mist block">Parlons de</span>
+            <em class="anim-mist block" style={{ '--delay': '220ms' }}>
+              votre projet.
+            </em>
+          </h1>
+          <p class="text-lead text-ink-muted anim-fade mt-10" style={{ '--delay': '600ms' }}>
+            Événement, location, achat ou formation : quelques informations suffisent pour préparer
+            une proposition adaptée.
+          </p>
+        </div>
+      </div>
+      <div class="anim-fade md:col-span-7 md:col-start-6" style={{ '--delay': '400ms' }}>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

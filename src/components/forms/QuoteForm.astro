@@ -1,0 +1,305 @@
+---
+/**
+ * Formulaire de devis BLOC NOMADE (brief section 6).
+ *
+ * - Déclaré à Netlify Forms (data-netlify) pour l'enregistrement des champs.
+ * - Poste vers la fonction /api/devis qui valide côté serveur puis transmet.
+ * - Validation côté client : mêmes règles (src/lib/forms/devis.ts), messages
+ *   reliés aux champs (aria-describedby / aria-invalid). Sans JavaScript, la
+ *   validation native du navigateur et celle du serveur s'appliquent.
+ * - Pot de miel anti-spam, consentement RGPD explicite.
+ */
+import { site } from '@/config/site';
+import { DEVIS_ENDPOINT, DEVIS_FORM_NAME, HONEYPOT, LIMITS, NEEDS } from '@/lib/forms/devis';
+
+const field =
+  'border-line focus:border-ink w-full border-0 border-b bg-transparent px-0 py-3 text-base transition-colors duration-500 focus:ring-0 focus:outline-none aria-[invalid=true]:border-error';
+const label = 'eyebrow block';
+const error = 'mt-2 text-sm text-error empty:hidden';
+---
+
+<form
+  id="formulaire"
+  name={DEVIS_FORM_NAME}
+  method="POST"
+  action={DEVIS_ENDPOINT}
+  data-netlify="true"
+  netlify-honeypot={HONEYPOT}
+  data-track="devis_submit"
+  class="quote-form"
+>
+  <input type="hidden" name="form-name" value={DEVIS_FORM_NAME} />
+
+  <!-- Pot de miel : masqué aux humains et aux technologies d'assistance. -->
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Ne pas remplir <input name={HONEYPOT} tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div
+    data-summary
+    role="alert"
+    tabindex="-1"
+    class="border-error text-error mb-10 border-l-2 pl-4 text-sm empty:hidden"
+  ></div>
+
+  <fieldset class="border-line border-b pb-10">
+    <legend class="font-display text-subtitle">
+      Votre <em>besoin</em>
+      <span class="text-ink-muted ml-2 align-middle font-sans text-xs">(obligatoire)</span>
+    </legend>
+    <div
+      class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+      role="radiogroup"
+      aria-describedby="err-besoin"
+    >
+      {Object.entries(NEEDS).map(([value, text]) => (
+        <label class="group/need relative cursor-pointer">
+          <input type="radio" name="besoin" value={value} required class="peer sr-only" />
+          <span class="border-line text-ink-muted peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-focus block border px-4 py-4 text-center text-[0.72rem] font-medium tracking-[0.2em] uppercase transition-colors duration-500 group-hover/need:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+            {text}
+          </span>
+        </label>
+      ))}
+    </div>
+    <p id="err-besoin" data-error="besoin" class={error}></p>
+  </fieldset>
+
+  <fieldset class="border-line border-b py-10">
+    <legend class="font-display text-subtitle float-left mb-8 w-full">
+      Votre <em>projet</em>
+    </legend>
+    <div class="clear-left grid gap-x-10 gap-y-8 md:grid-cols-3">
+      <div>
+        <label for="date" class={label}>
+          Date envisagée
+        </label>
+        <input id="date" name="date" type="date" class={field} aria-describedby="err-date" />
+        <p id="err-date" data-error="date" class={error}></p>
+      </div>
+      <div>
+        <label for="lieu" class={label}>
+          Lieu
+        </label>
+        <input
+          id="lieu"
+          name="lieu"
+          type="text"
+          maxlength={LIMITS.lieu}
+          autocomplete="address-level2"
+          placeholder="Ville, adresse ou type de lieu"
+          class={field}
+          aria-describedby="err-lieu"
+        />
+        <p id="err-lieu" data-error="lieu" class={error}></p>
+      </div>
+      <div>
+        <label for="personnes" class={label}>
+          Nombre de personnes
+        </label>
+        <input
+          id="personnes"
+          name="personnes"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max={LIMITS.personnesMax}
+          step="1"
+          class={field}
+          aria-describedby="err-personnes"
+        />
+        <p id="err-personnes" data-error="personnes" class={error}></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="border-line border-b py-10">
+    <legend class="font-display text-subtitle float-left mb-8 w-full">
+      Vos <em>coordonnées</em>
+    </legend>
+    <div class="clear-left grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <div>
+        <label for="nom" class={label}>
+          Nom <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="nom"
+          name="nom"
+          type="text"
+          required
+          maxlength={LIMITS.nom}
+          autocomplete="name"
+          class={field}
+          aria-describedby="err-nom"
+        />
+        <p id="err-nom" data-error="nom" class={error}></p>
+      </div>
+      <div>
+        <label for="societe" class={label}>
+          Société
+        </label>
+        <input
+          id="societe"
+          name="societe"
+          type="text"
+          maxlength={LIMITS.societe}
+          autocomplete="organization"
+          class={field}
+          aria-describedby="err-societe"
+        />
+        <p id="err-societe" data-error="societe" class={error}></p>
+      </div>
+      <div>
+        <label for="email" class={label}>
+          E-mail <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class={field}
+          aria-describedby="err-email"
+        />
+        <p id="err-email" data-error="email" class={error}></p>
+      </div>
+      <div>
+        <label for="telephone" class={label}>
+          Téléphone
+        </label>
+        <input
+          id="telephone"
+          name="telephone"
+          type="tel"
+          autocomplete="tel"
+          class={field}
+          aria-describedby="err-telephone"
+        />
+        <p id="err-telephone" data-error="telephone" class={error}></p>
+      </div>
+      <div class="md:col-span-2">
+        <label for="message" class={label}>
+          Message
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          maxlength={LIMITS.message}
+          placeholder="Format, horaires, contraintes du lieu, questions…"
+          class:list={[field, 'resize-y']}
+          aria-describedby="err-message"
+        ></textarea>
+        <p id="err-message" data-error="message" class={error}></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="pt-10">
+    <div class="flex items-start gap-4">
+      <input
+        id="consentement"
+        name="consentement"
+        type="checkbox"
+        value="oui"
+        required
+        class="accent-ink mt-1 size-4 shrink-0"
+        aria-describedby="err-consentement"
+      />
+      <label for="consentement" class="text-ink-muted max-w-prose text-sm leading-relaxed">
+        J’accepte que {site.name} utilise les informations saisies pour traiter ma demande de devis
+        et me recontacter. <span class="text-ink">(obligatoire)</span>
+        <!-- TODO(client) : lien vers /confidentialite/ dès que la page existe (phase 4). -->
+      </label>
+    </div>
+    <p id="err-consentement" data-error="consentement" class={error}></p>
+
+    <p class="text-ink-muted mt-8 text-xs">* Champs obligatoires.</p>
+
+    <button type="submit" class="btn-line mt-10 cursor-pointer">
+      Envoyer ma demande <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</form>
+
+<script>
+  import { NEEDS, validateDevis, type Field } from '@/lib/forms/devis';
+
+  const FIELD_LABELS: Record<Field, string> = {
+    besoin: 'Type de besoin',
+    date: 'Date envisagée',
+    lieu: 'Lieu',
+    personnes: 'Nombre de personnes',
+    societe: 'Société',
+    nom: 'Nom',
+    email: 'E-mail',
+    telephone: 'Téléphone',
+    message: 'Message',
+    consentement: 'Consentement',
+  };
+
+  const form = document.querySelector<HTMLFormElement>('form.quote-form');
+  if (form) {
+    // Le script prend le relais : messages en français, reliés aux champs.
+    // Sans lui, la validation native du navigateur reste active.
+    form.noValidate = true;
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const params = new URLSearchParams(location.search);
+
+    // Besoin pré-sélectionné depuis une page d'offre (?besoin=location).
+    const need = params.get('besoin');
+    if (need && need in NEEDS) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="besoin"][value="${need}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    const clear = () => {
+      summary.textContent = '';
+      form.querySelectorAll<HTMLElement>('[data-error]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    };
+
+    const show = (errors: Partial<Record<Field, string>>) => {
+      clear();
+      const fields = Object.keys(errors) as Field[];
+      for (const f of fields) {
+        const slot = form.querySelector<HTMLElement>(`[data-error="${f}"]`);
+        if (slot) slot.textContent = errors[f] ?? '';
+        form
+          .querySelectorAll(`[name="${f}"]`)
+          .forEach((el) => el.setAttribute('aria-invalid', 'true'));
+      }
+      summary.textContent = `Vérifiez ${fields.length > 1 ? 'les champs' : 'le champ'} : ${fields
+        .map((f) => FIELD_LABELS[f])
+        .join(', ')}.`;
+      const first = form.querySelector<HTMLElement>(`[name="${fields[0]}"]`);
+      first?.focus();
+    };
+
+    // Retour de la validation serveur (?erreur=nom,email ou ?erreur=envoi).
+    const serverError = params.get('erreur');
+    if (serverError === 'envoi') {
+      summary.textContent =
+        'Votre demande n’a pas pu être envoyée. Merci de réessayer dans quelques instants.';
+    } else if (serverError) {
+      const fields = serverError.split(',').filter((f): f is Field => f in FIELD_LABELS);
+      if (fields.length > 0)
+        show(Object.fromEntries(fields.map((f) => [f, 'Ce champ est à vérifier.'])));
+    }
+
+    form.addEventListener('submit', (event) => {
+      const data = Object.fromEntries(new FormData(form).entries());
+      const result = validateDevis(data);
+      if (!result.ok) {
+        event.preventDefault();
+        show(result.errors);
+        return;
+      }
+      clear();
+      // Point d'accroche pour la mesure d'audience (outil à choisir).
+      form.dispatchEvent(new CustomEvent('kafca:track', { bubbles: true, detail: 'devis_submit' }));
+    });
+  }
+</script>

@@ -27,6 +27,7 @@
   --color-sage: #9a9c80; /* décor uniquement (vapeur, repères) */
   --color-accent: #6a5442; /* brun torréfié, italiques, contraste ≈ 7,3:1 */
   --color-focus: #1d4ed8; /* anneau de focus clavier */
+  --color-error: #9b1c1c; /* erreurs de formulaire, contraste ≈ 7,9:1 */
 
   /* BLOC NOMADE peut avoir sa propre palette (brief section 6).
      TODO(client) : valeurs à remplacer par l'identité BLOC NOMADE. */

@@ -89,5 +89,10 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Aucun script ni asset intégré en ligne : la CSP (netlify.toml)
+      // n'autorise que les scripts servis depuis le domaine ('self').
+      assetsInlineLimit: 0,
+    },
   },
 });

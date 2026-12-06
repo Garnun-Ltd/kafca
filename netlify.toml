@@ -7,6 +7,10 @@
   command = "npm run build && npm run audit:seo"
   publish = "dist"
 
+# Fonctions serveur : validation du formulaire de devis (/api/devis).
+[functions]
+  directory = "netlify/functions"
+
 [build.environment]
   NODE_VERSION = "22.23.5"
 
