@@ -1,0 +1,67 @@
+---
+/**
+ * En-tête KAFCA, commun à tout le site (BLOC NOMADE compris).
+ * Menu mobile en <details> : fonctionne sans JavaScript.
+ */
+import { readyLinks, site } from '@/config/site';
+
+const links = readyLinks(site.nav);
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+---
+
+<header class="border-line bg-paper/95 sticky top-0 z-40 border-b backdrop-blur-sm">
+  <div class="container-site flex h-16 items-center justify-between md:h-20">
+    <a href="/" class="font-display text-2xl tracking-[0.28em] md:text-[1.7rem]">
+      {site.name}
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden md:block">
+      <ul class="flex items-center gap-9">
+        {links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              aria-current={isCurrent(l.href) ? 'page' : undefined}
+              class:list={[
+                'link-underline py-1 text-[0.8rem] font-medium tracking-[0.16em] uppercase transition-colors',
+                isCurrent(l.href) ? 'text-ink' : 'text-ink-muted hover:text-ink',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="group/menu md:hidden">
+      <summary class="flex cursor-pointer list-none items-center gap-2 py-2 text-xs font-medium tracking-[0.16em] uppercase [&::-webkit-details-marker]:hidden">
+        <span class="group-open/menu:hidden">Menu</span>
+        <span class="hidden group-open/menu:inline">Fermer</span>
+        <span aria-hidden="true" class="relative block h-2.5 w-5">
+          <span class="bg-ink absolute top-0 left-0 h-px w-full transition-transform group-open/menu:translate-y-[5px] group-open/menu:rotate-45"></span>
+          <span class="bg-ink absolute bottom-0 left-0 h-px w-full transition-transform group-open/menu:-translate-y-[4px] group-open/menu:-rotate-45"></span>
+        </span>
+      </summary>
+      <nav
+        aria-label="Navigation principale (mobile)"
+        class="border-line bg-paper absolute inset-x-0 top-16 border-b"
+      >
+        <ul class="container-site flex flex-col py-4">
+          {links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                aria-current={isCurrent(l.href) ? 'page' : undefined}
+                class="font-display block py-3 text-3xl"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

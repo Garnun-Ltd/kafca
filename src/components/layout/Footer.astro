@@ -1,0 +1,58 @@
+---
+import { readyLinks, site } from '@/config/site';
+
+const main = readyLinks(site.nav).filter((l) => l.href !== '/');
+const secondary = readyLinks(site.footerNav);
+const socials = Object.entries(site.social).filter(([, url]) => url.length > 0);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-line mt-section border-t">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <div class="md:col-span-5">
+      <p class="font-display text-3xl tracking-[0.28em]">{site.name}</p>
+      <p class="eyebrow mt-4">{site.tagline}</p>
+    </div>
+
+    <nav aria-label="Pied de page" class="grid gap-10 sm:grid-cols-2 md:col-span-7">
+      <div>
+        <p class="eyebrow mb-5">Activités</p>
+        <ul class="space-y-3">
+          {main.map((l) => (
+            <li>
+              <a href={l.href} class="link-underline text-sm">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {(secondary.length > 0 || socials.length > 0) && (
+        <div>
+          <p class="eyebrow mb-5">Informations</p>
+          <ul class="space-y-3">
+            {secondary.map((l) => (
+              <li>
+                <a href={l.href} class="link-underline text-sm">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            {socials.map(([name, url]) => (
+              <li>
+                <a href={url} rel="noopener" class="link-underline text-sm capitalize">
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </nav>
+  </div>
+  <div class="border-line border-t">
+    <p class="container-site text-ink-muted py-6 text-xs">
+      © {year} {site.name}
+    </p>
+  </div>
+</footer>
