@@ -1,2 +1,114 @@
-# kafca
-Masterclass, Shop and BLOC NOMADE
+# KAFCA — site vitrine et boutique
+
+Site de la marque KAFCA : **BLOC NOMADE** (coffee shop mobile), **MASTERCLASS** (ateliers) et **SHOP** (cafés et matériel, via Shopify).
+
+- Cahier des charges technique et règles du projet : [`CLAUDE.md`](./CLAUDE.md)
+- Stack : Astro 7 (statique), Tailwind CSS 4, TypeScript, Netlify, Shopify Storefront API (phase 3), Luma (liens sortants).
+
+> ⚠️ Ce projet est **totalement indépendant de BLOC PASS**. Ne jamais réutiliser ni modifier le site Netlify ou le projet Supabase BLOC PASS.
+
+## Prérequis
+
+- Node.js ≥ 22.23.4 (voir `.nvmrc`)
+- npm
+
+## Installation
+
+```bash
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+Le site tourne sur http://localhost:4321.
+
+## Commandes
+
+| Commande            | Rôle                                                |
+| ------------------- | --------------------------------------------------- |
+| `npm run dev`       | Serveur de développement                            |
+| `npm run build`     | Génère le site statique dans `dist/`                |
+| `npm run preview`   | Sert le contenu de `dist/` en local                 |
+| `npm run check`     | Vérification des types (Astro + TypeScript)         |
+| `npm run lint`      | ESLint                                              |
+| `npm run format`    | Formate le code avec Prettier                       |
+| `npm run audit:seo` | Audit SEO du build (à lancer après `build`)         |
+| `npm run ci`        | Toute la chaîne : types, lint, format, build, audit |
+
+## Variables d'environnement
+
+Documentées dans [`.env.example`](./.env.example). À renseigner dans Netlify : _Site configuration > Environment variables_. **Aucun secret dans le dépôt.**
+
+| Variable                           | Public | Rôle                                                   |
+| ---------------------------------- | :----: | ------------------------------------------------------ |
+| `PUBLIC_SITE_URL`                  |  oui   | URL canonique du site (sans slash final)               |
+| `SITE_INDEXABLE`                   |  non   | Verrou de mise en ligne (voir ci-dessous)              |
+| `PUBLIC_SHOPIFY_STORE_DOMAIN`      |  oui   | `xxx.myshopify.com`                                    |
+| `PUBLIC_SHOPIFY_STOREFRONT_TOKEN`  |  oui   | Jeton public Storefront (panier, navigateur)           |
+| `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` |  non   | Jeton privé Storefront (build uniquement)              |
+| `SHOPIFY_API_VERSION`              |  non   | Version de l'API Storefront, ex. `2026-07`             |
+| `PUBLIC_ANALYTICS_ID`              |  oui   | Mesure d'audience (outil à choisir)                    |
+| `NETLIFY_BUILD_HOOK_URL`           |  non   | Build hook déclenché par les webhooks produits Shopify |
+
+## Indexation : le verrou de mise en ligne
+
+Le site n'est indexable par les moteurs **que si les deux conditions sont réunies** :
+
+1. le déploiement est le contexte Netlify `production` (`CONTEXT=production`, fourni par Netlify) ;
+2. `SITE_INDEXABLE=true` est défini dans Netlify.
+
+Dans tous les autres cas (local, prévisualisations, branches, production avant lancement), trois protections s'appliquent :
+
+- `<meta name="robots" content="noindex, nofollow">` sur chaque page ;
+- `robots.txt` en `Disallow: /` ;
+- en-tête HTTP `X-Robots-Tag: noindex, nofollow` (fichier `_headers` généré au build).
+
+**Jour du lancement** : passer `SITE_INDEXABLE` à `true` dans Netlify, puis redéployer.
+
+La 404, le panier et les pages de confirmation restent en `noindex` en toutes circonstances et sont exclus du sitemap.
+
+## Contrôles SEO automatiques
+
+`npm run audit:seo` analyse chaque page de `dist/` et fait échouer le build (Netlify et GitHub Actions) si :
+
+- la page n'a pas exactement un `h1` ;
+- le `title` ou la meta description manque, ou est dupliqué sur une autre page ;
+- la canonical n'est pas absolue, n'a pas de slash final ou ne correspond pas à l'URL ;
+- une balise Open Graph ou Twitter Card manque ;
+- le fil d'Ariane ou le JSON-LD `BreadcrumbList` manque (hors accueil) ;
+- un JSON-LD est invalide ;
+- une image n'a pas d'`alt` ou de dimensions explicites ;
+- un lien interne est cassé ou n'a pas de slash final.
+
+Il signale aussi (sans bloquer) les titles de plus de 65 caractères et les descriptions de plus de 160.
+
+## Où modifier quoi
+
+| Besoin                                       | Fichier                  |
+| -------------------------------------------- | ------------------------ |
+| Nom de marque, baseline, réseaux, navigation | `src/config/site.ts`     |
+| Textes des trois cartes de l'accueil         | `src/config/site.ts`     |
+| Couleurs, polices, espacements (identité)    | `src/styles/global.css`  |
+| Fiche technique BLOC NOMADE                  | `src/data/bloc-specs.ts` |
+| Redirections 301                             | `public/_redirects`      |
+| En-têtes de sécurité, configuration du build | `netlify.toml`           |
+
+Un lien n'apparaît dans la navigation que si sa page existe (`ready: true` dans `src/config/site.ts`).
+
+## Déploiement Netlify
+
+1. Créer un **nouveau** site Netlify relié à ce dépôt (jamais le site BLOC PASS).
+2. La configuration est lue depuis `netlify.toml` : commande `npm run build && npm run audit:seo`, dossier `dist`.
+3. Renseigner les variables d'environnement, en laissant `SITE_INDEXABLE=false` jusqu'au lancement.
+4. Activer HTTPS (Let's Encrypt) une fois le domaine branché.
+5. Google Search Console : déposer le fichier de vérification fourni par Google dans `public/`.
+
+## Accès à transmettre au client
+
+- [ ] Dépôt GitHub (propriété ou accès administrateur)
+- [ ] Site Netlify (propriété du compte d'équipe)
+- [ ] Boutique Shopify (le client est propriétaire, le prestataire est collaborateur)
+- [ ] Bureau d'enregistrement du nom de domaine
+- [ ] Google Search Console
+- [ ] Outil de mesure d'audience
+- [ ] Comptes Luma
