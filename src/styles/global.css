@@ -1,9 +1,11 @@
 /*
  * KAFCA — styles globaux et design tokens.
  *
- * Direction artistique provisoire : sobre, fond blanc, typographie élégante.
- * L'identité définitive (fournie par le client) se branche ici, en ne
- * modifiant que les valeurs des tokens ci-dessous.
+ * Direction artistique provisoire : « finesse japonaise ».
+ * Fond blanc, beaucoup de vide (ma 間), encre sumi, filets très fins,
+ * serif élégant, italiques pour la seconde voix, mouvements lents.
+ * Références étudiées : Meiso (The Offsite), Yushi Design Studio, Nogiku,
+ * 9bar. L'identité définitive se branche ici, en ne modifiant que les tokens.
  */
 
 @import 'tailwindcss';
@@ -15,18 +17,21 @@
 
 @theme {
   /* --- Couleurs -------------------------------------------------------- */
-  --color-paper: #ffffff;
-  --color-ink: #171614; /* texte principal, contraste ≈ 18:1 */
-  --color-ink-muted: #5a564f; /* texte secondaire, contraste ≈ 7:1 (AA) */
-  --color-line: #e6e3de; /* filets et séparateurs */
-  --color-placeholder: #edebe7; /* blocs gris remplaçant les photos */
-  --color-accent: #6b4e37; /* touche café, contraste ≈ 8:1 sur blanc */
+  --color-paper: #ffffff; /* fond principal */
+  --color-washi: #f7f5f0; /* papier washi : sections alternées, pied de page */
+  --color-ink: #1c1b19; /* encre sumi, contraste ≈ 17:1 */
+  --color-ink-muted: #5f5b54; /* texte secondaire, contraste ≈ 6,6:1 (AA) */
+  --color-line: #e4e0d8; /* filets */
+  --color-placeholder: #ecebe6; /* blocs gris remplaçant les photos */
+  --color-sand: #c0b4a2; /* décor uniquement (jamais pour du texte) */
+  --color-sage: #9a9c80; /* décor uniquement (vapeur, repères) */
+  --color-accent: #6a5442; /* brun torréfié, italiques, contraste ≈ 7,3:1 */
   --color-focus: #1d4ed8; /* anneau de focus clavier */
 
   /* BLOC NOMADE peut avoir sa propre palette (brief section 6).
      TODO(client) : valeurs à remplacer par l'identité BLOC NOMADE. */
-  --color-bloc-ink: #171614;
-  --color-bloc-accent: #6b4e37;
+  --color-bloc-ink: #1c1b19;
+  --color-bloc-accent: #6a5442;
 
   /* --- Typographies ---------------------------------------------------- */
   --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
@@ -35,25 +40,28 @@
     sans-serif;
 
   /* Échelle fluide : mobile → desktop. */
-  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.015em;
-  --text-title: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-  --text-title--line-height: 1.08;
-  --text-subtitle: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-subtitle--line-height: 1.2;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --text-lead--line-height: 1.6;
+  --text-display: clamp(2.9rem, 1.6rem + 5.6vw, 6.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.01em;
+  --text-subtitle: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  --text-subtitle--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --text-lead--line-height: 1.75;
 
   /* --- Espacements, rayons, largeurs ----------------------------------- */
-  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
-  --spacing-section: clamp(4rem, 2.5rem + 6vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3.75rem);
+  --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
   --radius-card: 0;
-  --container-site: 84rem;
-  --container-prose: 40rem;
+  --container-site: 88rem;
+  --container-prose: 38rem;
 
   /* --- Mouvements ------------------------------------------------------ */
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Décélération longue et douce, sans rebond. */
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-breath: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 @layer base {
@@ -65,13 +73,20 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
+    font-weight: 380;
     font-feature-settings: 'ss01', 'cv11';
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-normal text-balance;
+    @apply font-display text-balance;
+    font-weight: 360;
+  }
+
+  em {
+    @apply text-accent;
+    font-weight: 330;
   }
 
   p {
@@ -87,16 +102,6 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
 }
 
 @layer components {
@@ -104,23 +109,57 @@
     @apply mx-auto w-full max-w-site px-gutter;
   }
 
-  /* Petit sur-titre en capitales espacées. */
+  /* Étiquette en capitales très espacées. */
   .eyebrow {
-    @apply text-xs font-medium tracking-[0.22em] uppercase text-ink-muted;
+    @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
   }
 
-  /* Lien texte avec soulignement animé. */
+  /* Étiquette entre crochets fins : [ Bloc Nomade ]. */
+  .bracket::before {
+    content: '[\2009';
+  }
+  .bracket::after {
+    content: '\2009]';
+  }
+
+  /* Texte vertical (tategaki), purement décoratif. */
+  .vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Lien texte avec soulignement qui se trace. */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 0.5s var(--ease-soft);
+    transition: background-size 0.7s var(--ease-soft);
   }
   .link-underline:hover,
   .link-underline:focus-visible,
   .group:hover .link-underline {
     background-size: 100% 1px;
+  }
+
+  /* Bouton au filet fin, rempli à l'encre au survol. */
+  .btn-line {
+    @apply border-ink text-ink relative inline-flex items-center gap-3 overflow-hidden border px-7 py-3.5 text-[0.7rem] font-medium tracking-[0.24em] uppercase;
+    transition: color 0.6s var(--ease-soft);
+    isolation: isolate;
+  }
+  .btn-line::before {
+    content: '';
+    @apply bg-ink absolute inset-0 -z-10;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.6s var(--ease-soft);
+  }
+  .btn-line:hover {
+    @apply text-paper;
+  }
+  .btn-line:hover::before {
+    transform: scaleY(1);
   }
 }
 
@@ -137,4 +176,171 @@
 .theme-bloc {
   --color-ink: var(--color-bloc-ink);
   --color-accent: var(--color-bloc-accent);
+}
+
+/* =========================================================================
+ * MOUVEMENT — 100 % CSS, aucun JavaScript (brief section 5).
+ * Tout est désactivé si l'utilisateur demande moins d'animations.
+ * ========================================================================= */
+
+@keyframes mist-in {
+  /* « Émerger de la brume » : du flou au net (inspiration Yushi).
+     Opacité de départ > 0 pour ne pas retarder le LCP. */
+  from {
+    opacity: 0.08;
+    filter: blur(14px);
+    transform: translateY(0.25em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes curtain {
+  /* Rideau qui se lève sur l'image (inspiration Meiso). */
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tracking-in {
+  from {
+    letter-spacing: 0.06em;
+    opacity: 0.2;
+  }
+  to {
+    letter-spacing: 0.32em;
+    opacity: 1;
+  }
+}
+
+@keyframes steam {
+  /* Vapeur / lumière : nappes floues qui respirent lentement. */
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0) scale(0.92);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(1.5rem, -4rem, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --- Au chargement (time-based) ------------------------------------- */
+  .anim-mist {
+    animation: mist-in 1.6s var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .anim-fade {
+    animation: fade-up 1.2s var(--ease-soft) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  .anim-tracking {
+    animation: tracking-in 1.8s var(--ease-soft) both;
+  }
+  .anim-steam {
+    animation: steam var(--dur, 9s) var(--ease-breath) infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* --- Au défilement (scroll-driven, amélioration progressive) --------- */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      /* Terminé dès que l'élément est entièrement visible : aucun texte
+         lisible ne reste semi-transparent (contraste AA). */
+      animation: fade-up auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .reveal-curtain {
+      animation: curtain auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .reveal-rule {
+      transform-origin: left;
+      animation: draw-x auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .reveal-rule-y {
+      transform-origin: top;
+      animation: draw-y auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+/* Repère de progression vertical (inspiration de la boussole Yushi).
+   Visible uniquement si le navigateur gère scroll(). */
+.scroll-marker {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .scroll-marker {
+      display: flex;
+    }
+    .scroll-marker__fill {
+      transform-origin: top;
+      /* Timeline passée par une variable : sinon la minification fusionne
+         en un raccourci `animation` invalide (scroll() n'y est pas admis). */
+      --root-timeline: scroll(root);
+      animation: draw-y auto linear both;
+      animation-timeline: var(--root-timeline);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-steam {
+    display: none;
+  }
 }
