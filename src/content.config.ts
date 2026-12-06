@@ -45,4 +45,67 @@ const bloc = defineCollection({
   }),
 });
 
-export const collections = { bloc };
+/** Lien de réservation : uniquement une page Luma (brief section 6). */
+const lumaUrl = z
+  .url()
+  .refine((u) => ['lu.ma', 'luma.com', 'www.luma.com'].includes(new URL(u).hostname), {
+    message: 'Le lien de réservation doit être une page Luma (lu.ma ou luma.com).',
+  });
+
+/** Date-heure ISO 8601 avec fuseau explicite, ex. 2027-03-14T10:00:00+01:00. */
+const isoDateTime = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/, {
+    message: 'Date attendue au format 2027-03-14T10:00:00+01:00 (fuseau obligatoire).',
+  });
+
+const place = z.object({
+  name: z.string(),
+  streetAddress: z.string().optional(),
+  postalCode: z.string().optional(),
+  addressLocality: z.string(),
+});
+
+/** Ateliers MASTERCLASS : une fiche par atelier. */
+const masterclass = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/masterclass' }),
+  schema: z.object({
+    /**
+     * Fiche d'exemple fictive : construite en local, en CI et en
+     * prévisualisation, JAMAIS en production. Toujours en noindex.
+     */
+    draft: z.boolean().default(false),
+    order: z.number().int(),
+    seoTitle: z.string().max(52),
+    description: z.string().min(70).max(160),
+    thematique: z.enum(['slow-coffee', 'espresso']),
+    eyebrow: z.string(),
+    title: z.string(),
+    titleItalic: z.string().optional(),
+    lead: z.string(),
+    summary: z.string(),
+    /** Champs TODO(client) : null = non affiché. */
+    durationMinutes: z.number().int().positive().nullable().default(null),
+    priceEur: z.number().positive().nullable().default(null),
+    level: z.string().nullable().default(null),
+    place: place.nullable().default(null),
+    /** Page Luma de l'atelier (repli si une session n'a pas son propre lien). */
+    lumaUrl: lumaUrl.nullable().default(null),
+    contenu: z.array(z.string()).default([]),
+    materiel: z.array(z.string()).default([]),
+    /** Sessions datées. Vide = « dates à venir », aucun balisage Event. */
+    sessions: z
+      .array(
+        z.object({
+          start: isoDateTime,
+          end: isoDateTime.optional(),
+          lumaUrl: lumaUrl.optional(),
+          place: place.optional(),
+        }),
+      )
+      .default([]),
+    visuals: z.array(z.object({ ratio: z.string(), alt: z.string() })).default([]),
+  }),
+});
+
+export const collections = { bloc, masterclass };

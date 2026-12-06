@@ -3,6 +3,7 @@
  */
 import type {
   BreadcrumbList,
+  Event,
   FAQPage,
   Organization,
   Service,
@@ -132,5 +133,60 @@ export function faqSchema(items: FaqEntry[]): WithContext<FAQPage> {
       name: i.question,
       acceptedAnswer: { '@type': 'Answer', text: i.answer },
     })),
+  };
+}
+
+/**
+ * Event (fiches masterclass) : UNIQUEMENT pour une session réellement datée,
+ * avec un lieu (exigé par Google) ; prix et lien Luma s'ils sont renseignés.
+ */
+export function eventSchema(
+  opts: {
+    name: string;
+    description: string;
+    path: string;
+    start: string;
+    end?: string;
+    place: {
+      name: string;
+      streetAddress?: string;
+      postalCode?: string;
+      addressLocality: string;
+    };
+    priceEur: number | null;
+    bookingUrl: string | null;
+  },
+  base: URL,
+): WithContext<Event> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path, base),
+    startDate: opts.start,
+    ...(opts.end && { endDate: opts.end }),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: opts.place.name,
+      address: {
+        '@type': 'PostalAddress',
+        ...(opts.place.streetAddress && { streetAddress: opts.place.streetAddress }),
+        ...(opts.place.postalCode && { postalCode: opts.place.postalCode }),
+        addressLocality: opts.place.addressLocality,
+        addressCountry: 'FR',
+      },
+    },
+    organizer: { '@id': `${base.origin}/#organization` },
+    ...(opts.bookingUrl && {
+      offers: {
+        '@type': 'Offer',
+        url: opts.bookingUrl,
+        availability: 'https://schema.org/InStock',
+        ...(opts.priceEur !== null && { price: opts.priceEur, priceCurrency: 'EUR' }),
+      },
+    }),
   };
 }
