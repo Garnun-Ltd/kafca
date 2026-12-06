@@ -1,0 +1,118 @@
+---
+/**
+ * Choix de la variante, quantité et ajout au panier.
+ * - Une variante par bouton radio (format, mouture…) : utilisable sans script.
+ * - Le script rafraîchit prix et disponibilité (/api/produit) puis ajoute
+ *   au panier via le tiroir (événement kafca:cart-add).
+ * - Sans JavaScript, l'ajout est impossible : un message l'indique.
+ */
+import { shopSettings } from '@/data/shop';
+import { defaultVariant, formatMoney } from '@/lib/shopify/format';
+import { isDefaultVariantTitle } from '@/lib/shopify/normalize';
+import type { Product } from '@/lib/shopify/types';
+
+interface Props {
+  product: Product;
+  /** Rafraîchir prix et stock via /api/produit (faux pour le catalogue fictif). */
+  live: boolean;
+}
+
+const { product, live } = Astro.props;
+const selected = defaultVariant(product);
+const multiple = product.variants.length > 1;
+const variantsJson = JSON.stringify(
+  product.variants.map((v) => ({
+    id: v.id,
+    availableForSale: v.availableForSale,
+    price: v.price,
+    compareAtPrice: v.compareAtPrice,
+  })),
+);
+---
+
+<form
+  class="product-form"
+  data-product-form
+  data-handle={product.handle}
+  data-product-title={product.title}
+  data-live={live ? 'true' : undefined}
+>
+  <script type="application/json" data-variants set:html={variantsJson} />
+  <p class="font-display text-3xl" data-price aria-live="polite">
+    {selected && formatMoney(selected.price)}
+    {selected?.compareAtPrice && selected.compareAtPrice.amount > selected.price.amount && (
+      <s class="text-ink-muted ml-3 text-xl">{formatMoney(selected.compareAtPrice)}</s>
+    )}
+  </p>
+
+  {multiple ? (
+    <fieldset class="mt-8">
+      <legend class="eyebrow">
+        {product.options.map((o) => o.name).join(' · ') || 'Variante'}
+      </legend>
+      <div class="mt-4 grid gap-2 sm:grid-cols-2">
+        {product.variants.map((v) => (
+          <label class="group/variant relative cursor-pointer">
+            <input
+              type="radio"
+              name="variant"
+              value={v.id}
+              checked={v.id === selected?.id}
+              disabled={!v.availableForSale}
+              class="peer sr-only"
+              data-variant-input
+            />
+            <span class="border-line text-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-disabled:text-ink-muted peer-focus-visible:outline-focus flex items-baseline justify-between gap-3 border px-4 py-3 text-sm transition-colors duration-500 group-hover/variant:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-disabled:cursor-not-allowed peer-disabled:line-through">
+              <span>{v.title}</span>
+              <span data-variant-price={v.id}>
+                {v.availableForSale ? formatMoney(v.price) : 'Épuisé'}
+              </span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  ) : (
+    selected && <input type="hidden" name="variant" value={selected.id} data-variant-input />
+  )}
+  {!multiple && selected && !isDefaultVariantTitle(selected.title) && (
+    <p class="text-ink-muted mt-3 text-sm">{selected.title}</p>
+  )}
+
+  <div class="mt-8 flex flex-wrap items-end gap-4">
+    <div>
+      <label for="quantite" class="eyebrow block">
+        Quantité
+      </label>
+      <input
+        id="quantite"
+        name="quantite"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        max={shopSettings.maxQuantity}
+        step="1"
+        value="1"
+        class="border-line focus:border-ink mt-2 w-20 border-0 border-b bg-transparent px-0 py-2 text-base focus:ring-0 focus:outline-none"
+      />
+    </div>
+    <button
+      type="submit"
+      class="btn-line cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+      disabled
+      data-add-button
+    >
+      <span data-add-label>{product.availableForSale ? 'Ajouter au panier' : 'Épuisé'}</span>
+    </button>
+  </div>
+  <p data-product-status role="status" class="text-ink-muted mt-4 min-h-5 text-sm"></p>
+  <noscript>
+    <p class="text-ink-muted mt-4 text-sm">
+      Le panier nécessite JavaScript. Activez-le pour commander.
+    </p>
+  </noscript>
+</form>
+
+<script>
+  import '@/scripts/product';
+</script>

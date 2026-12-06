@@ -1,24 +1,89 @@
 ---
 /**
- * SHOP — page d'attente (phase 0). Contenu complet en phase 3 :
- * catalogue Shopify (API Storefront), collections, fiches, panier.
+ * SHOP — entrée de la boutique : collections de lancement (Shopify).
+ * Boutique non branchée en production : page « en préparation ».
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/ui/SectionIntro.astro';
-import ComingSoon from '@/components/ui/ComingSoon.astro';
+import FictionalBanner from '@/components/ui/FictionalBanner.astro';
+import ShopImage from '@/components/shop/ShopImage.astro';
+import { collectionHref, collectionLabel, collectionProducts, getCatalog } from '@/lib/shop';
+
+const catalog = await getCatalog();
+const collections = catalog.collections.filter((c) => collectionProducts(catalog, c).length > 0);
+const countLabel = (n: number) => `${n} produit${n > 1 ? 's' : ''}`;
 ---
 
 <BaseLayout
-  title="Shop, café de spécialité et matériel en ligne"
-  description="La boutique KAFCA : cafés de spécialité en grains et moulus, matériel d’extraction douce, équipement et kits V60 et Chemex."
+  title="Café de spécialité en ligne"
+  description="La boutique KAFCA : cafés de spécialité, matériel d’extraction douce, équipement et kits pour préparer un café de spécialité chez soi."
+  noindex={catalog.source === 'fixtures'}
   breadcrumbs={[{ name: 'Shop' }]}
 >
+  {catalog.source === 'fixtures' && (
+    <FictionalBanner label="Catalogue d’exemple fictif · boutique Shopify non branchée" />
+  )}
+
   <SectionIntro
-    eyebrow="Cafés & matériel"
+    eyebrow="Shop · Boutique en ligne"
     title="Le shop,"
-    titleItalic="cafés de spécialité et matériel."
-    lead="Une sélection de cafés de spécialité et le matériel pour les préparer : extraction douce, équipement et kits pour bien commencer."
+    titleItalic="cafés et matériel de préparation."
+    lead="Des cafés de spécialité et le matériel pour les préparer : extraction douce, équipement et kits pour bien commencer."
+    visualAlt="Sachets de café et matériel de préparation sur un plan de travail"
   >
-    <ComingSoon phase="phase 3" />
+    {collections.length === 0 && (
+      <p class="border-line text-ink-muted anim-fade mt-10 border-l-2 pl-4 text-sm">
+        La boutique ouvre prochainement.
+      </p>
+    )}
   </SectionIntro>
+
+  {collections.length > 0 && (
+    <section aria-labelledby="collections" class="container-site pt-section">
+      <p class="eyebrow reveal">Collections</p>
+      <h2 id="collections" class="text-title reveal mt-6">
+        Parcourir
+        <br />
+        <em>la boutique.</em>
+      </h2>
+      <ul class="mt-14 grid gap-14 sm:grid-cols-2 md:mt-20 md:gap-8 lg:grid-cols-4">
+        {collections.map((c, i) => (
+          <li class="group relative">
+            <div class="reveal-curtain overflow-hidden">
+              <ShopImage
+                image={c.image}
+                fallbackAlt={collectionLabel(c)}
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="relative mt-6 flex items-baseline justify-between pb-3">
+              <h3 class="font-display text-3xl leading-none">
+                <a
+                  href={collectionHref(c)}
+                  class="after:absolute after:inset-0 focus-visible:outline-none"
+                >
+                  {collectionLabel(c)}
+                </a>
+              </h3>
+              <span class="text-ink-muted text-[0.68rem] tracking-[0.24em]" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span
+                aria-hidden="true"
+                class="reveal-rule bg-line absolute inset-x-0 bottom-0 h-px"
+              />
+            </div>
+            <p class="text-ink-muted mt-4 text-sm">
+              {countLabel(collectionProducts(catalog, c).length)}
+            </p>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>

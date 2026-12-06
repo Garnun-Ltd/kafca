@@ -1,0 +1,102 @@
+---
+/**
+ * Panier en tiroir latéral (brief section 6).
+ * <dialog> natif : piège du focus, fermeture par Échap, retour du focus
+ * sur le bouton d'ouverture. Contenu rendu par src/scripts/cart.ts.
+ */
+import { shopSettings } from '@/data/shop';
+import { SHOP_ROOT } from '@/lib/shop';
+---
+
+<dialog
+  id="panier"
+  aria-labelledby="panier-titre"
+  class="cart-drawer bg-paper text-ink backdrop:bg-ink/30 m-0 ml-auto h-dvh max-h-none w-full max-w-md p-0"
+  data-cart-drawer
+>
+  <div class="flex h-full flex-col">
+    <div class="border-line flex items-center justify-between border-b px-6 py-5">
+      <h2 id="panier-titre" class="font-display text-3xl">
+        Panier
+      </h2>
+      <button type="button" class="eyebrow cursor-pointer py-2" data-cart-close>
+        Fermer <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <p data-cart-status role="status" class="sr-only"></p>
+    <p
+      data-cart-error
+      role="alert"
+      class="border-error text-error mx-6 mt-6 border-l-2 pl-4 text-sm empty:hidden"
+    ></p>
+
+    <div class="flex-1 overflow-y-auto px-6">
+      <p data-cart-loading class="text-ink-muted py-10 text-sm" hidden>
+        Chargement…
+      </p>
+      <div data-cart-empty hidden class="py-10">
+        <p class="font-display text-2xl">
+          Votre panier est <em>vide.</em>
+        </p>
+        <a href={SHOP_ROOT} class="btn-line mt-8">
+          Découvrir la boutique
+        </a>
+      </div>
+      <ul data-cart-lines class="divide-line divide-y"></ul>
+    </div>
+
+    <div data-cart-footer hidden class="border-line border-t px-6 py-6">
+      <p class="flex items-baseline justify-between">
+        <span class="eyebrow">Sous-total</span>
+        <span class="font-display text-2xl" data-cart-subtotal></span>
+      </p>
+      <p class="text-ink-muted mt-2 text-xs">{shopSettings.checkoutNote}</p>
+      <button
+        type="button"
+        class="bg-ink text-paper mt-6 w-full cursor-pointer px-6 py-4 text-[0.72rem] font-medium tracking-[0.24em] uppercase transition-opacity disabled:opacity-50"
+        data-cart-checkout
+      >
+        Passer commande <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <template data-cart-line>
+    <li class="flex gap-4 py-5">
+      <div class="bg-placeholder size-20 shrink-0 overflow-hidden">
+        <img data-line-image alt="" width="80" height="80" class="size-20 object-cover" hidden />
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col">
+        <a data-line-link class="font-display text-xl leading-tight"></a>
+        <p data-line-variant class="text-ink-muted mt-1 text-xs"></p>
+        <p data-line-unavailable class="text-error mt-1 text-xs" hidden>
+          Plus disponible
+        </p>
+        <div class="mt-3 flex items-center justify-between gap-3">
+          <div class="border-line flex items-center border">
+            <button type="button" class="size-9 cursor-pointer" data-line-minus>
+              −
+            </button>
+            <span data-line-qty class="w-8 text-center text-sm" aria-live="off"></span>
+            <button type="button" class="size-9 cursor-pointer" data-line-plus>
+              +
+            </button>
+          </div>
+          <span data-line-total class="text-sm"></span>
+        </div>
+        <button
+          type="button"
+          class="text-ink-muted link-underline mt-3 self-start cursor-pointer text-xs"
+          data-line-remove
+        >
+          Retirer
+        </button>
+      </div>
+    </li>
+  </template>
+</dialog>
+
+<script>
+  import '@/scripts/cart';
+</script>

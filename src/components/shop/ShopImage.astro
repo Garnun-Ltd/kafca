@@ -1,0 +1,47 @@
+---
+/**
+ * Image produit servie par le CDN Shopify (WebP, srcset, dimensions explicites).
+ * Sans image : bloc gris à la bonne proportion.
+ * Texte alternatif : celui saisi dans Shopify, sinon le nom du produit.
+ */
+import Placeholder from '@/components/ui/Placeholder.astro';
+import type { ShopImage } from '@/lib/shopify/types';
+
+interface Props {
+  image: ShopImage | null | undefined;
+  fallbackAlt: string;
+  sizes: string;
+  /** Image au-dessus de la ligne de flottaison (LCP). */
+  eager?: boolean;
+  ratioClass?: string;
+  class?: string;
+}
+
+const {
+  image,
+  fallbackAlt,
+  sizes,
+  eager = false,
+  ratioClass = 'aspect-[4/5]',
+  class: className,
+} = Astro.props;
+const width = image?.width ?? 1200;
+const height = image?.height ?? 1500;
+---
+
+{image ? (
+  <img
+    src={image.url}
+    srcset={image.srcset.map((s) => `${s.url} ${s.width}w`).join(', ')}
+    sizes={sizes}
+    alt={image.altText ?? fallbackAlt}
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding={eager ? 'sync' : 'async'}
+    fetchpriority={eager ? 'high' : undefined}
+    class:list={['bg-placeholder h-auto w-full object-cover', ratioClass, className]}
+  />
+) : (
+  <Placeholder ratioClass={ratioClass} class={className} />
+)}

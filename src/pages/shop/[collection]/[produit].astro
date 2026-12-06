@@ -1,0 +1,175 @@
+---
+/**
+ * Fiche produit (brief section 6).
+ * - Une seule URL par produit : sous sa collection principale (première
+ *   collection de lancement qui le contient).
+ * - JSON-LD Product + une Offer par variante, prix visibles sur la page.
+ * - Prix et disponibilité rafraîchis à l'affichage (/api/produit).
+ * TODO(phase 4) : lien vers le guide associé (collection guides).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FictionalBanner from '@/components/ui/FictionalBanner.astro';
+import ShopImage from '@/components/shop/ShopImage.astro';
+import AddToCart from '@/components/shop/AddToCart.astro';
+import ProductCard from '@/components/shop/ProductCard.astro';
+import { site } from '@/config/site';
+import { productSchema } from '@/lib/seo';
+import { excerpt } from '@/lib/shopify/format';
+import { isDefaultVariantTitle } from '@/lib/shopify/normalize';
+import {
+  collectionHref,
+  collectionLabel,
+  collectionProducts,
+  getCatalog,
+  primaryCollection,
+  productHref,
+  type Catalog,
+} from '@/lib/shop';
+import type { Collection, Product } from '@/lib/shopify/types';
+
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  return [...catalog.products.values()].flatMap((product) => {
+    const collection = primaryCollection(catalog, product.handle);
+    return collection
+      ? [
+          {
+            params: { collection: collection.handle, produit: product.handle },
+            props: { product, collection, catalog },
+          },
+        ]
+      : [];
+  });
+}
+
+interface Props {
+  product: Product;
+  collection: Collection;
+  catalog: Catalog;
+}
+
+const { product, collection, catalog } = Astro.props;
+const label = collectionLabel(collection);
+const path = productHref(catalog, product.handle)!;
+const base = Astro.site ?? new URL(Astro.url.origin);
+const fixtures = catalog.source === 'fixtures';
+const description =
+  product.seoDescription ??
+  (product.description.length >= 70
+    ? excerpt(product.description)
+    : `${product.title}, ${label.toLowerCase()} sur la boutique ${site.name} : café de spécialité et matériel de préparation.`);
+const related = collectionProducts(catalog, collection)
+  .filter((p) => p.handle !== product.handle)
+  .slice(0, 3);
+
+const firstImage = product.images[0];
+const ogImage =
+  firstImage?.width && firstImage.height
+    ? {
+        src: firstImage.srcset.at(-1)!.url,
+        width: firstImage.srcset.at(-1)!.width,
+        height: Math.round(
+          (firstImage.height / firstImage.width) * firstImage.srcset.at(-1)!.width,
+        ),
+        alt: firstImage.altText ?? product.title,
+      }
+    : undefined;
+
+const schema = productSchema(
+  {
+    name: product.title,
+    description: excerpt(product.description || description, 500),
+    path,
+    brand: product.vendor,
+    images: product.images.map((i) => i.url),
+    variants: product.variants.map((v) => ({
+      id: v.id,
+      name: isDefaultVariantTitle(v.title) ? product.title : `${product.title} – ${v.title}`,
+      sku: v.sku,
+      price: v.price.amount,
+      currency: v.price.currencyCode,
+      available: v.availableForSale,
+    })),
+  },
+  base,
+);
+---
+
+<BaseLayout
+  title={product.seoTitle ?? product.title}
+  description={description}
+  noindex={fixtures}
+  image={ogImage}
+  breadcrumbs={[
+    { name: 'Shop', href: '/shop/' },
+    { name: label, href: collectionHref(collection) },
+    { name: product.title },
+  ]}
+  schema={[schema]}
+>
+  {fixtures && <FictionalBanner />}
+
+  <section class="container-site pt-10 md:pt-16">
+    <div class="grid gap-12 md:grid-cols-12 md:gap-16">
+      <div class="md:col-span-7">
+        <ul class="grid gap-4">
+          {product.images.length > 0 ? (
+            product.images.map((img, i) => (
+              <li>
+                <ShopImage
+                  image={img}
+                  fallbackAlt={product.title}
+                  sizes="(min-width: 768px) 55vw, 100vw"
+                  eager={i === 0}
+                />
+              </li>
+            ))
+          ) : (
+            <li>
+              <ShopImage image={null} fallbackAlt={product.title} sizes="100vw" />
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="md:sticky md:top-32">
+          <p class="eyebrow anim-fade">{product.productType || label}</p>
+          <h1 class="text-title anim-mist mt-6">{product.title}</h1>
+          {product.vendor && product.vendor !== site.name && (
+            <p class="text-ink-muted mt-3 text-sm">{product.vendor}</p>
+          )}
+
+          <div class="mt-10">
+            <AddToCart product={product} live={!fixtures} />
+          </div>
+
+          {product.descriptionHtml && (
+            <div
+              class="product-description text-ink-muted border-line mt-12 max-w-prose border-t pt-8 leading-relaxed"
+              set:html={product.descriptionHtml}
+            />
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section aria-labelledby="autres-produits" class="container-site pt-section">
+      <p class="eyebrow reveal">{label}</p>
+      <h2 id="autres-produits" class="text-title reveal mt-6">
+        Dans la même
+        <br />
+        <em>collection.</em>
+      </h2>
+      <ul class="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        {related.map((p) => (
+          <li>
+            <ProductCard product={p} href={productHref(catalog, p.handle)!} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

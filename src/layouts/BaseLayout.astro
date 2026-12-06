@@ -12,6 +12,8 @@ import Breadcrumb from '@/components/seo/Breadcrumb.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import ScrollMarker from '@/components/layout/ScrollMarker.astro';
+import CartDrawer from '@/components/shop/CartDrawer.astro';
+import { getCatalog, shopIsOpen } from '@/lib/shop';
 import { site } from '@/config/site';
 import type { Crumb } from '@/lib/seo';
 import type { Thing, WithContext } from 'schema-dts';
@@ -28,6 +30,7 @@ interface Props extends SeoProps {
 }
 
 const { breadcrumbs, schema = [], theme = 'default', ...seo } = Astro.props;
+const withCart = shopIsOpen(await getCatalog());
 ---
 
 <!doctype html>
@@ -61,5 +64,6 @@ const { breadcrumbs, schema = [], theme = 'default', ...seo } = Astro.props;
     </main>
     <Footer />
     <ScrollMarker />
+    {withCart && <CartDrawer />}
   </body>
 </html>

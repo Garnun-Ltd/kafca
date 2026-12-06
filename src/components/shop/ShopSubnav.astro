@@ -1,0 +1,33 @@
+---
+/** Navigation entre collections ; collection courante entre crochets fins. */
+import { collectionHref, collectionLabel, collectionProducts, type Catalog } from '@/lib/shop';
+
+interface Props {
+  catalog: Catalog;
+  current?: string;
+}
+
+const { catalog, current } = Astro.props;
+const items = catalog.collections.filter((c) => collectionProducts(catalog, c).length > 0);
+---
+
+<nav aria-label="Collections de la boutique">
+  <ul class="flex flex-wrap gap-x-8 gap-y-3">
+    {items.map((c) => (
+      <li>
+        <a
+          href={collectionHref(c)}
+          aria-current={c.handle === current ? 'page' : undefined}
+          class:list={[
+            'py-1 text-[0.7rem] font-medium tracking-[0.24em] uppercase',
+            c.handle === current
+              ? 'bracket text-ink'
+              : 'link-underline text-ink-muted hover:text-ink',
+          ]}
+        >
+          {collectionLabel(c)}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
