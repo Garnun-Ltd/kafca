@@ -1,0 +1,264 @@
+---
+/**
+ * Formulaire de contact (brief section 6) : le champ « objet » route la
+ * demande vers le formulaire Netlify correspondant (src/lib/forms/contact.ts).
+ *
+ * - Poste vers /api/contact (validation serveur, puis transmission).
+ * - Mêmes règles côté navigateur ; sans JavaScript, validation native + serveur.
+ * - Objet pré-sélectionné par ?objet=bloc (liens depuis les autres pages).
+ * - Pot de miel anti-spam, consentement RGPD explicite.
+ */
+import { site } from '@/config/site';
+import {
+  CONTACT_ENDPOINT,
+  CONTACT_FIELDS,
+  CONTACT_LIMITS,
+  HONEYPOT,
+  SUBJECTS,
+  contactFormName,
+  type Subject,
+} from '@/lib/forms/contact';
+
+const subjects = Object.keys(SUBJECTS) as Subject[];
+const field =
+  'border-line focus:border-ink w-full border-0 border-b bg-transparent px-0 py-3 text-base transition-colors duration-500 focus:ring-0 focus:outline-none aria-[invalid=true]:border-error';
+const label = 'eyebrow block';
+const error = 'mt-2 text-sm text-error empty:hidden';
+---
+
+<!--
+  Déclarations pour Netlify Forms : un formulaire par objet, lu au
+  déploiement. Jamais affichées ; les demandes y arrivent via /api/contact.
+-->
+{subjects.map((s) => (
+  <form
+    name={contactFormName(s)}
+    data-netlify="true"
+    netlify-honeypot={HONEYPOT}
+    hidden
+    aria-hidden="true"
+  >
+    <input type="hidden" name="form-name" value={contactFormName(s)} />
+    <input type="text" name={HONEYPOT} tabindex="-1" />
+    {CONTACT_FIELDS.map((f) =>
+      f === 'message' ? (
+        <textarea name={f} tabindex="-1" />
+      ) : (
+        <input type="text" name={f} tabindex="-1" />
+      ),
+    )}
+  </form>
+))}
+
+<form
+  id="formulaire"
+  method="POST"
+  action={CONTACT_ENDPOINT}
+  data-track="contact_submit"
+  class="contact-form"
+>
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Ne pas remplir <input name={HONEYPOT} tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div
+    data-summary
+    role="alert"
+    tabindex="-1"
+    class="border-error text-error mb-10 border-l-2 pl-4 text-sm empty:hidden"
+  ></div>
+
+  <fieldset class="border-line border-b pb-10">
+    <legend class="font-display text-subtitle">
+      L’<em>objet</em> de votre demande
+      <span class="text-ink-muted ml-2 align-middle font-sans text-xs">(obligatoire)</span>
+    </legend>
+    <div
+      class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+      role="radiogroup"
+      aria-describedby="err-objet"
+    >
+      {subjects.map((value) => (
+        <label class="group/subject relative cursor-pointer">
+          <input type="radio" name="objet" value={value} required class="peer sr-only" />
+          <span class="border-line text-ink-muted peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-focus group-hover/subject:border-ink block border px-4 py-4 text-center text-[0.72rem] font-medium tracking-[0.2em] uppercase transition-colors duration-500 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">
+            {SUBJECTS[value]}
+          </span>
+        </label>
+      ))}
+    </div>
+    <p id="err-objet" data-error="objet" class={error}></p>
+  </fieldset>
+
+  <fieldset class="border-line border-b py-10">
+    <legend class="font-display text-subtitle float-left mb-8 w-full">
+      Vos <em>coordonnées</em>
+    </legend>
+    <div class="clear-left grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <div>
+        <label for="nom" class={label}>
+          Nom <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="nom"
+          name="nom"
+          type="text"
+          required
+          maxlength={CONTACT_LIMITS.nom}
+          autocomplete="name"
+          class={field}
+          aria-describedby="err-nom"
+        />
+        <p id="err-nom" data-error="nom" class={error}></p>
+      </div>
+      <div>
+        <label for="email" class={label}>
+          E-mail <span aria-hidden="true">*</span>
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class={field}
+          aria-describedby="err-email"
+        />
+        <p id="err-email" data-error="email" class={error}></p>
+      </div>
+      <div>
+        <label for="telephone" class={label}>
+          Téléphone
+        </label>
+        <input
+          id="telephone"
+          name="telephone"
+          type="tel"
+          autocomplete="tel"
+          class={field}
+          aria-describedby="err-telephone"
+        />
+        <p id="err-telephone" data-error="telephone" class={error}></p>
+      </div>
+      <div class="md:col-span-2">
+        <label for="message" class={label}>
+          Message <span aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows="6"
+          required
+          minlength={CONTACT_LIMITS.messageMin}
+          maxlength={CONTACT_LIMITS.message}
+          class:list={[field, 'resize-y']}
+          aria-describedby="err-message"
+        ></textarea>
+        <p id="err-message" data-error="message" class={error}></p>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="pt-10">
+    <div class="flex items-start gap-4">
+      <input
+        id="consentement"
+        name="consentement"
+        type="checkbox"
+        value="oui"
+        required
+        class="accent-ink mt-1 size-4 shrink-0"
+        aria-describedby="err-consentement"
+      />
+      <label for="consentement" class="text-ink-muted max-w-prose text-sm leading-relaxed">
+        J’accepte que {site.name} utilise les informations saisies pour répondre à ma demande (
+        <a href="/confidentialite/" class="link-underline text-ink">
+          politique de confidentialité
+        </a>
+        ). <span class="text-ink">(obligatoire)</span>
+      </label>
+    </div>
+    <p id="err-consentement" data-error="consentement" class={error}></p>
+
+    <p class="text-ink-muted mt-8 text-xs">* Champs obligatoires.</p>
+
+    <button type="submit" class="btn-line mt-10 cursor-pointer">
+      Envoyer mon message <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</form>
+
+<script>
+  import { isSubject, validateContact, type ContactField } from '@/lib/forms/contact';
+
+  const FIELD_LABELS: Record<ContactField, string> = {
+    objet: 'Objet',
+    nom: 'Nom',
+    email: 'E-mail',
+    telephone: 'Téléphone',
+    message: 'Message',
+    consentement: 'Consentement',
+  };
+
+  const form = document.querySelector<HTMLFormElement>('form.contact-form');
+  if (form) {
+    form.noValidate = true;
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const params = new URLSearchParams(location.search);
+
+    const subject = params.get('objet');
+    if (isSubject(subject)) {
+      const radio = form.querySelector<HTMLInputElement>(`input[name="objet"][value="${subject}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    const clear = () => {
+      summary.textContent = '';
+      form.querySelectorAll<HTMLElement>('[data-error]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    };
+
+    const show = (errors: Partial<Record<ContactField, string>>) => {
+      clear();
+      const fields = Object.keys(errors) as ContactField[];
+      for (const f of fields) {
+        const slot = form.querySelector<HTMLElement>(`[data-error="${f}"]`);
+        if (slot) slot.textContent = errors[f] ?? '';
+        form
+          .querySelectorAll(`[name="${f}"]`)
+          .forEach((el) => el.setAttribute('aria-invalid', 'true'));
+      }
+      summary.textContent = `Vérifiez ${fields.length > 1 ? 'les champs' : 'le champ'} : ${fields
+        .map((f) => FIELD_LABELS[f])
+        .join(', ')}.`;
+      form.querySelector<HTMLElement>(`[name="${fields[0]}"]`)?.focus();
+    };
+
+    const serverError = params.get('erreur');
+    if (serverError === 'envoi') {
+      summary.textContent =
+        'Votre message n’a pas pu être envoyé. Merci de réessayer dans quelques instants.';
+    } else if (serverError) {
+      const fields = serverError
+        .split(',')
+        .filter((f): f is ContactField => Object.hasOwn(FIELD_LABELS, f));
+      if (fields.length > 0)
+        show(Object.fromEntries(fields.map((f) => [f, 'Ce champ est à vérifier.'])));
+    }
+
+    form.addEventListener('submit', (event) => {
+      const result = validateContact(Object.fromEntries(new FormData(form).entries()));
+      if (!result.ok) {
+        event.preventDefault();
+        show(result.errors);
+        return;
+      }
+      clear();
+      form.dispatchEvent(
+        new CustomEvent('kafca:track', { bubbles: true, detail: 'contact_submit' }),
+      );
+    });
+  }
+</script>

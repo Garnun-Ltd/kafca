@@ -1,0 +1,29 @@
+---
+/** Confirmation d'envoi du formulaire de contact. Jamais indexée. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Message envoyé"
+  description="Votre message a bien été envoyé."
+  noindex
+  breadcrumbs={[{ name: 'Contact', href: '/contact/' }, { name: 'Message envoyé' }]}
+>
+  <section class="container-site flex min-h-[60svh] flex-col justify-center py-20">
+    <p class="eyebrow anim-fade">Contact</p>
+    <h1 class="text-display mt-8 max-w-4xl">
+      <span class="anim-mist block">Merci,</span>
+      <em class="anim-mist block" style={{ '--delay': '240ms' }}>
+        votre message est parti.
+      </em>
+    </h1>
+    <p class="text-lead text-ink-muted anim-fade mt-10 max-w-prose" style={{ '--delay': '600ms' }}>
+      Nous vous répondons dès que possible.
+    </p>
+    <p class="anim-fade mt-12" style={{ '--delay': '900ms' }}>
+      <a href="/" class="btn-line">
+        Retour à l’accueil
+      </a>
+    </p>
+  </section>
+</BaseLayout>

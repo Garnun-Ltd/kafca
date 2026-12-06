@@ -51,8 +51,8 @@ export const LIMITS = {
   personnesMax: 100000,
 } as const;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_RE = /^\+?[0-9 ().-]{6,20}$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const PHONE_RE = /^\+?[0-9 ().-]{6,20}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Date du jour à Paris, au format AAAA-MM-JJ. */
