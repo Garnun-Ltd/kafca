@@ -1,4 +1,5 @@
 // @ts-check
+import { readdirSync, readFileSync } from 'node:fs';
 import { writeFile, readFile } from 'node:fs/promises';
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
@@ -22,8 +23,17 @@ const SITE_URL = (
  */
 const INDEXABLE = process.env.CONTEXT === 'production' && process.env.SITE_INDEXABLE === 'true';
 
+/**
+ * Fiches d'exemple (draft: true) : construites hors production pour la
+ * recette, toujours en noindex, donc exclues du sitemap.
+ */
+const draftMasterclassPaths = readdirSync('src/content/masterclass')
+  .filter((f) => /\.mdx?$/.test(f))
+  .filter((f) => /^draft:\s*true\s*$/m.test(readFileSync(`src/content/masterclass/${f}`, 'utf8')))
+  .map((f) => new RegExp(`^/masterclass/${f.replace(/\.mdx?$/, '')}/$`));
+
 /** Pages jamais indexées, même en production (panier, confirmations). */
-const NOINDEX_PATHS = [/^\/404\/?$/, /\/merci\/$/, /^\/panier\/$/];
+const NOINDEX_PATHS = [/^\/404\/?$/, /\/merci\/$/, /^\/panier\/$/, ...draftMasterclassPaths];
 
 /**
  * Ajoute au build un en-tête X-Robots-Tag: noindex sur tout le site

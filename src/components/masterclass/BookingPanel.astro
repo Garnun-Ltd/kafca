@@ -1,0 +1,81 @@
+---
+/**
+ * Réservation d'un atelier (brief section 6) :
+ * - sessions à venir : date, horaire, lieu et bouton vers la page Luma ;
+ * - aucune date : « Dates à venir » + lien de contact, sans balisage Event.
+ * Aucune réservation n'est gérée sur le site.
+ */
+import {
+  contactLink,
+  formatDay,
+  formatPlace,
+  formatTime,
+  sessionLuma,
+  sessionPlace,
+  upcomingSessions,
+  type Atelier,
+} from '@/lib/masterclass';
+
+interface Props {
+  atelier: Atelier;
+}
+
+const { atelier } = Astro.props;
+const sessions = upcomingSessions(atelier);
+const contact = contactLink();
+---
+
+<aside aria-labelledby="reserver" data-booking class="border-line border-t pt-6">
+  <h2 id="reserver" class="eyebrow font-sans">
+    Prochaines dates
+  </h2>
+  {sessions.length > 0 ? (
+    <ol class="mt-4">
+      {sessions.map((s) => {
+        const luma = sessionLuma(atelier, s);
+        const place = sessionPlace(atelier, s);
+        return (
+          <li class="border-line border-b py-5">
+            <p class="font-display text-2xl leading-tight first-letter:uppercase">
+              <time datetime={s.start}>{formatDay(s.start)}</time>
+            </p>
+            <p class="text-ink-muted mt-1 text-sm">
+              {formatTime(s.start)}
+              {s.end && <> – {formatTime(s.end)}</>}
+              {place && <> · {formatPlace(place)}</>}
+            </p>
+            {luma ? (
+              <a
+                href={luma}
+                target="_blank"
+                rel="noopener"
+                data-track="luma_click"
+                class="btn-line mt-4"
+              >
+                Réserver sur Luma <span aria-hidden="true">↗</span>
+                <span class="sr-only">(nouvel onglet)</span>
+              </a>
+            ) : (
+              <p class="eyebrow mt-4">Réservation bientôt ouverte</p>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  ) : (
+    <div class="mt-4">
+      <p class="font-display text-3xl leading-tight">
+        Dates <em>à venir.</em>
+      </p>
+      <p class="text-ink-muted mt-3 text-sm leading-relaxed">
+        Les prochaines sessions seront annoncées ici, avec leur lien de réservation.
+      </p>
+      {contact && (
+        <a href={contact.href} class="btn-line mt-6">
+          {contact.label}
+        </a>
+      )}
+      {/* TODO(client) : lien de contact actif dès que /contact/ existe ou qu'un e-mail est renseigné. */}
+    </div>
+  )}
+</aside>

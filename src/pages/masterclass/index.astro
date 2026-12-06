@@ -1,24 +1,53 @@
 ---
 /**
- * MASTERCLASS — page d'attente (phase 0). Contenu complet en phase 2 :
- * collection `masterclass`, fiches atelier, liens Luma.
+ * MASTERCLASS — programme et formats (brief sections 4 et 6).
+ * Les ateliers viennent de src/content/masterclass/. Réservation sur Luma.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/ui/SectionIntro.astro';
-import ComingSoon from '@/components/ui/ComingSoon.astro';
+import AtelierGrid from '@/components/masterclass/AtelierGrid.astro';
+import CoffeeOffer from '@/components/masterclass/CoffeeOffer.astro';
 ---
 
 <BaseLayout
-  title="Masterclass, ateliers café de spécialité"
+  title="Ateliers café et cours barista à Paris"
   description="Les masterclasses KAFCA : ateliers slow coffee (V60, Chemex) et espresso pour découvrir le café de spécialité et maîtriser les gestes essentiels."
   breadcrumbs={[{ name: 'Masterclass' }]}
 >
   <SectionIntro
-    eyebrow="Ateliers café"
+    eyebrow="Masterclass · Ateliers café"
     title="Masterclass,"
     titleItalic="apprendre les gestes du café."
-    lead="Des ateliers pour découvrir le café de spécialité, les méthodes d’extraction et les gestes essentiels : slow coffee avec V60 et Chemex, ou espresso à la maison."
+    lead="Des ateliers pour découvrir le café de spécialité, comprendre les méthodes d’extraction et pratiquer les gestes essentiels : slow coffee avec V60 et Chemex, ou espresso à la maison."
+    visualAlt="Participants d’une masterclass autour d’un comptoir de préparation"
   >
-    <ComingSoon phase="phase 2" />
+    <p class="text-ink-muted anim-fade mt-8 max-w-prose text-sm" style={{ '--delay': '800ms' }}>
+      La réservation se fait sur Luma, depuis la fiche de chaque atelier.
+    </p>
   </SectionIntro>
+
+  <AtelierGrid
+    eyebrow="Les ateliers"
+    title="Deux thématiques,"
+    titleItalic="un même soin du geste."
+  />
+
+  <CoffeeOffer />
+
+  <section aria-labelledby="entreprises" class="container-site pt-section">
+    <div class="border-line grid gap-8 border-t pt-12 md:grid-cols-12">
+      <h2 id="entreprises" class="text-subtitle reveal md:col-span-5">
+        Pour les <em>équipes.</em>
+      </h2>
+      <div class="md:col-span-6 md:col-start-7">
+        <p class="text-ink-muted reveal leading-relaxed">
+          Vous souhaitez former une équipe à la préparation du café, sur son lieu de travail ou
+          autour du module Bloc Nomade ? La formation des équipes se demande sur devis.
+        </p>
+        <a href="/bloc-nomade/formation/" class="btn-line reveal mt-8">
+          Formation des équipes <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

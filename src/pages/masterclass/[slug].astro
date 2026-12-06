@@ -1,0 +1,125 @@
+---
+/**
+ * Fiche atelier (brief section 6).
+ * - Réservation : lien Luma par session ; sans date → « Dates à venir ».
+ * - JSON-LD Event uniquement pour les sessions à venir, visibles et avec lieu.
+ * - Fiches d'exemple (draft) : jamais en production, toujours en noindex.
+ */
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import RuledList from '@/components/ui/RuledList.astro';
+import BookingPanel from '@/components/masterclass/BookingPanel.astro';
+import PracticalInfo from '@/components/masterclass/PracticalInfo.astro';
+import CoffeeOffer from '@/components/masterclass/CoffeeOffer.astro';
+import AtelierGrid from '@/components/masterclass/AtelierGrid.astro';
+import { eventSchema } from '@/lib/seo';
+import {
+  atelierHref,
+  getAteliers,
+  sessionLuma,
+  sessionPlace,
+  upcomingSessions,
+  type Atelier,
+} from '@/lib/masterclass';
+
+export async function getStaticPaths() {
+  const ateliers = await getAteliers();
+  return ateliers.map((atelier) => ({ params: { slug: atelier.id }, props: { atelier } }));
+}
+
+interface Props {
+  atelier: Atelier;
+}
+
+const { atelier } = Astro.props;
+const { data } = atelier;
+const { Content } = await render(atelier);
+const base = Astro.site ?? new URL(Astro.url.origin);
+const fullTitle = [data.title.replace(/,$/, ''), data.titleItalic].filter(Boolean).join(' : ');
+
+const events = upcomingSessions(atelier).flatMap((s) => {
+  const place = sessionPlace(atelier, s);
+  if (!place) return [];
+  return [
+    eventSchema(
+      {
+        name: data.title.replace(/,$/, ''),
+        description: data.description,
+        path: atelierHref(atelier),
+        start: s.start,
+        end: s.end,
+        place,
+        priceEur: data.priceEur,
+        bookingUrl: sessionLuma(atelier, s),
+      },
+      base,
+    ),
+  ];
+});
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  noindex={data.draft}
+  breadcrumbs={[
+    { name: 'Masterclass', href: '/masterclass/' },
+    { name: data.title.replace(/,$/, '') },
+  ]}
+  schema={events}
+>
+  {data.draft && (
+    <p class="container-site pt-6" data-draft>
+      <span class="border-error text-error inline-block border px-3 py-1 text-xs tracking-[0.2em] uppercase">
+        Exemple fictif · non publié en production
+      </span>
+    </p>
+  )}
+
+  <SectionIntro
+    eyebrow={data.eyebrow}
+    title={data.title}
+    titleItalic={data.titleItalic}
+    lead={data.lead}
+    visualAlt={data.visuals[0]?.alt ?? fullTitle}
+  >
+    <div
+      class="text-ink-muted anim-fade mt-8 max-w-prose leading-relaxed"
+      style={{ '--delay': '800ms' }}
+    >
+      <Content />
+    </div>
+    <div class="anim-fade mt-12 max-w-md" style={{ '--delay': '1000ms' }}>
+      <BookingPanel atelier={atelier} />
+    </div>
+  </SectionIntro>
+
+  <PracticalInfo atelier={atelier} />
+
+  <RuledList
+    id="programme"
+    eyebrow="Programme"
+    title="Au"
+    titleItalic="programme."
+    items={data.contenu}
+  />
+  {data.materiel.length > 0 && (
+    <RuledList
+      id="materiel"
+      eyebrow="Matériel"
+      title="Matériel"
+      titleItalic="utilisé."
+      items={data.materiel}
+    />
+  )}
+
+  <CoffeeOffer />
+
+  <AtelierGrid
+    exclude={atelier.id}
+    eyebrow="Masterclass"
+    title="Les autres"
+    titleItalic="ateliers."
+  />
+</BaseLayout>
