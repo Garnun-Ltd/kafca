@@ -282,6 +282,22 @@ Arbitrages validés par la consultante après la rédaction du brief. Ils compl�
 - **Accueil** : présente les trois activités sous forme de trois entrées cliquables qui mènent chacune à sa section. Ordre = priorité business (BLOC NOMADE, MASTERCLASS, SHOP), modifiable dans `src/config/site.ts`.
 - **Navigation** : un lien n'apparaît dans l'en-tête ou le pied de page que si sa page existe (`ready: true` dans `src/config/site.ts`). L'audit SEO refuse tout lien interne cassé.
 
+### Décembre 2026 — direction artistique « finesse japonaise »
+
+Références données par la consultante : Meiso (The Offsite), Yushi Design Studio, Nogiku, 9bar. On s'en inspire, on ne les copie pas.
+
+- **Principes** : fond blanc, beaucoup de vide (ma), encre sumi, filets très fins, serif fin avec une seconde ligne en italique, étiquettes en capitales très espacées, texte vertical décoratif, page courante entre crochets fins.
+- **Palette** (`src/styles/global.css`) : paper `#ffffff`, washi `#f7f5f0`, ink `#1c1b19`, ink-muted `#5f5b54`, line `#e4e0d8`, accent `#6a5442`. Sand `#c0b4a2` et sage `#9a9c80` : décor uniquement, jamais pour du texte.
+- **Mouvement, 100 % CSS, aucun JavaScript** :
+  - au chargement : titre qui émerge de la brume (flou → net), fondus décalés, espacement du logo qui s'ouvre, vapeur lente derrière le hero ;
+  - au défilement (`animation-timeline: view()`, amélioration progressive) : rideau sur les visuels, filets qui se tracent, fondus des textes, repère vertical de progression ;
+  - `prefers-reduced-motion` : tout est affiché immédiatement, la vapeur et le repère sont retirés.
+- **Garde-fous** :
+  - les animations de texte se terminent dès que l'élément est entièrement visible (contraste AA garanti) ;
+  - le titre ne démarre jamais à opacité 0, pour ne pas retarder le LCP ;
+  - toute animation `scroll()` / `view()` doit contenir un `var()` (timing ou timeline). Sinon la minification la fusionne en un raccourci `animation` invalide.
+- **Pas de kanji ni de pastiche** : la référence japonaise passe par la retenue, pas par des signes culturels plaqués.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 : `h1` unique, `title` et description présents et uniques, canonical absolue, Open Graph et Twitter Card, fil d'Ariane et `BreadcrumbList` hors accueil, `alt` sur toutes les images, JSON-LD valide, liens internes existants, slash final.
