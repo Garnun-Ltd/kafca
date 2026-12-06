@@ -86,22 +86,28 @@ La 404, le panier et les pages de confirmation restent en `noindex` en toutes ci
 - un lien `target="_blank"` n'a pas `rel="noopener"` ;
 - une page non indexable (fiche d'exemple, ou `noindex` en mode indexable) figure dans le sitemap.
 - une fiche produit n'a pas de JSON-LD `Product` avec des `Offer` complètes dont le prix est affiché.
+- une page à compléter (bandeau `data-incomplete` : légal, guide non relu, à propos sans histoire) n'est pas en `noindex` ou figure dans le sitemap ;
+- un guide n'a pas de JSON-LD `Article` ou ne renvoie ni vers un atelier ni vers un produit.
 
-Il signale aussi (sans bloquer) les titles de plus de 65 caractères et les descriptions de plus de 160.
+Il signale aussi (sans bloquer) les titles de plus de 65 caractères, les descriptions de plus de 160 et les fiches produit sans guide associé.
 
 ## Où modifier quoi
 
-| Besoin                                       | Fichier                    |
-| -------------------------------------------- | -------------------------- |
-| Nom de marque, baseline, réseaux, navigation | `src/config/site.ts`       |
-| Textes des trois cartes de l'accueil         | `src/config/site.ts`       |
-| Couleurs, polices, espacements (identité)    | `src/styles/global.css`    |
-| Fiche technique BLOC NOMADE                  | `src/data/bloc-specs.ts`   |
-| Ateliers, dates, liens Luma                  | `src/content/masterclass/` |
-| Vente de café aux participants (affichage)   | `src/data/masterclass.ts`  |
-| Collections de la boutique, mentions panier  | `src/data/shop.ts`         |
-| Redirections 301                             | `public/_redirects`        |
-| En-têtes de sécurité, configuration du build | `netlify.toml`             |
+| Besoin                                       | Fichier                                    |
+| -------------------------------------------- | ------------------------------------------ |
+| Nom de marque, baseline, réseaux, navigation | `src/config/site.ts`                       |
+| Textes des trois cartes de l'accueil         | `src/config/site.ts`                       |
+| Couleurs, polices, espacements (identité)    | `src/styles/global.css`                    |
+| Fiche technique BLOC NOMADE                  | `src/data/bloc-specs.ts`                   |
+| Ateliers, dates, liens Luma                  | `src/content/masterclass/`                 |
+| Vente de café aux participants (affichage)   | `src/data/masterclass.ts`                  |
+| Collections de la boutique, mentions panier  | `src/data/shop.ts`                         |
+| Photos éditoriales et textes alternatifs     | `src/data/photos.ts`, `src/assets/photos/` |
+| Pages légales                                | `src/content/legal/`                       |
+| Guides et recettes                           | `src/content/guides/`                      |
+| Texte de la page À propos                    | `src/data/about.ts`                        |
+| Redirections 301                             | `public/_redirects`                        |
+| En-têtes de sécurité, configuration du build | `netlify.toml`                             |
 
 Un lien n'apparaît dans la navigation que si sa page existe (`ready: true` dans `src/config/site.ts`).
 
@@ -112,7 +118,7 @@ Un lien n'apparaît dans la navigation que si sa page existe (`ready: true` dans
 3. Renseigner les variables d'environnement, en laissant `SITE_INDEXABLE=false` jusqu'au lancement.
 4. Activer HTTPS (Let's Encrypt) une fois le domaine branché.
 5. Google Search Console : déposer le fichier de vérification fourni par Google dans `public/`.
-6. Formulaires : vérifier que la détection des formulaires est active (_Forms > Enable form detection_), puis configurer la notification e-mail des demandes de devis (_Forms > devis > Form notifications_).
+6. Formulaires : vérifier que la détection des formulaires est active (_Forms > Enable form detection_), puis configurer les notifications e-mail (_Forms > <formulaire> > Form notifications_) : `devis`, et `contact-shop`, `contact-bloc`, `contact-masterclass`, `contact-autre` (une adresse par activité si besoin).
 
 ### Formulaire de devis
 
@@ -121,6 +127,14 @@ Parcours : navigateur → fonction `/api/devis` (validation serveur) → Netlify
 - Pot de miel rempli : succès simulé, rien n'est enregistré.
 - Données invalides : retour au formulaire avec les champs en erreur.
 - Échec d'enregistrement : retour au formulaire avec un message d'erreur d'envoi.
+
+### Formulaire de contact
+
+Parcours : navigateur → fonction `/api/contact` (mêmes règles côté navigateur et serveur, `src/lib/forms/contact.ts`) → formulaire Netlify choisi selon l'objet (`contact-shop`, `contact-bloc`, `contact-masterclass`, `contact-autre`) → page `/contact/merci/`. Un lien `/contact/?objet=masterclass` pré-sélectionne l'objet.
+
+### Pages à compléter
+
+Les pages légales (`complete: true`), les guides (`relu: true`) et la page À propos (`story` dans `src/data/about.ts`) restent en `noindex`, hors sitemap et avec un bandeau tant que le client n'a pas fourni ou validé leur texte. Les blocs « À compléter — TODO(client) » sont visibles sur la page.
 
 ### Boutique Shopify
 

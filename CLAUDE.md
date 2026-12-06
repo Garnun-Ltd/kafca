@@ -335,6 +335,18 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **CSP** : `img-src` autorise `https://cdn.shopify.com` ; `connect-src` reste `'self'`.
 - **À faire en phase 4** : lien de la fiche produit vers le guide associé.
 
+### Décembre 2026 — phase 4 Contenus
+
+- **Coordonnées** : e-mail public `creagroupecoffee@gmail.com` (fourni par le client), dans `src/config/site.ts`. Téléphone, adresse et réseaux restent vides.
+- **Photos du client** : registre unique `src/data/photos.ts` (clé → image + texte alternatif factuel), fichiers dans `src/assets/photos/` (captures d'écran recadrées). Composant `Photo` : AVIF/WebP, dimensions explicites, différé sauf en-tête. Les contenus y renvoient par `photo: <clé>`. La photo n° 14 (dégustation, capture avec interface, aspect d'image générée) n'est pas utilisée. Droits d'utilisation à confirmer.
+- **Logo Bloc Nomade** : signe redessiné en SVG (`BlocMark`, grille 3 × 4) dans la sous-navigation Bloc ; le badge « Bring life on call » sert d'image Open Graph des pages Bloc (`public/og/bloc-nomade.png`). Pas de logo KAFCA fourni : rien d'inventé.
+- **Coffrets fève (Expérience, Essentiel)** : montrés comme visuels éditoriaux sur À propos ; les produits eux-mêmes (prix, stock) se créent dans Shopify.
+- **Pages à compléter** : légal (`complete`), guides (`relu`), À propos (`about.story`). Tant qu'elles ne sont pas validées : bandeau `data-incomplete`, `noindex`, hors sitemap (`astro.config.mjs`), contrôlé par l'audit.
+- **Légal** : collection `legal`, URL à la racine. Seul ce qui décrit le fonctionnement réel est rédigé (cookie `__Host-kafca-panier`, stockage local du compteur, Netlify, Shopify, Luma). Adresse de Netlify non publiée : les sources publiques divergent, à reprendre du contrat. **Pas de bandeau cookies** tant qu'aucun traceur non essentiel n'existe ; à ajouter avec l'outil de mesure.
+- **Contact** : formulaire avec objet (shop, bloc, masterclass, autre) → fonction `/api/contact` → formulaire Netlify `contact-<objet>` (déclarations cachées dans la page). Le devis Bloc garde son formulaire.
+- **Guides** : collection MDX (`@astrojs/mdx`), trois recettes rédigées avec des repères usuels (V60, Chemex, mouture), `relu: false`. Maillage : `atelier` (référence masterclass), `produits` (handles Shopify, TODO client) ou repli sur `collections`. Fiche produit → guides associés ; fiche atelier → guides qui y renvoient. JSON-LD `Article` sans auteur nommé.
+- **Accueil** : atelier mis en avant (prochaine date, sinon premier atelier) et un produit par collection de lancement.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :
@@ -352,4 +364,6 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - chaque fiche atelier propose un lien Luma ou la mention « Dates à venir » ;
 - `rel="noopener"` sur les liens `target="_blank"` ;
 - fiches d'exemple en `noindex` et hors sitemap ; en mode indexable, aucune page `noindex` dans le sitemap ;
-- `Product` sur chaque fiche produit et seulement là, avec des `Offer` complètes dont le prix est affiché.
+- `Product` sur chaque fiche produit et seulement là, avec des `Offer` complètes dont le prix est affiché ;
+- pages `data-incomplete` en `noindex` et hors sitemap ;
+- guides : `Article` et lien vers un atelier ou un produit (avertissement si une fiche produit n'a pas de guide).
