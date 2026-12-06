@@ -1,7 +1,8 @@
 ---
 /**
- * Accueil : proposition de valeur + trois portes vers les activités.
- * Pas de carrousel. Phase 4 : atelier à venir et sélection de produits.
+ * Accueil : proposition de valeur, trois portes vers les activités,
+ * atelier mis en avant (prochaine date, sinon premier atelier) et quelques
+ * produits si la boutique est ouverte. Pas de carrousel.
  *
  * Textes de travail tirés du cahier des charges, à valider par le client.
  */
@@ -9,9 +10,32 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import ActivityCard from '@/components/ui/ActivityCard.astro';
 import Steam from '@/components/ui/Steam.astro';
 import { site } from '@/config/site';
+import Photo from '@/components/ui/Photo.astro';
+import Placeholder from '@/components/ui/Placeholder.astro';
+import ProductCard from '@/components/shop/ProductCard.astro';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
+import { atelierHref, formatDay, getAteliers, upcomingSessions } from '@/lib/masterclass';
+import { collectionProducts, getCatalog, productHref } from '@/lib/shop';
+import type { Product } from '@/lib/shopify/types';
 
 const base = Astro.site ?? new URL(Astro.url.origin);
+
+// Atelier mis en avant : la prochaine session datée, sinon le premier atelier.
+const ateliers = (await getAteliers()).filter((a) => !a.data.draft);
+const dated = ateliers
+  .map((a) => ({ atelier: a, next: upcomingSessions(a)[0] }))
+  .filter((x) => x.next)
+  .sort((x, y) => Date.parse(x.next!.start) - Date.parse(y.next!.start));
+const featured = dated[0] ?? (ateliers[0] ? { atelier: ateliers[0], next: undefined } : null);
+
+// Quelques produits : le premier de chaque collection de lancement.
+const catalog = await getCatalog();
+const picks: Product[] = [];
+for (const c of catalog.collections) {
+  const p = collectionProducts(catalog, c).find((x) => !picks.includes(x));
+  if (p) picks.push(p);
+  if (picks.length === 3) break;
+}
 ---
 
 <BaseLayout
@@ -101,4 +125,81 @@ const base = Astro.site ?? new URL(Astro.url.origin);
       ))}
     </div>
   </section>
+
+  <!-- Atelier mis en avant -------------------------------------------------->
+  {featured && (
+    <section aria-labelledby="atelier" class="container-site pt-section">
+      <div class="grid gap-12 md:grid-cols-12 md:items-center">
+        <div class="reveal-curtain overflow-hidden md:col-span-6">
+          {featured.atelier.data.photo ? (
+            <Photo
+              photo={featured.atelier.data.photo}
+              ratioClass="aspect-[4/3]"
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+          ) : (
+            <Placeholder ratioClass="aspect-[4/3]" />
+          )}
+        </div>
+        <div class="md:col-span-5 md:col-start-8">
+          <p class="eyebrow reveal">{featured.next ? 'Prochain atelier' : 'Masterclass'}</p>
+          <h2 id="atelier" class="text-title reveal mt-6">
+            {featured.atelier.data.title}
+            {featured.atelier.data.titleItalic && (
+              <>
+                <br />
+                <em>{featured.atelier.data.titleItalic}</em>
+              </>
+            )}
+          </h2>
+          <p class="text-ink-muted reveal mt-8 leading-relaxed">{featured.atelier.data.summary}</p>
+          <p class="reveal mt-6 text-sm">
+            {featured.next ? (
+              <time datetime={featured.next.start}>{formatDay(featured.next.start)}</time>
+            ) : (
+              'Dates à venir'
+            )}
+          </p>
+          <p class="reveal mt-10 flex flex-wrap items-center gap-8">
+            <a href={atelierHref(featured.atelier)} class="btn-line">
+              Voir l’atelier <span aria-hidden="true">→</span>
+            </a>
+            <a href="/masterclass/" class="link-underline text-sm">
+              Tous les ateliers
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Quelques produits ------------------------------------------------------>
+  {picks.length > 0 && (
+    <section aria-labelledby="selection" class="container-site pt-section">
+      <div class="grid grid-cols-12 gap-y-8">
+        <div class="col-span-12 md:col-span-6">
+          <p class="eyebrow reveal">
+            {catalog.source === 'fixtures' ? 'Produits d’exemple fictifs' : 'Shop'}
+          </p>
+          <h2 id="selection" class="text-title reveal mt-6">
+            La sélection,
+            <br />
+            <em>à préparer chez vous.</em>
+          </h2>
+        </div>
+        <p class="reveal col-span-12 self-end md:col-span-5 md:col-start-8 md:text-right">
+          <a href="/shop/" class="link-underline text-sm">
+            Toute la boutique
+          </a>
+        </p>
+      </div>
+      <ul class="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        {picks.map((p) => (
+          <li>
+            <ProductCard product={p} href={productHref(catalog, p.handle)!} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>

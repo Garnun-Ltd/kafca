@@ -1,0 +1,147 @@
+---
+/**
+ * À propos : approche, sélection et lien entre le produit, le geste, les
+ * outils et les lieux de dégustation (cahier des charges, section 6).
+ * L'histoire attend le client : bloc « à compléter », page en noindex.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
+import ActivityCard from '@/components/ui/ActivityCard.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { site } from '@/config/site';
+import { about } from '@/data/about';
+
+const complete = about.story !== null;
+---
+
+<BaseLayout
+  title="À propos : café de spécialité et savoir-faire"
+  description={`${site.name}, l’écosystème du café de spécialité : sélection des cafés, méthodes d’extraction, équipement et transmission du savoir-faire.`}
+  noindex={!complete}
+  breadcrumbs={[{ name: 'À propos' }]}
+>
+  {!complete && <IncompleteBanner />}
+
+  <SectionIntro
+    eyebrow="À propos"
+    title="Du produit au geste,"
+    titleItalic="le café de spécialité."
+    lead={`${site.name} réunit un écosystème dédié au café de spécialité : la sélection des cafés, les méthodes d’extraction, l’équipement et la transmission du savoir-faire.`}
+    photo="cupping"
+  />
+
+  <!-- Approche ------------------------------------------------------------>
+  <section aria-labelledby="approche" class="container-site pt-section">
+    <div class="grid grid-cols-12 gap-y-8">
+      <div class="col-span-12 md:col-span-6">
+        <p class="eyebrow reveal">Notre approche</p>
+        <h2 id="approche" class="text-title reveal mt-6">
+          Le produit, le geste,
+          <br />
+          <em>les outils, les lieux.</em>
+        </h2>
+      </div>
+      <p class="text-ink-muted reveal col-span-12 self-end leading-relaxed md:col-span-5 md:col-start-8">
+        Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel
+        qui le permet et le moment où on le partage.
+      </p>
+    </div>
+
+    <ol class="mt-16 grid gap-16 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-10">
+      {about.pillars.map((p, i) => (
+        <li class:list={['flex flex-col', i % 2 === 1 && 'lg:mt-16']}>
+          {p.photo && (
+            <div class="reveal-curtain overflow-hidden">
+              <Photo
+                photo={p.photo}
+                ratioClass="aspect-[3/4]"
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+              />
+            </div>
+          )}
+          <p class="text-ink-muted mt-7 text-[0.7rem] tracking-[0.24em]" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 class="font-display reveal mt-2 text-[2rem] leading-none">{p.title}</h3>
+          <p class="text-ink-muted reveal mt-4 text-[0.95rem] leading-relaxed">{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Sélection : coffrets ------------------------------------------------->
+  <section aria-labelledby="selection" class="bg-washi mt-section py-section">
+    <div class="container-site grid gap-14 md:grid-cols-12 md:items-center">
+      <div class="md:col-span-5">
+        <p class="eyebrow reveal">La sélection</p>
+        <h2 id="selection" class="text-title reveal mt-6">
+          Des cafés choisis,
+          <br />
+          <em>à partager.</em>
+        </h2>
+        <p class="text-ink-muted reveal mt-8 leading-relaxed">
+          Cafés de spécialité en grains, coffrets et matériel de préparation : la boutique réunit ce
+          qu’il faut pour retrouver chez soi la tasse goûtée en atelier.
+        </p>
+        <a href="/shop/" class="btn-line reveal mt-10">
+          Voir la boutique <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-2 gap-4 md:col-span-6 md:col-start-7">
+        <Photo
+          photo="coffret-experience"
+          ratioClass="aspect-square"
+          sizes="(min-width: 768px) 25vw, 50vw"
+        />
+        <Photo
+          photo="coffret-essentiel"
+          ratioClass="aspect-square"
+          sizes="(min-width: 768px) 25vw, 50vw"
+          class="mt-12"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Histoire ------------------------------------------------------------->
+  <section aria-labelledby="histoire" class="container-site pt-section">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="eyebrow reveal">Histoire</p>
+        <h2 id="histoire" class="text-title reveal mt-6">
+          D’où nous
+          <br />
+          <em>venons.</em>
+        </h2>
+      </div>
+      <div class="prose-kafca md:col-span-7 md:col-start-6">
+        {about.story ? (
+          about.story.map((paragraph) => <p>{paragraph}</p>)
+        ) : (
+          <blockquote>
+            <p>
+              <strong>À compléter — TODO(client)</strong> : l’histoire de la marque, les personnes
+              qui la portent, la démarche de sourcing et les valeurs.
+            </p>
+          </blockquote>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Les trois activités ----------------------------------------------------->
+  <section aria-labelledby="activites" class="container-site pt-section">
+    <p class="eyebrow reveal">Nos univers</p>
+    <h2 id="activites" class="text-title reveal mt-6">
+      Trois façons
+      <br />
+      <em>de vivre le café.</em>
+    </h2>
+    <div class="mt-16 grid gap-16 md:grid-cols-3 md:gap-8 lg:gap-14">
+      {site.activities.map((a, i) => (
+        <ActivityCard activity={a} index={i} compact />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

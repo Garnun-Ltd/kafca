@@ -112,7 +112,7 @@ export const site = {
     { label: 'Shop', href: '/shop/', ready: true },
     { label: 'Bloc Nomade', href: '/bloc-nomade/', ready: true },
     { label: 'Masterclass', href: '/masterclass/', ready: true },
-    { label: 'À propos', href: '/a-propos/', ready: false },
+    { label: 'À propos', href: '/a-propos/', ready: true },
     { label: 'Contact', href: '/contact/', ready: true },
   ] satisfies NavItem[],
 

@@ -57,6 +57,9 @@ const incompletePaths = [
 /** Index des guides : non indexé tant qu'aucun guide n'est relu. */
 if (pagesWhere('src/content/guides', /^relu:\s*true\s*$/m, true, (id) => id).length === 0)
   incompletePaths.push(/^\/guides\/$/);
+/** À propos : non indexée tant que l'histoire n'est pas fournie (src/data/about.ts). */
+if (/^\s*story:\s*null\b/m.test(readFileSync('src/data/about.ts', 'utf8')))
+  incompletePaths.push(/^\/a-propos\/$/);
 
 /** Pages jamais indexées, même en production (panier, confirmations). */
 /**
