@@ -33,6 +33,7 @@ Le site tourne sur http://localhost:4321.
 | `npm run lint`      | ESLint                                              |
 | `npm run format`    | Formate le code avec Prettier                       |
 | `npm run audit:seo` | Audit SEO du build (à lancer après `build`)         |
+| `npm test`          | Tests unitaires (devis, masterclass)                |
 | `npm run ci`        | Toute la chaîne : types, lint, format, build, audit |
 
 ## Variables d'environnement
@@ -79,19 +80,25 @@ La 404, le panier et les pages de confirmation restent en `noindex` en toutes ci
 - un JSON-LD est invalide ;
 - une image n'a pas d'`alt` ou de dimensions explicites ;
 - un lien interne est cassé ou n'a pas de slash final.
+- un JSON-LD `Event` est hors fiche atelier, sans date affichée, sans lieu, ou sans son lien de réservation dans la page ;
+- une fiche atelier n'a ni lien Luma ni mention « Dates à venir » ;
+- un lien `target="_blank"` n'a pas `rel="noopener"` ;
+- une page non indexable (fiche d'exemple, ou `noindex` en mode indexable) figure dans le sitemap.
 
 Il signale aussi (sans bloquer) les titles de plus de 65 caractères et les descriptions de plus de 160.
 
 ## Où modifier quoi
 
-| Besoin                                       | Fichier                  |
-| -------------------------------------------- | ------------------------ |
-| Nom de marque, baseline, réseaux, navigation | `src/config/site.ts`     |
-| Textes des trois cartes de l'accueil         | `src/config/site.ts`     |
-| Couleurs, polices, espacements (identité)    | `src/styles/global.css`  |
-| Fiche technique BLOC NOMADE                  | `src/data/bloc-specs.ts` |
-| Redirections 301                             | `public/_redirects`      |
-| En-têtes de sécurité, configuration du build | `netlify.toml`           |
+| Besoin                                       | Fichier                    |
+| -------------------------------------------- | -------------------------- |
+| Nom de marque, baseline, réseaux, navigation | `src/config/site.ts`       |
+| Textes des trois cartes de l'accueil         | `src/config/site.ts`       |
+| Couleurs, polices, espacements (identité)    | `src/styles/global.css`    |
+| Fiche technique BLOC NOMADE                  | `src/data/bloc-specs.ts`   |
+| Ateliers, dates, liens Luma                  | `src/content/masterclass/` |
+| Vente de café aux participants (affichage)   | `src/data/masterclass.ts`  |
+| Redirections 301                             | `public/_redirects`        |
+| En-têtes de sécurité, configuration du build | `netlify.toml`             |
 
 Un lien n'apparaît dans la navigation que si sa page existe (`ready: true` dans `src/config/site.ts`).
 
@@ -111,6 +118,19 @@ Parcours : navigateur → fonction `/api/devis` (validation serveur) → Netlify
 - Pot de miel rempli : succès simulé, rien n'est enregistré.
 - Données invalides : retour au formulaire avec les champs en erreur.
 - Échec d'enregistrement : retour au formulaire avec un message d'erreur d'envoi.
+
+### Masterclass : publier des dates
+
+Dans la fiche de l'atelier (`src/content/masterclass/<atelier>.md`), ajouter une session :
+
+```yaml
+sessions:
+  - start: '2027-03-14T10:00:00+01:00' # fuseau obligatoire
+    end: '2027-03-14T12:00:00+01:00'
+    lumaUrl: https://lu.ma/... # sinon le lien Luma de l'atelier
+```
+
+Les sessions passées disparaissent au build suivant : programmer un déclenchement régulier du build hook Netlify (par exemple chaque nuit) dès que des dates sont publiées.
 
 ## Accès à transmettre au client
 

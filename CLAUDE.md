@@ -310,6 +310,16 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **CSP** : `vite.build.assetsInlineLimit: 0`, aucun script en ligne. Ne pas réactiver l'inlining.
 - **Tests** : `npm test` (runner natif de Node, TypeScript sans compilation). Les fichiers partagés avec les tests doivent rester en TypeScript « effaçable » : pas d'`enum`, pas de `namespace`.
 
+### Décembre 2026 — phase 2 MASTERCLASS
+
+- **Contenus** : collection `masterclass` (`src/content/masterclass/*.md`), une fiche par atelier → `/masterclass/<id>/`. Durée, tarif, niveau, lieu et lien Luma sont `null` tant que le client ne les a pas confirmés ; seuls les champs renseignés s'affichent. Les tarifs de travail (50 € / 2 h, 70 € / 3 h) ne sont pas publiés.
+- **Dates** : `sessions` (date ISO avec fuseau obligatoire, lien Luma et lieu propres à la session en option). Une session passée disparaît au build suivant : prévoir un rebuild régulier (build hook planifié) dès que des dates existent.
+- **Réservation** : bouton par session vers Luma (nouvel onglet, `rel="noopener"`, `data-track="luma_click"`). Sans date : « Dates à venir » et lien de contact (page contact si `ready`, sinon e-mail du site, sinon aucun lien).
+- **JSON-LD `Event`** : uniquement pour une session à venir, affichée, avec un lieu. `offers` seulement si un lien de réservation existe.
+- **Fiche d'exemple fictive** (`exemple-atelier-date.md`, `draft: true`) : construite en local, en CI et en prévisualisation pour vérifier le rendu daté ; jamais construite en production (`CONTEXT=production`), toujours en `noindex`, hors sitemap et hors grilles.
+- **Vente de café aux participants** : texte dans `src/data/masterclass.ts`, masqué (`showCoffeeOffer: false`) tant que le client ne l'a pas validé.
+- **Fonctions pures** (formats de date, durée, prix, lieu, sessions à venir) dans `src/lib/masterclass-format.ts`, testées par `npm test`.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :
@@ -322,4 +332,8 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - `FAQPage` uniquement si chaque question et réponse est visible ;
 - `Service` et lien vers le devis sur chaque page BLOC ;
 - `noindex` sur les pages `/merci/` ;
-- un libellé pour chaque champ de formulaire.
+- un libellé pour chaque champ de formulaire ;
+- `Event` uniquement sur une fiche atelier, avec date visible, lieu et lien de réservation présent dans la page ;
+- chaque fiche atelier propose un lien Luma ou la mention « Dates à venir » ;
+- `rel="noopener"` sur les liens `target="_blank"` ;
+- fiches d'exemple en `noindex` et hors sitemap ; en mode indexable, aucune page `noindex` dans le sitemap.
