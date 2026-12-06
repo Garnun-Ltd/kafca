@@ -9,6 +9,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ActivityCard from '@/components/ui/ActivityCard.astro';
 import Steam from '@/components/ui/Steam.astro';
+import SplitText from '@/components/ui/SplitText.astro';
 import { site } from '@/config/site';
 import Photo from '@/components/ui/Photo.astro';
 import Placeholder from '@/components/ui/Placeholder.astro';
@@ -51,10 +52,14 @@ for (const c of catalog.collections) {
       <div class="col-span-12 lg:col-span-10">
         <p class="eyebrow anim-fade">{site.tagline}</p>
         <h1 class="text-display mt-10">
-          <span class="anim-mist block">Le café de spécialité,</span>
-          <em class="anim-mist block" style={{ '--delay': '260ms' }}>
-            du grain au geste.
-          </em>
+          <span class="block">
+            <SplitText text="Le café de spécialité," pieceClass="anim-word" />
+          </span>
+          <span class="block">
+            <em class="anim-ink-line" style={{ '--line-delay': '1300ms' }}>
+              <SplitText text="du grain au geste." pieceClass="anim-word" offset={3} />
+            </em>
+          </span>
         </h1>
       </div>
 
@@ -69,10 +74,10 @@ for (const c of catalog.collections) {
       <!-- Texte vertical décoratif (tategaki). -->
       <p
         aria-hidden="true"
-        class="vertical text-ink-muted anim-fade absolute top-1/2 right-[var(--spacing-gutter)] hidden -translate-y-1/2 text-[0.62rem] tracking-[0.4em] uppercase xl:block"
-        style={{ '--delay': '1100ms' }}
+        class="vertical text-ink-muted absolute top-1/2 right-[var(--spacing-gutter)] hidden -translate-y-1/2 text-[0.62rem] tracking-[0.4em] uppercase xl:block"
+        style={{ '--delay': '1400ms' }}
       >
-        Café · Geste · Transmission
+        <SplitText text="Café · Geste · Transmission" by="char" pieceClass="anim-drop" decorative />
       </p>
     </div>
   </section>
@@ -100,6 +105,13 @@ for (const c of catalog.collections) {
     </ul>
   </section>
 
+  <!-- Manifeste : la phrase s'encre mot à mot au défilement ----------------->
+  <section aria-label="Manifeste" class="container-site pt-section">
+    <p class="ink-words font-display text-title max-w-5xl leading-[1.18] md:text-[3.4rem]">
+      <SplitText text="Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel qui le permet, et le moment où on le partage." />
+    </p>
+  </section>
+
   <!-- Les trois univers ---------------------------------------------------->
   <section aria-labelledby="univers" class="container-site pt-section">
     <div class="grid grid-cols-12 gap-y-8">
@@ -125,6 +137,13 @@ for (const c of catalog.collections) {
       ))}
     </div>
   </section>
+
+  <!-- Phrase décorative qui dérive avec le défilement ---------------------->
+  <div aria-hidden="true" class="pt-section overflow-clip">
+    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none whitespace-nowrap italic">
+      du grain au geste · du grain au geste · du grain au geste
+    </p>
+  </div>
 
   <!-- Atelier mis en avant -------------------------------------------------->
   {featured && (

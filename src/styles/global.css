@@ -323,6 +323,102 @@
   }
 }
 
+@keyframes drop-in {
+  /* Lettre qui tombe comme une goutte (texte vertical). */
+  from {
+    opacity: 0;
+    transform: translateY(-0.9em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wipe-in {
+  /* Coup de pinceau : le texte se dévoile de gauche à droite. */
+  from {
+    clip-path: inset(-0.4em 100% -0.4em 0);
+  }
+  to {
+    clip-path: inset(-0.4em -0.2em -0.4em 0);
+  }
+}
+
+@keyframes ink-draw {
+  /* Filet d'encre qui se trace sous les italiques. */
+  from {
+    background-size: 0% 1px;
+  }
+  to {
+    background-size: 100% 1px;
+  }
+}
+
+@keyframes ink-word {
+  /* Le mot s'encre : d'un gris lavé à l'encre sumi. Le gris de départ
+     (#8a857d, contraste 3,7:1) reste conforme AA pour un grand texte. */
+  from {
+    color: #8a857d;
+  }
+  to {
+    color: var(--color-ink);
+  }
+}
+
+@keyframes drift {
+  /* Grande phrase qui glisse lentement avec le défilement. */
+  from {
+    transform: translateX(6%);
+  }
+  to {
+    transform: translateX(-28%);
+  }
+}
+
+@keyframes rise {
+  /* Lettre qui monte depuis un masque (signature du pied de page). */
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes wave {
+  /* Vague au survol des liens de navigation. */
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-0.32em);
+  }
+}
+
+/* Filet d'encre sous les italiques des grands titres (état final, sans animation). */
+.text-display em,
+.text-title em,
+.ink-underline {
+  background-image: linear-gradient(var(--color-sand), var(--color-sand));
+  background-repeat: no-repeat;
+  background-position: 0 94%;
+  background-size: 100% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Morceaux de texte découpés (SplitText) : animables individuellement. */
+.split-piece {
+  display: inline-block;
+}
+
+/* Liens à vague : chaque lettre se soulève tour à tour. */
+.wave-char {
+  display: inline-block;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* --- Au chargement (time-based) ------------------------------------- */
   .anim-mist {
@@ -339,6 +435,27 @@
   .anim-steam {
     animation: steam var(--dur, 9s) var(--ease-breath) infinite;
     animation-delay: var(--delay, 0s);
+  }
+  /* Mot par mot, du flou au net (titres h1). Opacité de départ > 0 : LCP. */
+  .anim-word {
+    animation: mist-in 1.5s var(--ease-soft) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 110ms);
+  }
+  /* Lettre par lettre, goutte à goutte (texte vertical décoratif). */
+  .anim-drop {
+    animation: drop-in 0.9s var(--ease-soft) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 55ms);
+  }
+  /* Filet d'encre tracé après l'apparition du titre. */
+  .anim-ink-line {
+    animation: ink-draw 1.8s var(--ease-soft) both;
+    animation-delay: var(--line-delay, 900ms);
+  }
+  /* Vague au survol ou au focus clavier. */
+  a:hover .wave-char,
+  a:focus-visible .wave-char {
+    animation: wave 0.7s var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 28ms);
   }
 
   /* --- Au défilement (scroll-driven, amélioration progressive) --------- */
@@ -366,6 +483,54 @@
       animation: draw-y auto var(--ease-soft) both;
       animation-timeline: view();
       animation-range: entry 10% cover 40%;
+    }
+
+    /* Étiquettes : dévoilées d'un coup de pinceau. */
+    .eyebrow.reveal {
+      animation: wipe-in auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+
+    /* Seconde ligne en italique des titres : pinceau, puis filet d'encre.
+       Le texte est entièrement dévoilé dès que le titre est visible. */
+    .text-title.reveal em {
+      animation:
+        wipe-in auto var(--ease-soft) both,
+        ink-draw auto var(--ease-soft) both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 30% entry 100%,
+        entry 70% cover 45%;
+    }
+
+    /* Phrase qui s'encre mot à mot à mesure qu'elle entre à l'écran.
+       Chaque mot termine avant que le bloc soit entièrement visible. */
+    .ink-words {
+      view-timeline: --ink-words block;
+    }
+    .ink-words .split-piece {
+      animation: ink-word auto var(--ease-soft) both;
+      animation-timeline: --ink-words;
+      animation-range: entry calc(var(--i) / var(--n) * 75%) entry
+        calc(var(--i) / var(--n) * 75% + 25%);
+    }
+
+    /* Grande phrase décorative qui dérive avec le défilement. */
+    .drift {
+      animation: drift auto var(--ease-linear, linear) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Signature du pied de page : les lettres montent l'une après l'autre. */
+    .rise-word {
+      view-timeline: --rise-word block;
+    }
+    .rise-word .split-piece {
+      animation: rise auto var(--ease-soft) both;
+      animation-timeline: --rise-word;
+      animation-range: entry calc(var(--i) * 9%) entry calc(var(--i) * 9% + 55%);
     }
   }
 }

@@ -6,6 +6,7 @@
  */
 import { readyLinks, site } from '@/config/site';
 import { getCatalog, shopIsOpen } from '@/lib/shop';
+import SplitText from '@/components/ui/SplitText.astro';
 
 const links = readyLinks(site.nav);
 const current = Astro.url.pathname;
@@ -37,7 +38,7 @@ const withCart = shopIsOpen(await getCatalog());
                   : 'link-underline text-ink-muted hover:text-ink',
               ]}
             >
-              {l.label}
+              <SplitText text={l.label} by="char" pieceClass="wave-char" />
             </a>
           </li>
         ))}

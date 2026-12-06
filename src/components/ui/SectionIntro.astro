@@ -5,6 +5,7 @@
  */
 import Placeholder from './Placeholder.astro';
 import Photo from './Photo.astro';
+import SplitText from './SplitText.astro';
 import type { PhotoKey } from '@/data/photos';
 
 interface Props {
@@ -27,11 +28,19 @@ const { eyebrow, title, titleItalic, lead, visualAlt, photo } = Astro.props;
     <div class="md:col-span-7">
       <p class="eyebrow anim-fade">{eyebrow}</p>
       <h1 class="text-title mt-8">
-        <span class="anim-mist block">{title}</span>
+        <span class="block">
+          <SplitText text={title} pieceClass="anim-word" />
+        </span>
         {titleItalic && (
-          <em class="anim-mist block" style={{ '--delay': '220ms' }}>
-            {titleItalic}
-          </em>
+          <span class="block">
+            <em class="anim-ink-line" style={{ '--line-delay': '1100ms' }}>
+              <SplitText
+                text={titleItalic}
+                pieceClass="anim-word"
+                offset={title.split(' ').length}
+              />
+            </em>
+          </span>
         )}
       </h1>
       <p
