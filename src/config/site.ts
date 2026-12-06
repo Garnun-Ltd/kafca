@@ -36,6 +36,8 @@ export const site = {
   /** Description par défaut, utilisée en repli pour la meta description. */
   description:
     'KAFCA, l’écosystème du café de spécialité : boutique de cafés et de matériel, coffee shop mobile BLOC NOMADE et masterclasses autour des méthodes d’extraction.',
+  /** Zone d'activité affichée en pied de page (brief section 1). */
+  area: 'Paris · Île-de-France',
   locale: 'fr_FR',
   lang: 'fr',
 
@@ -95,6 +97,16 @@ export const site = {
     { label: 'CGV', href: '/cgv/', ready: false },
     { label: 'Cookies', href: '/cookies/', ready: false },
   ] satisfies NavItem[],
+
+  /**
+   * Trois piliers affichés sous le hero de l'accueil.
+   * Texte de travail tiré du cahier des charges (section 6), à relire.
+   */
+  pillars: [
+    { title: 'Sélection', caption: 'Cafés de spécialité & matériel' },
+    { title: 'Extraction', caption: 'Méthodes douces & espresso' },
+    { title: 'Transmission', caption: 'Ateliers & savoir-faire' },
+  ],
 
   /**
    * Les trois activités, dans l'ordre de priorité business du brief.

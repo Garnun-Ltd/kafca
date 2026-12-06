@@ -1,29 +1,43 @@
 ---
 /**
  * En-tête de page de section : sur-titre, h1, chapeau, visuel.
- * Le slot reçoit la suite du contenu.
+ * Le h1 émerge de la brume, le visuel se dévoile en rideau.
  */
 import Placeholder from './Placeholder.astro';
 
 interface Props {
   eyebrow: string;
   title: string;
+  /** Seconde ligne du titre, en italique. */
+  titleItalic?: string;
   lead: string;
 }
 
-const { eyebrow, title, lead } = Astro.props;
+const { eyebrow, title, titleItalic, lead } = Astro.props;
 ---
 
-<section class="container-site pt-10 pb-16 md:pt-16 md:pb-24">
-  <div class="grid gap-12 md:grid-cols-12 md:items-end">
+<section class="container-site pt-12 pb-16 md:pt-20 md:pb-24">
+  <div class="grid gap-14 md:grid-cols-12 md:items-end">
     <div class="md:col-span-7">
-      <p class="eyebrow">{eyebrow}</p>
-      <h1 class="text-title mt-6">{title}</h1>
-      <p class="text-lead text-ink-muted mt-8 max-w-prose">{lead}</p>
+      <p class="eyebrow anim-fade">{eyebrow}</p>
+      <h1 class="text-title mt-8">
+        <span class="anim-mist block">{title}</span>
+        {titleItalic && (
+          <em class="anim-mist block" style={{ '--delay': '220ms' }}>
+            {titleItalic}
+          </em>
+        )}
+      </h1>
+      <p
+        class="text-lead text-ink-muted anim-fade mt-10 max-w-prose"
+        style={{ '--delay': '600ms' }}
+      >
+        {lead}
+      </p>
       <slot />
     </div>
-    <div class="md:col-span-5">
-      <Placeholder ratio="4/5" />
+    <div class="anim-fade md:col-span-5" style={{ '--delay': '300ms' }}>
+      <Placeholder ratioClass="aspect-[3/4]" />
     </div>
   </div>
 </section>

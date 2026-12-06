@@ -1,7 +1,8 @@
 ---
 /**
  * Porte d'entrée vers une activité. Toute la carte est cliquable
- * (un seul lien, accessible : le nom de l'activité en est l'intitulé).
+ * (un seul lien : le nom de l'activité en est l'intitulé).
+ * Image : rideau au défilement. Titre et numéro posés sur un filet.
  */
 import Placeholder from './Placeholder.astro';
 import type { Activity } from '@/config/site';
@@ -19,46 +20,50 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const number = String(index + 1).padStart(2, '0');
 ---
 
-<article class:list={['group relative flex flex-col', activity.id === 'bloc' && 'theme-bloc']}>
-  <div class="overflow-hidden">
+<article
+  class:list={['group relative flex flex-col', activity.id === 'bloc' && 'theme-bloc']}
+  style={{ '--delay': `${index * 120}ms` }}
+>
+  <div class="reveal-curtain overflow-hidden">
     <Placeholder
-      ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[4/5]'}
-      class="transition-transform duration-[1200ms] ease-(--ease-soft) group-hover:scale-[1.03]"
+      ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[3/4]'}
+      class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
     />
   </div>
 
-  <div class="mt-6 flex items-baseline gap-4">
-    <span class="font-display text-accent text-lg italic" aria-hidden="true">
+  <div class="relative mt-7 flex items-baseline justify-between gap-4 pb-4">
+    <Heading
+      class:list={[
+        'font-display leading-none',
+        compact ? 'text-3xl' : 'text-[2.4rem] md:text-[2.6rem]',
+      ]}
+    >
+      <a href={activity.href} class="after:absolute after:inset-0 focus-visible:outline-none">
+        {activity.name}
+      </a>
+    </Heading>
+    <span class="text-ink-muted text-[0.7rem] tracking-[0.24em]" aria-hidden="true">
       {number}
     </span>
-    <span class="eyebrow">{activity.tagline}</span>
+    <!-- Filet : se trace au défilement, s'encre au survol. -->
+    <span aria-hidden="true" class="reveal-rule bg-line absolute inset-x-0 bottom-0 h-px">
+      <span class="bg-ink absolute inset-0 origin-left scale-x-0 transition-transform duration-1000 ease-(--ease-soft) group-hover:scale-x-100"></span>
+    </span>
   </div>
 
-  <Heading
-    class:list={[
-      'font-display mt-3 leading-none',
-      compact ? 'text-3xl' : 'text-[2.5rem] md:text-5xl',
-    ]}
-  >
-    <a href={activity.href} class="after:absolute after:inset-0 focus-visible:outline-none">
-      {activity.name}
-    </a>
-  </Heading>
-
+  <p class="eyebrow mt-5">{activity.tagline}</p>
   {!compact && (
     <p class="text-ink-muted mt-4 max-w-sm text-[0.95rem] leading-relaxed">{activity.summary}</p>
   )}
 
-  <p class="mt-6 flex items-center gap-3 text-sm font-medium" aria-hidden="true">
+  <p class="mt-7 flex items-center gap-3 text-[0.8rem] tracking-wide" aria-hidden="true">
     <span class="link-underline">{activity.cta}</span>
-    <span class="transition-transform duration-500 ease-(--ease-soft) group-hover:translate-x-1.5">
-      →
-    </span>
+    <span class="bg-ink inline-block h-px w-6 transition-all duration-700 ease-(--ease-soft) group-hover:w-12"></span>
   </p>
 
   <!-- Focus clavier visible sur toute la carte. -->
   <span
     aria-hidden="true"
-    class="pointer-events-none absolute -inset-2 hidden outline-2 outline-offset-0 outline-(--color-focus) group-has-[a:focus-visible]:block"
+    class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
   ></span>
 </article>

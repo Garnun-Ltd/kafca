@@ -1,0 +1,18 @@
+---
+/**
+ * Repère vertical fixe : un filet qui se remplit avec le défilement
+ * et la baseline écrite verticalement. Décoratif, desktop uniquement,
+ * 100 % CSS (animation-timeline: scroll()).
+ */
+import { site } from '@/config/site';
+---
+
+<div
+  aria-hidden="true"
+  class="scroll-marker text-ink-muted fixed bottom-10 left-[max(1rem,calc((100vw-var(--container-site))/2-1.5rem))] z-30 flex-col items-center gap-4"
+>
+  <span class="vertical text-[0.6rem] tracking-[0.32em] uppercase">{site.tagline}</span>
+  <span class="bg-line relative block h-24 w-px overflow-hidden">
+    <span class="scroll-marker__fill bg-ink absolute inset-0"></span>
+  </span>
+</div>

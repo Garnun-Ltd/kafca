@@ -1,0 +1,29 @@
+---
+/**
+ * Vapeur / lumière : nappes floues qui montent et respirent lentement
+ * derrière le hero. Décor pur, masqué aux technologies d'assistance,
+ * supprimé si l'utilisateur réduit les animations.
+ */
+const plumes = [
+  { left: '58%', top: '18%', size: '28rem', color: 'var(--color-sand)', dur: '11s', delay: '0s' },
+  { left: '72%', top: '38%', size: '22rem', color: 'var(--color-sage)', dur: '13s', delay: '-4s' },
+  { left: '46%', top: '46%', size: '18rem', color: 'var(--color-sand)', dur: '9s', delay: '-7s' },
+];
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+  {plumes.map((p) => (
+    <span
+      class="anim-steam absolute rounded-full opacity-0 blur-3xl"
+      style={{
+        left: p.left,
+        top: p.top,
+        width: p.size,
+        height: p.size,
+        background: `radial-gradient(circle, color-mix(in oklab, ${p.color} 38%, transparent) 0%, transparent 70%)`,
+        '--dur': p.dur,
+        '--delay': p.delay,
+      }}
+    />
+  ))}
+</div>
