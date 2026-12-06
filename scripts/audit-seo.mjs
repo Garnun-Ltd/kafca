@@ -24,7 +24,9 @@
  *    en noindex et hors sitemap ;
  *  - site indexable : aucune page noindex dans le sitemap ;
  *  - Product (avec Offer complètes, prix affichés) sur chaque fiche produit
- *    et seulement là.
+ *    et seulement là ;
+ *  - guides : JSON-LD Article et lien vers un atelier ou un produit.
+ * Avertit (sans échouer) si une fiche produit n'a pas de guide associé.
  * Vérifie aussi la présence de robots.txt et du sitemap.
  *
  * Usage : node scripts/audit-seo.mjs [dossier]   (défaut : dist)
@@ -241,6 +243,22 @@ for (const file of files) {
         err(route, `Offer : prix ${euro(o.price)} non affiché dans la page`);
     }
   }
+
+  // --- Guides : Article + maillage (atelier ou produits) ; fiches produit → guide --------
+  const isGuidePage = /^\/guides\/[^/]+\/$/.test(route);
+  const hrefs = root.querySelectorAll('a[href]').map((a) => a.getAttribute('href'));
+  if (isGuidePage) {
+    if (!types.includes('Article')) err(route, 'JSON-LD Article manquant (guide)');
+    const linksOut = hrefs.some(
+      (h) => /^\/masterclass\/[^/]+\/$/.test(h) || /^\/shop\/[^/]+\/[^/]+\/$/.test(h),
+    );
+    if (!linksOut) err(route, 'guide sans lien vers un atelier ni vers un produit');
+  }
+  if (isProductPage && !hrefs.some((h) => /^\/guides\/[^/]+\/$/.test(h)))
+    warn(
+      route,
+      'fiche produit sans guide associé (renseigner `produits` ou `collections` d’un guide)',
+    );
 
   // --- Liens externes ouverts dans un nouvel onglet ----------------------------------
   for (const a of root.querySelectorAll('a[target="_blank"]')) {

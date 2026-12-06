@@ -2,6 +2,7 @@
  * Utilitaires SEO : titres, URL absolues, indexabilité, données structurées.
  */
 import type {
+  Article,
   BreadcrumbList,
   Event,
   FAQPage,
@@ -233,5 +234,35 @@ export function productSchema(
       availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
     })),
+  };
+}
+
+/**
+ * Article (guides) : titre, description, image et date affichés sur la page.
+ * Auteur et éditeur : l'organisation (aucun nom de personne non validé).
+ */
+export function articleSchema(
+  opts: {
+    headline: string;
+    description: string;
+    path: string;
+    image?: string;
+    datePublished?: string | null;
+  },
+  base: URL,
+): WithContext<Article> {
+  const org = { '@id': `${base.origin}/#organization` };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: opts.headline,
+    description: opts.description,
+    url: absoluteUrl(opts.path, base),
+    mainEntityOfPage: absoluteUrl(opts.path, base),
+    inLanguage: 'fr-FR',
+    ...(opts.image && { image: [absoluteUrl(opts.image, base)] }),
+    ...(opts.datePublished && { datePublished: opts.datePublished }),
+    author: org,
+    publisher: org,
   };
 }

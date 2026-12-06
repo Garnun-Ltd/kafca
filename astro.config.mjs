@@ -4,6 +4,7 @@ import { writeFile, readFile } from 'node:fs/promises';
 import { defineConfig, envField } from 'astro/config';
 import { loadEnv } from 'vite';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
@@ -53,6 +54,9 @@ const incompletePaths = [
   ...pagesWhere('src/content/legal', /^complete:\s*true\s*$/m, false, (id) => `/${id}/`),
   ...pagesWhere('src/content/guides', /^relu:\s*true\s*$/m, false, (id) => `/guides/${id}/`),
 ];
+/** Index des guides : non indexé tant qu'aucun guide n'est relu. */
+if (pagesWhere('src/content/guides', /^relu:\s*true\s*$/m, true, (id) => id).length === 0)
+  incompletePaths.push(/^\/guides\/$/);
 
 /** Pages jamais indexées, même en production (panier, confirmations). */
 /**
@@ -149,6 +153,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    mdx(),
     sitemap({
       filter: (page) => {
         const { pathname } = new URL(page);

@@ -1,0 +1,139 @@
+---
+/**
+ * Guide ou recette (collection `guides`, MDX).
+ * - JSON-LD Article ; fil d'Ariane Guides › titre.
+ * - Maillage : atelier lié + produits concernés (catalogue Shopify, par handle).
+ * - Non relu par le client : bandeau, noindex, hors sitemap.
+ */
+import { getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/ui/SectionIntro.astro';
+import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
+import ProductCard from '@/components/shop/ProductCard.astro';
+import { site } from '@/config/site';
+import { photos } from '@/data/photos';
+import { articleSchema } from '@/lib/seo';
+import { getGuides, guideHref, guideProducts, type Guide } from '@/lib/guides';
+import { atelierHref, upcomingSessions, formatDay } from '@/lib/masterclass';
+import { getCatalog, productHref } from '@/lib/shop';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const { data } = guide;
+const { Content } = await render(guide);
+const base = Astro.site ?? new URL(Astro.url.origin);
+const fullTitle = [data.title, data.titleItalic].filter(Boolean).join(' ');
+
+const catalog = await getCatalog();
+const products = guideProducts(catalog, guide);
+const atelier = data.atelier ? await getEntry(data.atelier) : undefined;
+// Une fiche d'exemple (draft) n'est jamais proposée comme atelier lié.
+const linkedAtelier = atelier && !atelier.data.draft ? atelier : undefined;
+const nextSession = linkedAtelier ? upcomingSessions(linkedAtelier)[0] : undefined;
+
+const published = data.published
+  ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(
+      new Date(`${data.published}T12:00:00Z`),
+    )
+  : null;
+
+const ogPhoto = data.photo
+  ? await getImage({ src: photos[data.photo].src, width: 1200, height: 630, format: 'jpg' })
+  : null;
+const image = ogPhoto
+  ? { src: ogPhoto.src, width: 1200, height: 630, alt: photos[data.photo!].alt }
+  : site.ogImages.guides;
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  noindex={!data.relu}
+  ogType="article"
+  image={image}
+  breadcrumbs={[{ name: 'Guides', href: '/guides/' }, { name: data.title.replace(/[,:]$/, '') }]}
+  schema={[
+    articleSchema(
+      {
+        headline: fullTitle,
+        description: data.description,
+        path: guideHref(guide),
+        image: image.src,
+        datePublished: data.published,
+      },
+      base,
+    ),
+  ]}
+>
+  {!data.relu && <IncompleteBanner label="Guide en cours de relecture · page non indexée" />}
+
+  <SectionIntro
+    eyebrow={data.eyebrow}
+    title={data.title}
+    titleItalic={data.titleItalic}
+    lead={data.lead}
+    photo={data.photo}
+    visualAlt={fullTitle}
+  >
+    {published && (
+      <p class="text-ink-muted anim-fade mt-8 text-sm" style={{ '--delay': '800ms' }}>
+        Publié le <time datetime={data.published}>{published}</time>
+      </p>
+    )}
+  </SectionIntro>
+
+  <article class="container-site">
+    <div class="grid gap-16 md:grid-cols-12">
+      <div class="prose-kafca md:col-span-7">
+        <Content />
+      </div>
+
+      {linkedAtelier && (
+        <aside aria-labelledby="atelier-lie" class="md:col-span-4 md:col-start-9">
+          <div class="border-line bg-washi md:sticky md:top-32 border p-8">
+            <p class="eyebrow">Atelier lié</p>
+            <h2 id="atelier-lie" class="font-display mt-4 text-3xl leading-tight">
+              {[linkedAtelier.data.title, linkedAtelier.data.titleItalic].filter(Boolean).join(' ')}
+            </h2>
+            <p class="text-ink-muted mt-4 text-sm leading-relaxed">{linkedAtelier.data.summary}</p>
+            <p class="text-ink-muted mt-4 text-sm">
+              {nextSession ? `Prochaine date : ${formatDay(nextSession.start)}` : 'Dates à venir'}
+            </p>
+            <a href={atelierHref(linkedAtelier)} class="btn-line mt-8">
+              Voir l’atelier <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  {products.length > 0 && (
+    <section aria-labelledby="produits-lies" class="container-site pt-section">
+      <p class="eyebrow reveal">
+        {catalog.source === 'fixtures' ? 'Produits d’exemple fictifs' : 'Le matériel'}
+      </p>
+      <h2 id="produits-lies" class="text-title reveal mt-6">
+        Pour préparer
+        <br />
+        <em>chez vous.</em>
+      </h2>
+      <ul class="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => (
+          <li>
+            <ProductCard product={p} href={productHref(catalog, p.handle)!} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

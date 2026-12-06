@@ -5,13 +5,15 @@
  *   collection de lancement qui le contient).
  * - JSON-LD Product + une Offer par variante, prix visibles sur la page.
  * - Prix et disponibilité rafraîchis à l'affichage (/api/produit).
- * TODO(phase 4) : lien vers le guide associé (collection guides).
+ * - Maillage : guide(s) associé(s) (src/lib/guides.ts).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FictionalBanner from '@/components/ui/FictionalBanner.astro';
 import ShopImage from '@/components/shop/ShopImage.astro';
 import AddToCart from '@/components/shop/AddToCart.astro';
 import ProductCard from '@/components/shop/ProductCard.astro';
+import GuideLinks from '@/components/guides/GuideLinks.astro';
+import { getGuides, guidesForProduct } from '@/lib/guides';
 import { site } from '@/config/site';
 import { productSchema } from '@/lib/seo';
 import { excerpt } from '@/lib/shopify/format';
@@ -61,6 +63,8 @@ const description =
 const related = collectionProducts(catalog, collection)
   .filter((p) => p.handle !== product.handle)
   .slice(0, 3);
+
+const guides = guidesForProduct(await getGuides(), catalog, product.handle).slice(0, 3);
 
 const firstImage = product.images[0];
 const ogImage =
@@ -154,6 +158,8 @@ const schema = productSchema(
       </div>
     </div>
   </section>
+
+  <GuideLinks guides={guides} />
 
   {related.length > 0 && (
     <section aria-labelledby="autres-produits" class="container-site pt-section">

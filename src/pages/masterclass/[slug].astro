@@ -13,6 +13,8 @@ import BookingPanel from '@/components/masterclass/BookingPanel.astro';
 import PracticalInfo from '@/components/masterclass/PracticalInfo.astro';
 import CoffeeOffer from '@/components/masterclass/CoffeeOffer.astro';
 import AtelierGrid from '@/components/masterclass/AtelierGrid.astro';
+import GuideLinks from '@/components/guides/GuideLinks.astro';
+import { getGuides, guidesForAtelier } from '@/lib/guides';
 import { eventSchema } from '@/lib/seo';
 import { site } from '@/config/site';
 import {
@@ -37,6 +39,7 @@ const { atelier } = Astro.props;
 const { data } = atelier;
 const { Content } = await render(atelier);
 const base = Astro.site ?? new URL(Astro.url.origin);
+const guides = guidesForAtelier(await getGuides(), atelier.id);
 const fullTitle = [data.title.replace(/,$/, ''), data.titleItalic].filter(Boolean).join(' : ');
 
 const events = upcomingSessions(atelier).flatMap((s) => {
@@ -118,6 +121,8 @@ const events = upcomingSessions(atelier).flatMap((s) => {
   )}
 
   <CoffeeOffer />
+
+  <GuideLinks guides={guides} title="Avant ou après" titleItalic="l’atelier." />
 
   <AtelierGrid
     exclude={atelier.id}

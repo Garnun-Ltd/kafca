@@ -2,7 +2,7 @@
  * Collections de contenu (brief section 3).
  * Règle n° 2 : aucun chiffre, prix ou caractéristique non fourni par le client.
  */
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PHOTO_KEYS } from './data/photos';
@@ -137,4 +137,36 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { bloc, masterclass, legal };
+/**
+ * Guides et recettes (MDX). Maillage interne (brief section 5) : chaque guide
+ * renvoie vers l'atelier lié et vers les produits concernés.
+ * Tant que `relu` est faux : bandeau « à relire », noindex et hors sitemap.
+ */
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/guides' }),
+  schema: z.object({
+    /** Relu et validé par le client : la page devient indexable. */
+    relu: z.boolean().default(false),
+    order: z.number().int(),
+    seoTitle: z.string().max(52),
+    description: z.string().min(70).max(160),
+    eyebrow: z.string(),
+    title: z.string(),
+    titleItalic: z.string().optional(),
+    lead: z.string(),
+    /** Date de publication (AAAA-MM-JJ), affichée et reprise dans Article. */
+    published: z.iso.date().nullable().default(null),
+    photo,
+    /** Atelier lié (fiche masterclass). */
+    atelier: reference('masterclass').optional(),
+    /**
+     * Produits concernés : handles Shopify. Vide = produits des collections
+     * ci-dessous. TODO(client) : renseigner les handles une fois le catalogue créé.
+     */
+    produits: z.array(z.string()).default([]),
+    /** Collections de lancement concernées (src/data/shop.ts). */
+    collections: z.array(z.enum(['cafes', 'extraction-douce', 'equipement', 'kits'])).default([]),
+  }),
+});
+
+export const collections = { bloc, masterclass, legal, guides };

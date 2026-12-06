@@ -1,0 +1,35 @@
+---
+/**
+ * Liens vers des guides (fiches produit et fiches atelier) :
+ * section « Pour aller plus loin ».
+ */
+import GuideCard from './GuideCard.astro';
+import type { Guide } from '@/lib/guides';
+
+interface Props {
+  guides: Guide[];
+  /** Titre de la section (h2). */
+  title?: string;
+  titleItalic?: string;
+}
+
+const { guides, title = 'Le guide', titleItalic = 'pour bien préparer.' } = Astro.props;
+---
+
+{guides.length > 0 && (
+  <section aria-labelledby="guides-lies" class="container-site pt-section">
+    <p class="eyebrow reveal">{guides.length > 1 ? 'Guides associés' : 'Guide associé'}</p>
+    <h2 id="guides-lies" class="text-title reveal mt-6">
+      {title}
+      <br />
+      <em>{titleItalic}</em>
+    </h2>
+    <ul class="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.map((g) => (
+        <li>
+          <GuideCard guide={g} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -118,7 +118,7 @@ export const site = {
 
   /** Liens secondaires du pied de page. */
   footerNav: [
-    { label: 'Guides', href: '/guides/', ready: false },
+    { label: 'Guides', href: '/guides/', ready: true },
     { label: 'Mentions légales', href: '/mentions-legales/', ready: true },
     { label: 'Confidentialité', href: '/confidentialite/', ready: true },
     { label: 'CGV', href: '/cgv/', ready: true },
