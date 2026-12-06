@@ -7,7 +7,7 @@
   command = "npm run build && npm run audit:seo"
   publish = "dist"
 
-# Fonctions serveur : devis (/api/devis), contact (/api/contact), panier (/api/panier), prix à jour
+# Fonctions serveur : devis (/api/devis), panier (/api/panier), prix à jour
 # (/api/produit), webhook Shopify → rebuild (/api/shopify/webhook).
 [functions]
   directory = "netlify/functions"

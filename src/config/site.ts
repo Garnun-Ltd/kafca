@@ -113,7 +113,6 @@ export const site = {
     { label: 'Bloc Nomade', href: '/bloc-nomade/', ready: true },
     { label: 'Masterclass', href: '/masterclass/', ready: true },
     { label: 'À propos', href: '/a-propos/', ready: true },
-    { label: 'Contact', href: '/contact/', ready: true },
   ] satisfies NavItem[],
 
   /** Liens secondaires du pied de page. */

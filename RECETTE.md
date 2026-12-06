@@ -13,15 +13,15 @@ npm run todo:client        # régénère TODO-CLIENT.md
 
 ## Résultats
 
-| Contrôle                                               | Résultat                                                                                                                                        |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Typage, lint, format                                   | 0 erreur                                                                                                                                        |
-| Tests unitaires (`npm test`)                           | 58 / 58                                                                                                                                         |
-| Audit SEO (`npm run audit:seo`), 33 pages              | conforme                                                                                                                                        |
-| Recette navigateur (`npm run recette`)                 | 182 / 182                                                                                                                                       |
-| Lighthouse mobile, build de production indexable       | 100 / 100 / 100 / 100 (performance, accessibilité, bonnes pratiques, SEO) sur l'accueil, Bloc Nomade, Bloc événementiel, fiche atelier, contact |
-| Lighthouse mobile, fiche produit (catalogue d'exemple) | 100 / 100 / 100, SEO limité par le `noindex` volontaire du catalogue fictif                                                                     |
-| Verrou d'indexation                                    | vérifié (voir plus bas)                                                                                                                         |
+| Contrôle                                               | Résultat                                                                                                                                                                                             |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Typage, lint, format                                   | 0 erreur                                                                                                                                                                                             |
+| Tests unitaires (`npm test`)                           | 58 / 58                                                                                                                                                                                              |
+| Audit SEO (`npm run audit:seo`), 33 pages              | conforme                                                                                                                                                                                             |
+| Recette navigateur (`npm run recette`)                 | 182 / 182                                                                                                                                                                                            |
+| Lighthouse mobile, build de production indexable       | 100 / 100 / 100 / 100 (performance, accessibilité, bonnes pratiques, SEO) sur l'accueil, Bloc Nomade, Bloc événementiel, fiche atelier (la page contact, mesurée à l'époque, a depuis été supprimée) |
+| Lighthouse mobile, fiche produit (catalogue d'exemple) | 100 / 100 / 100, SEO limité par le `noindex` volontaire du catalogue fictif                                                                                                                          |
+| Verrou d'indexation                                    | vérifié (voir plus bas)                                                                                                                                                                              |
 
 ### Ce que couvre la recette navigateur
 
@@ -29,7 +29,7 @@ npm run todo:client        # régénère TODO-CLIENT.md
 - « Animations réduites » : chaque `h1` est entièrement visible immédiatement.
 - Clavier : le premier Tab atteint « Aller au contenu », avec un focus visible.
 - Menu mobile : fonctionne sans JavaScript.
-- Devis et contact : pré-sélection depuis l'URL, formulaires déclarés à Netlify (1 et 4), envoi vide refusé, résumé des erreurs, focus sur le premier champ en erreur.
+- Devis : pré-sélection depuis l'URL, formulaire déclaré à Netlify, envoi vide refusé, résumé des erreurs, focus sur le premier champ en erreur.
 - Panier (API simulée) : ajout, tiroir ouvert, pastille à jour, Échap, réouverture, départ vers l'URL de checkout.
 - Page 404 : liens vers les trois activités.
 
@@ -44,7 +44,7 @@ Défaut trouvé et corrigé pendant la recette : le tableau de la page cookies d
 
 ## Non testable ici (à faire sur Netlify et Shopify)
 
-- [ ] Réception réelle des formulaires dans Netlify Forms (devis, contact-shop, contact-bloc, contact-masterclass, contact-autre) et notifications e-mail.
+- [ ] Réception réelle des formulaires dans Netlify Forms (devis) et notifications e-mail.
 - [ ] Achat de test de bout en bout sur une boutique de développement Shopify (critère de la phase 3).
 - [ ] Webhook Shopify → rebuild Netlify.
 - [ ] En-têtes de sécurité et HTTPS sur le domaine définitif.

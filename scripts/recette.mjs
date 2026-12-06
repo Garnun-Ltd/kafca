@@ -16,7 +16,7 @@
  * Puis les parcours :
  *  - clavier : lien d'évitement au premier Tab, focus visible ;
  *  - menu mobile (sans JavaScript, <details>) ;
- *  - formulaires devis et contact : pré-sélection, validation, messages ;
+ *  - formulaire de devis : pré-sélection, validation, messages ;
  *  - panier (API simulée) : ajout, tiroir, Échap, réouverture, checkout ;
  *  - page 404 : liens vers les trois activités.
  *
@@ -168,7 +168,6 @@ await formCheck(
   'form.quote-form',
   1,
 );
-await formCheck('contact', '/contact/?objet=bloc', 'objet', 'bloc', 'form.contact-form', 4);
 
 /* --- 5. Panier et checkout (API simulée) ---------------------------------- */
 {

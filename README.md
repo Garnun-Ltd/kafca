@@ -33,7 +33,7 @@ Le site tourne sur http://localhost:4321.
 | `npm run lint`        | ESLint                                                                           |
 | `npm run format`      | Formate le code avec Prettier                                                    |
 | `npm run audit:seo`   | Audit SEO du build (à lancer après `build`)                                      |
-| `npm test`            | Tests unitaires (devis, contact, masterclass, Shopify)                           |
+| `npm test`            | Tests unitaires (devis, masterclass, Shopify)                                    |
 | `npm run ci`          | Toute la chaîne : types, lint, format, build, audit                              |
 | `npm run recette`     | Parcours navigateur sur `npm run preview` (Playwright requis, voir `RECETTE.md`) |
 | `npm run todo:client` | Génère `TODO-CLIENT.md` : tout ce qui attend le client                           |
@@ -120,7 +120,7 @@ Un lien n'apparaît dans la navigation que si sa page existe (`ready: true` dans
 3. Renseigner les variables d'environnement, en laissant `SITE_INDEXABLE=false` jusqu'au lancement.
 4. Activer HTTPS (Let's Encrypt) une fois le domaine branché.
 5. Google Search Console : déposer le fichier de vérification fourni par Google dans `public/`.
-6. Formulaires : vérifier que la détection des formulaires est active (_Forms > Enable form detection_), puis configurer les notifications e-mail (_Forms > <formulaire> > Form notifications_) : `devis`, et `contact-shop`, `contact-bloc`, `contact-masterclass`, `contact-autre` (une adresse par activité si besoin).
+6. Formulaires : vérifier que la détection des formulaires est active (_Forms > Enable form detection_), puis configurer les notifications e-mail (_Forms > <formulaire> > Form notifications_) : `devis`.
 
 ### Formulaire de devis
 
@@ -130,9 +130,9 @@ Parcours : navigateur → fonction `/api/devis` (validation serveur) → Netlify
 - Données invalides : retour au formulaire avec les champs en erreur.
 - Échec d'enregistrement : retour au formulaire avec un message d'erreur d'envoi.
 
-### Formulaire de contact
+### Pas de page contact
 
-Parcours : navigateur → fonction `/api/contact` (mêmes règles côté navigateur et serveur, `src/lib/forms/contact.ts`) → formulaire Netlify choisi selon l'objet (`contact-shop`, `contact-bloc`, `contact-masterclass`, `contact-autre`) → page `/contact/merci/`. Un lien `/contact/?objet=masterclass` pré-sélectionne l'objet.
+Supprimée à la demande de la consultante : le devis Bloc Nomade suffit. Les ateliers sans date renvoient vers l'e-mail du site (`src/config/site.ts`).
 
 ### Pages à compléter
 

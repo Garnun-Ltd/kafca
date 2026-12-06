@@ -12,17 +12,14 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 - [ ] `/guides/recette-v60/` — à relire puis `relu: true` (src/content/guides/recette-v60.mdx)
 - [ ] `/guides/regler-sa-mouture/` — à relire puis `relu: true` (src/content/guides/regler-sa-mouture.mdx)
 - [ ] `/a-propos/` — histoire à fournir (`story` dans src/data/about.ts)
-
 ## Masterclass : informations manquantes
 
 - [ ] `src/content/masterclass/espresso-a-la-maison.md` — durée, tarif, niveau, lieu, lien Luma, dates
 - [ ] `src/content/masterclass/slow-coffee-v60-chemex.md` — durée, tarif, niveau, lieu, lien Luma, dates
-
 ## Contenus prêts mais masqués
 
 - [ ] Promesse « clé en main, 30 minutes… » masquée (`showTurnkeyPromise` dans src/data/bloc-specs.ts)
 - [ ] Vente de café aux participants masquée (`showCoffeeOffer` dans src/data/masterclass.ts)
-
 ## Marqueurs TODO(client) dans le code et les contenus
 
 ### `src/config/site.ts`
@@ -65,9 +62,9 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 ### `src/content/legal/confidentialite.md`
 
 - [ ] L11 — `À compléter —` : identité de la structure responsable du traitement (celle des mentions légales) et, le cas échéant, contact du délégué à la protection des données.
-- [ ] L35 — `À compléter —` : finalités et base légale du traitement des commandes, en cohérence avec les conditions générales de vente et la politique de confidentialité de la boutique Shopify.
-- [ ] L48 — `À compléter —` : garanties encadrant les transferts hors de l’Union européenne (clauses contractuelles types, certification Data Privacy Framework) à vérifier dans les contrats Netlify et Shopify.
-- [ ] L52 — `À compléter —` : durée de conservation des demandes de devis et de contact, puis des données clients et de commande.
+- [ ] L29 — `À compléter —` : finalités et base légale du traitement des commandes, en cohérence avec les conditions générales de vente et la politique de confidentialité de la boutique Shopify.
+- [ ] L42 — `À compléter —` : garanties encadrant les transferts hors de l’Union européenne (clauses contractuelles types, certification Data Privacy Framework) à vérifier dans les contrats Netlify et Shopify.
+- [ ] L46 — `À compléter —` : durée de conservation des demandes de devis, puis des données clients et de commande.
 
 ### `src/content/legal/cookies.md`
 
@@ -120,7 +117,7 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 
 ### `src/pages/a-propos.astro`
 
-- [ ] L124 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
+- [ ] L140 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
 
 ### `src/styles/global.css`
 

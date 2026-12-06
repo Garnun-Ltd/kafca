@@ -369,6 +369,20 @@
   }
 }
 
+@keyframes wipe-mask {
+  /* Coup de pinceau pour un texte en ligne (italique sur plusieurs lignes) :
+     un masque par ligne grâce à box-decoration-break: clone. clip-path, lui,
+     ne découpe que la première ligne d'un élément en ligne. */
+  from {
+    -webkit-mask-size: 0% 100%;
+    mask-size: 0% 100%;
+  }
+  to {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
+
 @keyframes ink-draw {
   /* Filet d'encre qui se trace sous les italiques. */
   from {
@@ -579,8 +593,12 @@
     /* Seconde ligne en italique des titres : pinceau, puis filet d'encre.
        Le texte est entièrement dévoilé dès que le titre est visible. */
     .text-title.reveal em {
+      -webkit-mask-image: linear-gradient(#000, #000);
+      mask-image: linear-gradient(#000, #000);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
       animation:
-        wipe-in auto var(--ease-soft) both,
+        wipe-mask auto var(--ease-soft) both,
         ink-draw auto var(--ease-soft) both;
       animation-timeline: view(), view();
       animation-range:

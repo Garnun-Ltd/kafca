@@ -39,11 +39,10 @@ export const sessionPlace = (a: Atelier, s: Session) => s.place ?? a.data.place 
 
 /**
  * Lien de contact pour les ateliers sans date (brief section 6).
- * Page contact si elle existe, sinon e-mail du site, sinon aucun lien.
+ * E-mail du site (pas de page contact : décision de la consultante),
+ * sinon aucun lien.
  */
 export function contactLink(): { href: string; label: string } | null {
-  const contact = site.nav.find((n) => n.href === '/contact/');
-  if (contact?.ready) return { href: '/contact/?objet=masterclass', label: 'Nous contacter' };
   if (site.contact.email)
     return { href: `mailto:${site.contact.email}?subject=Masterclass`, label: 'Nous écrire' };
   return null;
