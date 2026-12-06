@@ -5,6 +5,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlocSubnav from '@/components/bloc/BlocSubnav.astro';
 import QuoteForm from '@/components/forms/QuoteForm.astro';
+import BlocBadge from '@/components/bloc/BlocBadge.astro';
 import { site } from '@/config/site';
 ---
 
@@ -23,6 +24,7 @@ import { site } from '@/config/site';
     <div class="grid gap-14 md:grid-cols-12">
       <div class="md:col-span-4">
         <div class="md:sticky md:top-36">
+          <BlocBadge class="mb-10 w-24 md:w-28" />
           <p class="eyebrow anim-fade">Demande de devis</p>
           <h1 class="text-title mt-8">
             <span class="anim-mist block">Parlons de</span>

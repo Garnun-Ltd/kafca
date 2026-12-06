@@ -9,6 +9,7 @@ import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/ui/SectionIntro.astro';
 import BlocSubnav from './BlocSubnav.astro';
+import BlocBadge from './BlocBadge.astro';
 import RuledList from '@/components/ui/RuledList.astro';
 import Faq from './Faq.astro';
 import QuoteCta from './QuoteCta.astro';
@@ -64,6 +65,7 @@ const breadcrumbs = isConcept
     visualAlt={data.visuals[0]?.alt ?? fullTitle}
     photo={data.photo}
   >
+    <BlocBadge slot="before" class="mb-10 w-28 md:w-36" />
     <div
       class="text-ink-muted anim-fade mt-8 max-w-prose leading-relaxed"
       style={{ '--delay': '800ms' }}

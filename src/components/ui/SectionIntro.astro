@@ -26,6 +26,7 @@ const { eyebrow, title, titleItalic, lead, visualAlt, photo } = Astro.props;
 <section class="container-site pt-12 pb-16 md:pt-20 md:pb-24">
   <div class="grid gap-14 md:grid-cols-12 md:items-end">
     <div class="md:col-span-7">
+      <slot name="before" />
       <p class="eyebrow anim-fade">{eyebrow}</p>
       <h1 class="text-title mt-8">
         <span class="block">

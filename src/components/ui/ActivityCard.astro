@@ -6,6 +6,7 @@
  */
 import Placeholder from './Placeholder.astro';
 import Photo from './Photo.astro';
+import BlocMark from '@/components/bloc/BlocMark.astro';
 import type { Activity } from '@/config/site';
 
 interface Props {
@@ -49,6 +50,9 @@ const number = String(index + 1).padStart(2, '0');
       ]}
     >
       <a href={activity.href} class="after:absolute after:inset-0 focus-visible:outline-none">
+        {activity.id === 'bloc' && (
+          <BlocMark class="mr-3 inline-block h-[0.62em] w-auto align-baseline" />
+        )}
         {activity.name}
       </a>
     </Heading>

@@ -402,6 +402,44 @@
   }
 }
 
+@keyframes pixel-in {
+  /* Carré du signe Bloc qui s'allume. */
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Badge Bloc Nomade : anneau en masque (prend la couleur du texte). */
+.bloc-badge__ring {
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.bloc-mark--animated rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 /* Filet d'encre sous les italiques des grands titres (état final, sans animation). */
 .text-display em,
 .text-title em,
@@ -455,6 +493,18 @@
   .anim-ink-line {
     animation: ink-draw 1.8s var(--ease-soft) both;
     animation-delay: var(--line-delay, 900ms);
+  }
+  /* Signe Bloc : les carrés s'allument un à un, comme des pixels. */
+  .bloc-mark--animated rect {
+    animation: pixel-in 0.5s var(--ease-soft) both;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 90ms);
+  }
+  /* Anneau du badge : apparition, puis rotation très lente. */
+  .bloc-badge__ring {
+    animation:
+      fade 1.4s var(--ease-soft) both,
+      spin 48s linear infinite;
+    animation-delay: var(--delay, 0ms), var(--delay, 0ms);
   }
   /* Vague au survol ou au focus clavier. */
   a:hover .wave-char,

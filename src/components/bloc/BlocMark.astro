@@ -3,13 +3,17 @@
  * Signe Bloc Nomade, redessiné en vectoriel depuis le logo fourni par le
  * client (grille de 3 × 4 carrés). Couleur : currentColor.
  * Décoratif par défaut ; passer `title` pour qu'il soit annoncé.
+ * `animated` : les carrés apparaissent un à un, comme des pixels (CSS).
  */
 interface Props {
   title?: string;
   class?: string;
+  animated?: boolean;
+  /** Délai avant l'apparition (ms), en mode animé. */
+  delay?: number;
 }
 
-const { title, class: className } = Astro.props;
+const { title, class: className, animated = false, delay = 0 } = Astro.props;
 // Cellules pleines, ligne par ligne (x, y) : identiques au logo fourni.
 const cells = [
   [0, 0],
@@ -25,14 +29,15 @@ const cells = [
 
 <svg
   viewBox="0 0 3 4"
-  class={className}
+  class:list={[className, animated && 'bloc-mark--animated']}
   fill="currentColor"
   shape-rendering="crispEdges"
   role={title ? 'img' : undefined}
   aria-hidden={title ? undefined : 'true'}
   aria-label={title}
+  style={animated ? { '--delay': `${delay}ms` } : undefined}
 >
-  {cells.map(([x, y]) => (
-    <rect x={x} y={y} width="1" height="1" />
+  {cells.map(([x, y], i) => (
+    <rect x={x} y={y} width="1" height="1" style={{ '--i': i }} />
   ))}
 </svg>
