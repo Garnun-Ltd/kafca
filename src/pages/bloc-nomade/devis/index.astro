@@ -5,6 +5,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlocSubnav from '@/components/bloc/BlocSubnav.astro';
 import QuoteForm from '@/components/forms/QuoteForm.astro';
+import { site } from '@/config/site';
 ---
 
 <BaseLayout
@@ -12,6 +13,7 @@ import QuoteForm from '@/components/forms/QuoteForm.astro';
   description="Demandez un devis Bloc Nomade : prestation café pour un événement, location ou achat du coffee shop mobile, formation de vos équipes."
   breadcrumbs={[{ name: 'Bloc Nomade', href: '/bloc-nomade/' }, { name: 'Devis' }]}
   theme="bloc"
+  image={site.ogImages.bloc}
 >
   <div class="pt-6">
     <BlocSubnav />

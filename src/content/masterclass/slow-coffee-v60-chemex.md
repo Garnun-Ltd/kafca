@@ -18,6 +18,7 @@ contenu:
 materiel:
   - V60
   - Chemex
+photo: v60
 visuals:
   - ratio: 3/4
     alt: Préparation d’un café filtre au V60 pendant un atelier

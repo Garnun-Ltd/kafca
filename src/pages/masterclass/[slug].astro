@@ -14,6 +14,7 @@ import PracticalInfo from '@/components/masterclass/PracticalInfo.astro';
 import CoffeeOffer from '@/components/masterclass/CoffeeOffer.astro';
 import AtelierGrid from '@/components/masterclass/AtelierGrid.astro';
 import { eventSchema } from '@/lib/seo';
+import { site } from '@/config/site';
 import {
   atelierHref,
   getAteliers,
@@ -60,6 +61,7 @@ const events = upcomingSessions(atelier).flatMap((s) => {
 ---
 
 <BaseLayout
+  image={site.ogImages.masterclass}
   title={data.seoTitle}
   description={data.description}
   noindex={data.draft}
@@ -83,6 +85,7 @@ const events = upcomingSessions(atelier).flatMap((s) => {
     titleItalic={data.titleItalic}
     lead={data.lead}
     visualAlt={data.visuals[0]?.alt ?? fullTitle}
+    photo={data.photo}
   >
     <div
       class="text-ink-muted anim-fade mt-8 max-w-prose leading-relaxed"

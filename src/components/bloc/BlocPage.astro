@@ -14,6 +14,7 @@ import Faq from './Faq.astro';
 import QuoteCta from './QuoteCta.astro';
 import { blocHref, type BlocEntry } from '@/lib/bloc';
 import { serviceSchema } from '@/lib/seo';
+import { site } from '@/config/site';
 
 interface Props {
   entry: BlocEntry;
@@ -38,6 +39,7 @@ const breadcrumbs = isConcept
   description={data.description}
   breadcrumbs={breadcrumbs}
   theme="bloc"
+  image={site.ogImages.bloc}
   schema={[
     serviceSchema(
       {
@@ -60,6 +62,7 @@ const breadcrumbs = isConcept
     titleItalic={data.titleItalic}
     lead={data.lead}
     visualAlt={data.visuals[0]?.alt ?? fullTitle}
+    photo={data.photo}
   >
     <div
       class="text-ink-muted anim-fade mt-8 max-w-prose leading-relaxed"

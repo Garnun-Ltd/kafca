@@ -19,6 +19,7 @@ usages:
 inclus:
   - Prise en main du module Bloc Nomade
   - Gestes métier du café de spécialité
+photo: barista-v60
 visuals:
   - ratio: 3/4
     alt: Une formation barista autour du module Bloc Nomade

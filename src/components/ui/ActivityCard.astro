@@ -5,6 +5,7 @@
  * Image : rideau au défilement. Titre et numéro posés sur un filet.
  */
 import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
 import type { Activity } from '@/config/site';
 
 interface Props {
@@ -25,10 +26,19 @@ const number = String(index + 1).padStart(2, '0');
   style={{ '--delay': `${index * 120}ms` }}
 >
   <div class="reveal-curtain overflow-hidden">
-    <Placeholder
-      ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[3/4]'}
-      class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
-    />
+    {activity.photo ? (
+      <Photo
+        photo={activity.photo}
+        ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[3/4]'}
+        sizes="(min-width: 768px) 30vw, 100vw"
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    ) : (
+      <Placeholder
+        ratioClass={compact ? 'aspect-[3/2]' : 'aspect-[4/3] md:aspect-[3/4]'}
+        class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      />
+    )}
   </div>
 
   <div class="relative mt-7 flex items-baseline justify-between gap-4 pb-4">

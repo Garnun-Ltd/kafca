@@ -5,6 +5,10 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { PHOTO_KEYS } from './data/photos';
+
+/** Photo fournie par le client (clé de src/data/photos.ts). */
+const photo = z.enum(PHOTO_KEYS).optional();
 
 const faqItem = z.object({
   question: z.string().min(5),
@@ -41,6 +45,8 @@ const bloc = defineCollection({
     /** FAQ visible. Vide = pas de FAQ ni de FAQPage. */
     faq: z.array(faqItem).default([]),
     /** Visuels à venir : proportion et texte alternatif prévu. */
+    /** Photo d'en-tête et de carte. Absente = bloc gris « visuel à venir ». */
+    photo,
     visuals: z.array(z.object({ ratio: z.string(), alt: z.string() })).default([]),
   }),
 });
@@ -104,6 +110,8 @@ const masterclass = defineCollection({
         }),
       )
       .default([]),
+    /** Photo d'en-tête et de carte. Absente = bloc gris « visuel à venir ». */
+    photo,
     visuals: z.array(z.object({ ratio: z.string(), alt: z.string() })).default([]),
   }),
 });

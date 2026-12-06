@@ -4,6 +4,8 @@
  * Le h1 émerge de la brume, le visuel se dévoile en rideau.
  */
 import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
+import type { PhotoKey } from '@/data/photos';
 
 interface Props {
   eyebrow: string;
@@ -13,9 +15,11 @@ interface Props {
   lead: string;
   /** Texte alternatif prévu pour le futur visuel (relecture client). */
   visualAlt?: string;
+  /** Photo fournie par le client ; sinon bloc gris. */
+  photo?: PhotoKey | undefined;
 }
 
-const { eyebrow, title, titleItalic, lead, visualAlt } = Astro.props;
+const { eyebrow, title, titleItalic, lead, visualAlt, photo } = Astro.props;
 ---
 
 <section class="container-site pt-12 pb-16 md:pt-20 md:pb-24">
@@ -39,7 +43,16 @@ const { eyebrow, title, titleItalic, lead, visualAlt } = Astro.props;
       <slot />
     </div>
     <div class="anim-fade md:col-span-5" style={{ '--delay': '300ms' }}>
-      <Placeholder ratioClass="aspect-[3/4]" plannedAlt={visualAlt} />
+      {photo ? (
+        <Photo
+          photo={photo}
+          ratioClass="aspect-[3/4]"
+          sizes="(min-width: 1280px) 480px, (min-width: 768px) 40vw, 100vw"
+          eager
+        />
+      ) : (
+        <Placeholder ratioClass="aspect-[3/4]" plannedAlt={visualAlt} />
+      )}
     </div>
   </div>
 </section>

@@ -18,6 +18,7 @@ usages:
 inclus:
   - Le coffee shop mobile Bloc Nomade
   - Un service avec ou sans barista, selon la formule
+photo: carafe
 visuals:
   - ratio: 3/4
     alt: Un barista Bloc Nomade servant des cafés lors d’un événement

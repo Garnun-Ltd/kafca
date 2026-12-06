@@ -4,6 +4,7 @@
  * Maillage interne : chaque page BLOC renvoie vers toutes les autres et le devis.
  */
 import { BLOC_QUOTE, blocHref, getBlocEntries } from '@/lib/bloc';
+import BlocMark from './BlocMark.astro';
 
 const entries = await getBlocEntries();
 const current = Astro.url.pathname;
@@ -14,23 +15,26 @@ const links = [
 ---
 
 <nav aria-label="Bloc Nomade" class="border-line border-y">
-  <ul class="container-site flex gap-8 overflow-x-auto py-4 [scrollbar-width:none] md:gap-12">
-    {links.map((l) => {
-      const isCurrent = current === l.href;
-      return (
-        <li class="shrink-0">
-          <a
-            href={l.href}
-            aria-current={isCurrent ? 'page' : undefined}
-            class:list={[
-              'text-[0.68rem] font-medium tracking-[0.24em] whitespace-nowrap uppercase',
-              isCurrent ? 'bracket text-ink' : 'link-underline text-ink-muted hover:text-ink',
-            ]}
-          >
-            {l.label}
-          </a>
-        </li>
-      );
-    })}
-  </ul>
+  <div class="container-site flex items-center gap-8 md:gap-12">
+    <BlocMark class="text-ink h-5 w-auto shrink-0" />
+    <ul class="flex gap-8 overflow-x-auto py-4 [scrollbar-width:none] md:gap-12">
+      {links.map((l) => {
+        const isCurrent = current === l.href;
+        return (
+          <li class="shrink-0">
+            <a
+              href={l.href}
+              aria-current={isCurrent ? 'page' : undefined}
+              class:list={[
+                'text-[0.68rem] font-medium tracking-[0.24em] whitespace-nowrap uppercase',
+                isCurrent ? 'bracket text-ink' : 'link-underline text-ink-muted hover:text-ink',
+              ]}
+            >
+              {l.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </nav>

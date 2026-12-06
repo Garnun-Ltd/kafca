@@ -7,17 +7,20 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/ui/SectionIntro.astro';
 import AtelierGrid from '@/components/masterclass/AtelierGrid.astro';
 import CoffeeOffer from '@/components/masterclass/CoffeeOffer.astro';
+import { site } from '@/config/site';
 ---
 
 <BaseLayout
   title="Ateliers café et cours barista à Paris"
   description="Les masterclasses KAFCA : ateliers slow coffee (V60, Chemex) et espresso pour découvrir le café de spécialité et maîtriser les gestes essentiels."
   breadcrumbs={[{ name: 'Masterclass' }]}
+  image={site.ogImages.masterclass}
 >
   <SectionIntro
     eyebrow="Masterclass · Ateliers café"
     title="Masterclass,"
     titleItalic="apprendre les gestes du café."
+    photo="cupping"
     lead="Des ateliers pour découvrir le café de spécialité, comprendre les méthodes d’extraction et pratiquer les gestes essentiels : slow coffee avec V60 et Chemex, ou espresso à la maison."
     visualAlt="Participants d’une masterclass autour d’un comptoir de préparation"
   >

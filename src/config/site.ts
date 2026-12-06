@@ -1,3 +1,5 @@
+import type { PhotoKey } from '@/data/photos';
+
 /**
  * Configuration centrale du site KAFCA.
  *
@@ -26,6 +28,8 @@ export interface Activity {
   summary: string;
   /** Texte du lien d'appel à l'action. */
   cta: string;
+  /** Photo de la carte d'accueil (src/data/photos.ts). */
+  photo?: PhotoKey;
 }
 
 export const site = {
@@ -58,9 +62,32 @@ export const site = {
     alt: 'KAFCA, café de spécialité',
   },
 
-  /** TODO(client) : coordonnées publiques. Champs vides = non affichés. */
+  /** Images Open Graph de section (1200 × 630), tirées des visuels du client. */
+  ogImages: {
+    bloc: {
+      src: '/og/bloc-nomade.png',
+      width: 1200,
+      height: 630,
+      alt: 'Logo Bloc Nomade : Bring life on call',
+    },
+    masterclass: {
+      src: '/og/masterclass.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Un barista prépare un café filtre au V60 derrière un comptoir',
+    },
+    guides: {
+      src: '/og/guides.jpg',
+      width: 1200,
+      height: 630,
+      alt: 'Filet d’eau versé dans un dripper V60 en verre',
+    },
+  },
+
+  /** Coordonnées publiques. TODO(client) : téléphone. Champs vides = non affichés. */
   contact: {
-    email: '',
+    /** Fourni par le client (décembre 2026). */
+    email: 'creagroupecoffee@gmail.com',
     phone: '',
   } as { email: string; phone: string },
 
@@ -121,6 +148,7 @@ export const site = {
       summary:
         'Un coffee shop compact qui s’installe là où vous recevez : événements, entreprises, salons et lancements.',
       cta: 'Découvrir Bloc Nomade',
+      photo: 'latte',
     },
     {
       id: 'masterclass',
@@ -130,6 +158,7 @@ export const site = {
       summary:
         'Slow coffee, V60, Chemex, espresso : des ateliers pour comprendre le café de spécialité et en maîtriser les gestes.',
       cta: 'Voir les ateliers',
+      photo: 'barista-v60',
     },
     {
       id: 'shop',
@@ -139,6 +168,7 @@ export const site = {
       summary:
         'Une sélection de cafés de spécialité et le matériel pour les préparer : extraction douce, équipement et kits.',
       cta: 'Entrer dans la boutique',
+      photo: 'ministerio-pacamara-89',
     },
   ] satisfies Activity[],
 } as const;

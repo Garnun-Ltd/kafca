@@ -25,6 +25,7 @@ faq:
     answer: Les deux. Bloc Nomade est proposé à la location comme à la vente. Les conditions sont précisées sur devis.
   - question: Vos équipes peuvent-elles être formées ?
     answer: Oui. Nous formons les équipes clientes à l’utilisation du module et aux gestes métier du café.
+photo: latte
 visuals:
   - ratio: 3/4
     alt: Le module Bloc Nomade installé lors d’un événement
