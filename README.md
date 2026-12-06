@@ -102,6 +102,15 @@ Un lien n'apparaît dans la navigation que si sa page existe (`ready: true` dans
 3. Renseigner les variables d'environnement, en laissant `SITE_INDEXABLE=false` jusqu'au lancement.
 4. Activer HTTPS (Let's Encrypt) une fois le domaine branché.
 5. Google Search Console : déposer le fichier de vérification fourni par Google dans `public/`.
+6. Formulaires : vérifier que la détection des formulaires est active (_Forms > Enable form detection_), puis configurer la notification e-mail des demandes de devis (_Forms > devis > Form notifications_).
+
+### Formulaire de devis
+
+Parcours : navigateur → fonction `/api/devis` (validation serveur) → Netlify Forms → page `/bloc-nomade/devis/merci/`.
+
+- Pot de miel rempli : succès simulé, rien n'est enregistré.
+- Données invalides : retour au formulaire avec les champs en erreur.
+- Échec d'enregistrement : retour au formulaire avec un message d'erreur d'envoi.
 
 ## Accès à transmettre au client
 

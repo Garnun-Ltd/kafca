@@ -298,6 +298,28 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
   - toute animation `scroll()` / `view()` doit contenir un `var()` (timing ou timeline). Sinon la minification la fusionne en un raccourci `animation` invalide.
 - **Pas de kanji ni de pastiche** : la référence japonaise passe par la retenue, pas par des signes culturels plaqués.
 
+### Décembre 2026 — phase 1 BLOC NOMADE
+
+- **Contenus** : collection `bloc` (`src/content/bloc/*.md`), une entrée par page. `concept` → `/bloc-nomade/`, les autres → `/bloc-nomade/<id>/`. Le schéma (`src/content.config.ts`) borne `seoTitle` et `description` : le build échoue au-delà.
+- **Textes** : rédigés uniquement à partir du cahier des charges. « Clé en main », « 30 minutes », les prix et le leasing ne sont pas publiés. La promesse est dans `src/data/bloc-specs.ts` (`showTurnkeyPromise: false`).
+- **Fiche technique** : aucune valeur confirmée, donc seule une mention « en cours de finalisation » s'affiche.
+- **Formulaire de devis** :
+  - déclaré à Netlify Forms dans le HTML statique, mais il poste vers la fonction `netlify/functions/devis.mts` (`/api/devis`) ;
+  - la fonction valide côté serveur avec les mêmes règles que le navigateur (`src/lib/forms/devis.ts`), puis transmet à Netlify Forms (POST `/` avec `form-name=devis`) ;
+  - sans JavaScript, la validation native du navigateur et la validation serveur s'appliquent.
+- **CSP** : `vite.build.assetsInlineLimit: 0`, aucun script en ligne. Ne pas réactiver l'inlining.
+- **Tests** : `npm test` (runner natif de Node, TypeScript sans compilation). Les fichiers partagés avec les tests doivent rester en TypeScript « effaçable » : pas d'`enum`, pas de `namespace`.
+
 ### Contrôles automatiques
 
-`npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 : `h1` unique, `title` et description présents et uniques, canonical absolue, Open Graph et Twitter Card, fil d'Ariane et `BreadcrumbList` hors accueil, `alt` sur toutes les images, JSON-LD valide, liens internes existants, slash final.
+`npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :
+
+- `h1` unique ; `title` et description présents et uniques ;
+- canonical absolue ; Open Graph et Twitter Card ;
+- fil d'Ariane et `BreadcrumbList` hors accueil ;
+- `alt` sur toutes les images ; JSON-LD valide ;
+- liens internes existants, avec slash final ;
+- `FAQPage` uniquement si chaque question et réponse est visible ;
+- `Service` et lien vers le devis sur chaque page BLOC ;
+- `noindex` sur les pages `/merci/` ;
+- un libellé pour chaque champ de formulaire.
