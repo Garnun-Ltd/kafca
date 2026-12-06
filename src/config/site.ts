@@ -1,0 +1,138 @@
+/**
+ * Configuration centrale du site KAFCA.
+ *
+ * Règle n° 4 du brief : le nom de marque, le domaine, la baseline et les
+ * réseaux sociaux vivent ICI et nulle part ailleurs. Aucune page ne doit
+ * les écrire en dur.
+ *
+ * Toute valeur marquée TODO(client) attend une validation du client.
+ */
+
+export interface NavItem {
+  label: string;
+  href: string;
+  /** Un lien n'est affiché que si sa page existe. */
+  ready: boolean;
+}
+
+export interface Activity {
+  /** Identifiant interne, sert aussi aux tokens de couleur. */
+  id: 'bloc' | 'masterclass' | 'shop';
+  name: string;
+  href: string;
+  /** Accroche courte affichée sous le nom (carte d'accueil). */
+  tagline: string;
+  /** Description d'une ou deux phrases (carte d'accueil). */
+  summary: string;
+  /** Texte du lien d'appel à l'action. */
+  cta: string;
+}
+
+export const site = {
+  /** TODO(client) : nom de marque non validé (disponibilité à vérifier). */
+  name: 'KAFCA',
+  /** TODO(client) : baseline de travail, reprise du cahier des charges. */
+  tagline: 'Specialty coffee · Brewing · Culture',
+  /** Description par défaut, utilisée en repli pour la meta description. */
+  description:
+    'KAFCA, l’écosystème du café de spécialité : boutique de cafés et de matériel, coffee shop mobile BLOC NOMADE et masterclasses autour des méthodes d’extraction.',
+  locale: 'fr_FR',
+  lang: 'fr',
+
+  /**
+   * Gabarit de <title>. %s est remplacé par le titre de la page.
+   * L'accueil utilise son titre tel quel.
+   */
+  titleTemplate: '%s · KAFCA',
+
+  /**
+   * Image Open Graph par défaut (1200 × 630).
+   * TODO(client) : remplacer le bloc gris par un visuel validé.
+   */
+  defaultOgImage: {
+    src: '/og/default.png',
+    width: 1200,
+    height: 630,
+    alt: 'KAFCA, café de spécialité',
+  },
+
+  /** TODO(client) : coordonnées publiques. Champs vides = non affichés. */
+  contact: {
+    email: '',
+    phone: '',
+  } as { email: string; phone: string },
+
+  /** TODO(client) : adresse publique. LocalBusiness uniquement si confirmée. */
+  address: null as null | {
+    streetAddress: string;
+    postalCode: string;
+    addressLocality: string;
+    addressCountry: string;
+  },
+
+  /** TODO(client) : URL complètes des réseaux sociaux. Vides = non affichés. */
+  social: {
+    instagram: '',
+    linkedin: '',
+    tiktok: '',
+  } as Record<string, string>,
+
+  /** Navigation principale (ordre du brief, section 4). */
+  nav: [
+    { label: 'Accueil', href: '/', ready: true },
+    { label: 'Shop', href: '/shop/', ready: true },
+    { label: 'Bloc Nomade', href: '/bloc-nomade/', ready: true },
+    { label: 'Masterclass', href: '/masterclass/', ready: true },
+    { label: 'À propos', href: '/a-propos/', ready: false },
+    { label: 'Contact', href: '/contact/', ready: false },
+  ] satisfies NavItem[],
+
+  /** Liens secondaires du pied de page. */
+  footerNav: [
+    { label: 'Guides', href: '/guides/', ready: false },
+    { label: 'Mentions légales', href: '/mentions-legales/', ready: false },
+    { label: 'Confidentialité', href: '/confidentialite/', ready: false },
+    { label: 'CGV', href: '/cgv/', ready: false },
+    { label: 'Cookies', href: '/cookies/', ready: false },
+  ] satisfies NavItem[],
+
+  /**
+   * Les trois activités, dans l'ordre de priorité business du brief.
+   * Textes de travail tirés du cahier des charges, à relire par le client.
+   */
+  activities: [
+    {
+      id: 'bloc',
+      name: 'Bloc Nomade',
+      href: '/bloc-nomade/',
+      tagline: 'Coffee shop mobile',
+      summary:
+        'Un coffee shop compact qui s’installe là où vous recevez : événements, entreprises, salons et lancements.',
+      cta: 'Découvrir Bloc Nomade',
+    },
+    {
+      id: 'masterclass',
+      name: 'Masterclass',
+      href: '/masterclass/',
+      tagline: 'Ateliers café',
+      summary:
+        'Slow coffee, V60, Chemex, espresso : des ateliers pour comprendre le café de spécialité et en maîtriser les gestes.',
+      cta: 'Voir les ateliers',
+    },
+    {
+      id: 'shop',
+      name: 'Shop',
+      href: '/shop/',
+      tagline: 'Cafés & matériel',
+      summary:
+        'Une sélection de cafés de spécialité et le matériel pour les préparer : extraction douce, équipement et kits.',
+      cta: 'Entrer dans la boutique',
+    },
+  ] satisfies Activity[],
+} as const;
+
+/** Liens de navigation dont la page existe. */
+export const readyLinks = (items: readonly NavItem[]) => items.filter((i) => i.ready);
+
+/** Réseaux sociaux renseignés, sous forme de liste d'URL. */
+export const socialUrls = () => Object.values(site.social).filter((u) => u.length > 0);

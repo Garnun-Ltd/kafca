@@ -1,0 +1,140 @@
+/*
+ * KAFCA — styles globaux et design tokens.
+ *
+ * Direction artistique provisoire : sobre, fond blanc, typographie élégante.
+ * L'identité définitive (fournie par le client) se branche ici, en ne
+ * modifiant que les valeurs des tokens ci-dessous.
+ */
+
+@import 'tailwindcss';
+
+/* Polices auto-hébergées (deux familles maximum, brief section 5). */
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+@theme {
+  /* --- Couleurs -------------------------------------------------------- */
+  --color-paper: #ffffff;
+  --color-ink: #171614; /* texte principal, contraste ≈ 18:1 */
+  --color-ink-muted: #5a564f; /* texte secondaire, contraste ≈ 7:1 (AA) */
+  --color-line: #e6e3de; /* filets et séparateurs */
+  --color-placeholder: #edebe7; /* blocs gris remplaçant les photos */
+  --color-accent: #6b4e37; /* touche café, contraste ≈ 8:1 sur blanc */
+  --color-focus: #1d4ed8; /* anneau de focus clavier */
+
+  /* BLOC NOMADE peut avoir sa propre palette (brief section 6).
+     TODO(client) : valeurs à remplacer par l'identité BLOC NOMADE. */
+  --color-bloc-ink: #171614;
+  --color-bloc-accent: #6b4e37;
+
+  /* --- Typographies ---------------------------------------------------- */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Échelle fluide : mobile → desktop. */
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.015em;
+  --text-title: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.08;
+  --text-subtitle: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-subtitle--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  /* --- Espacements, rayons, largeurs ----------------------------------- */
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 9rem);
+  --radius-card: 0;
+  --container-site: 84rem;
+  --container-prose: 40rem;
+
+  /* --- Mouvements ------------------------------------------------------ */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-ink text-paper;
+  }
+
+  /* Focus visible, net et cohérent (brief section 8). */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-gutter;
+  }
+
+  /* Petit sur-titre en capitales espacées. */
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.22em] uppercase text-ink-muted;
+  }
+
+  /* Lien texte avec soulignement animé. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-soft);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible,
+  .group:hover .link-underline {
+    background-size: 100% 1px;
+  }
+}
+
+/* Lien d'évitement pour la navigation au clavier. */
+.skip-link {
+  @apply absolute left-4 top-4 z-50 -translate-y-24 bg-ink px-4 py-2 text-sm text-paper;
+  transition: transform 0.2s;
+}
+.skip-link:focus-visible {
+  @apply translate-y-0;
+}
+
+/* Thème BLOC NOMADE : surcharge les tokens dans sa section. */
+.theme-bloc {
+  --color-ink: var(--color-bloc-ink);
+  --color-accent: var(--color-bloc-accent);
+}
