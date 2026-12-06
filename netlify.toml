@@ -7,7 +7,8 @@
   command = "npm run build && npm run audit:seo"
   publish = "dist"
 
-# Fonctions serveur : validation du formulaire de devis (/api/devis).
+# Fonctions serveur : devis (/api/devis), panier (/api/panier), prix à jour
+# (/api/produit), webhook Shopify → rebuild (/api/shopify/webhook).
 [functions]
   directory = "netlify/functions"
 
@@ -36,9 +37,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
-    # À élargir en phase 3 (Shopify : cdn.shopify.com, *.myshopify.com) et
-    # lors du choix de l'outil de mesure d'audience.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    # Shopify : images servies par cdn.shopify.com ; l'API Storefront est
+    # appelée par les fonctions Netlify (connect-src 'self'), et le départ
+    # vers le checkout est une navigation (non soumise à form-action).
+    # À élargir lors du choix de l'outil de mesure d'audience.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.shopify.com; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
 
 # --- Cache ----------------------------------------------------------------
 # Fichiers à empreinte (hash) : cache long et immuable.
