@@ -6,6 +6,7 @@ import type {
   Event,
   FAQPage,
   Organization,
+  Product,
   Service,
   WebSite,
   WithContext,
@@ -188,5 +189,49 @@ export function eventSchema(
         ...(opts.priceEur !== null && { price: opts.priceEur, priceCurrency: 'EUR' }),
       },
     }),
+  };
+}
+
+/**
+ * Fiche produit : Product + une Offer par variante (prix, devise, disponibilité).
+ * Uniquement des données affichées sur la page (prix de chaque variante).
+ */
+export function productSchema(
+  opts: {
+    name: string;
+    description: string;
+    path: string;
+    brand: string;
+    images: string[];
+    variants: {
+      id: string;
+      name: string;
+      sku: string | null;
+      price: number;
+      currency: string;
+      available: boolean;
+    }[];
+  },
+  base: URL,
+): WithContext<Product> {
+  const url = absoluteUrl(opts.path, base);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: opts.name,
+    description: opts.description,
+    url,
+    ...(opts.images.length > 0 && { image: opts.images }),
+    ...(opts.brand && { brand: { '@type': 'Brand', name: opts.brand } }),
+    offers: opts.variants.map((v) => ({
+      '@type': 'Offer',
+      ...(opts.variants.length > 1 && { name: v.name }),
+      ...(v.sku && { sku: v.sku }),
+      url,
+      price: v.price.toFixed(2),
+      priceCurrency: v.currency,
+      availability: v.available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+    })),
   };
 }

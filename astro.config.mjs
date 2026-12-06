@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { writeFile, readFile } from 'node:fs/promises';
 import { defineConfig, envField } from 'astro/config';
+import { loadEnv } from 'vite';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -33,7 +34,23 @@ const draftMasterclassPaths = readdirSync('src/content/masterclass')
   .map((f) => new RegExp(`^/masterclass/${f.replace(/\.mdx?$/, '')}/$`));
 
 /** Pages jamais indexées, même en production (panier, confirmations). */
-const NOINDEX_PATHS = [/^\/404\/?$/, /\/merci\/$/, /^\/panier\/$/, ...draftMasterclassPaths];
+/**
+ * Boutique non branchée hors production : catalogue d'exemple fictif
+ * (src/lib/shopify/fixtures.ts), en noindex, donc exclu du sitemap.
+ */
+const fileEnv = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
+const SHOP_FIXTURES =
+  !(process.env.PUBLIC_SHOPIFY_STORE_DOMAIN || fileEnv.PUBLIC_SHOPIFY_STORE_DOMAIN) &&
+  process.env.CONTEXT !== 'production';
+const fixturePaths = SHOP_FIXTURES ? [/^\/shop\//] : [];
+
+const NOINDEX_PATHS = [
+  /^\/404\/?$/,
+  /\/merci\/$/,
+  /^\/panier\/$/,
+  ...draftMasterclassPaths,
+  ...fixturePaths,
+];
 
 /**
  * Ajoute au build un en-tête X-Robots-Tag: noindex sur tout le site
@@ -82,6 +99,27 @@ export default defineConfig({
         default: false,
       }),
       CONTEXT: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+      // Shopify (phase 3) : lus au build pour générer le catalogue.
+      PUBLIC_SHOPIFY_STORE_DOMAIN: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+      PUBLIC_SHOPIFY_STOREFRONT_TOKEN: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+      SHOPIFY_STOREFRONT_PRIVATE_TOKEN: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      SHOPIFY_API_VERSION: envField.string({
         context: 'server',
         access: 'public',
         optional: true,
