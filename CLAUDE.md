@@ -367,6 +367,11 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Page contact supprimée** (décision de la consultante : le devis Bloc suffit) : page, formulaire, fonction `/api/contact` et tests retirés, lien retiré de la navigation. Les ateliers sans date renvoient vers l'e-mail du site. Cela remplace la page `/contact/` de la section 4 et le formulaire « objet » de la section 6.
 - **Italiques des h2 sur plusieurs lignes** : le pinceau passe par un masque (`wipe-mask`, `mask-size`) et non par `clip-path`, qui ne découpe que la première ligne d'un élément en ligne.
 
+### Décembre 2026 — Merch Bloc Nomade
+
+- **Rubrique « Merch shop »** sur `/bloc-nomade/` (entre la fiche technique et la FAQ) : veste de travail, t-shirt, emblème « nomade family », visuel « Drink », photo « Bring life on call ». Visuels du client (maquettes) dans le registre `src/data/photos.ts` (clés `merch-*`).
+- **Pas de vente** tant que le client n'a fourni ni prix, ni tailles, ni articles Shopify : galerie seule. `src/data/merch.ts` → `shopUrl` affiche le lien d'achat une fois renseigné.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

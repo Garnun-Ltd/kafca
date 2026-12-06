@@ -22,6 +22,11 @@ import pacamara90 from '@/assets/photos/ministerio-nicaragua-pacamara-90.jpg';
 import v60GrosPlan from '@/assets/photos/v60-versement-gros-plan.jpg';
 import v60 from '@/assets/photos/v60-versement.jpg';
 import carafe from '@/assets/photos/versement-carafe-verre.jpg';
+import merchBringLife from '@/assets/photos/merch-bring-life-on-call.jpg';
+import merchEmbleme from '@/assets/photos/merch-embleme-nomade-family.jpg';
+import merchTshirt from '@/assets/photos/merch-tshirt-blanc.jpg';
+import merchVeste from '@/assets/photos/merch-veste-orange.jpg';
+import merchDrink from '@/assets/photos/merch-visuel-drink.jpg';
 
 export interface Photo {
   src: ImageMetadata;
@@ -76,6 +81,27 @@ export const photos = {
   carafe: {
     src: carafe,
     alt: 'Café versé d’une petite carafe en verre dans un verre, sur fond sombre',
+  },
+  // Merch Bloc Nomade (maquettes et visuels fournis par le client).
+  'merch-veste': {
+    src: merchVeste,
+    alt: 'Veste de travail orange, face et dos : emblème « nomade family » sur la poche, illustration d’un barista et inscription « Bloc Nomade Coffee Solution » au dos',
+  },
+  'merch-tshirt': {
+    src: merchTshirt,
+    alt: 'T-shirt blanc, face et dos : emblème « nomade family » sur la poitrine, illustration d’un barista et inscription « Bloc Nomade Coffee Solution » au dos',
+  },
+  'merch-embleme': {
+    src: merchEmbleme,
+    alt: 'Emblème « nomade family » : visage aux yeux bandés traversé d’une flèche, surmonté d’un grain de café, avec l’inscription « roasting »',
+  },
+  'merch-drink': {
+    src: merchDrink,
+    alt: 'Visuel noir avec le mot « DRINK » en grandes lettres bleu clair, « by Bloc Nomade Family » et le badge « Bring life on call »',
+  },
+  'merch-bring-life': {
+    src: merchBringLife,
+    alt: 'Photo en noir et blanc d’une personne de dos au chapeau de paille, badge Bloc « Bring life on call » et mention « Coffee culture and roasting »',
   },
 } satisfies Record<string, Photo>;
 

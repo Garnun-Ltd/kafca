@@ -103,6 +103,10 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 - [ ] L35 — `Temps d’installation` : temps réel mesuré
 - [ ] L36 — `Équipements intégrés` : rinçage, bac, égouttoir, réfrigération…
 
+### `src/data/merch.ts`
+
+- [ ] L8 — mise en vente du merch (articles Shopify, prix, tailles)
+
 ### `src/data/photos.ts`
 
 - [ ] L9 — confirmer les droits d'utilisation de chaque photo

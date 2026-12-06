@@ -1,0 +1,48 @@
+---
+/**
+ * Merch Bloc Nomade : galerie éditoriale des pièces (src/data/merch.ts).
+ * Pas de prix ni de bouton d'achat tant que `shopUrl` n'est pas renseigné.
+ */
+import Photo from '@/components/ui/Photo.astro';
+import { merch } from '@/data/merch';
+---
+
+<section aria-labelledby="merch" class="container-site pt-section">
+  <div class="grid gap-y-8 md:grid-cols-12">
+    <div class="md:col-span-6">
+      <p class="eyebrow reveal">Merch shop</p>
+      <h2 id="merch" class="text-title reveal mt-6">
+        La famille
+        <br />
+        <em>Bloc Nomade.</em>
+      </h2>
+    </div>
+    <div class="reveal self-end md:col-span-5 md:col-start-8">
+      <p class="text-ink-muted leading-relaxed">
+        Veste de travail, t-shirt et visuels : les pièces aux couleurs de Bloc Nomade.
+      </p>
+      {merch.shopUrl && (
+        <a href={merch.shopUrl} class="btn-line mt-8">
+          Voir le merch <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </div>
+  </div>
+
+  <ul class="mt-14 grid gap-x-6 gap-y-12 md:mt-20 md:grid-cols-12 md:items-end">
+    {merch.items.map((item) => (
+      <li class:list={['flex flex-col', item.span]}>
+        <figure>
+          <div class="reveal-curtain overflow-hidden">
+            <Photo
+              photo={item.photo}
+              ratioClass={item.ratio}
+              sizes="(min-width: 768px) 60vw, 100vw"
+            />
+          </div>
+          <figcaption class="eyebrow reveal mt-4">{item.label}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,6 +1,6 @@
 ---
 /**
- * BLOC NOMADE — page concept : présentation, offres, fiche technique, FAQ.
+ * BLOC NOMADE — page concept : présentation, offres, fiche technique, merch, FAQ.
  * Contenu : src/content/bloc/concept.md.
  */
 import { getEntry } from 'astro:content';
@@ -8,6 +8,7 @@ import BlocPage from '@/components/bloc/BlocPage.astro';
 import OfferGrid from '@/components/bloc/OfferGrid.astro';
 import TechSheet from '@/components/bloc/TechSheet.astro';
 import TurnkeyPromise from '@/components/bloc/TurnkeyPromise.astro';
+import BlocMerch from '@/components/bloc/BlocMerch.astro';
 
 const entry = await getEntry('bloc', 'concept');
 if (!entry) throw new Error('Contenu manquant : src/content/bloc/concept.md');
@@ -19,4 +20,5 @@ if (!entry) throw new Error('Contenu manquant : src/content/bloc/concept.md');
     <OfferGrid title="Quatre façons" titleItalic="de travailler avec nous." />
   </Fragment>
   <TechSheet />
+  <BlocMerch />
 </BlocPage>
