@@ -1,0 +1,45 @@
+---
+/**
+ * FAQ visible + JSON-LD FAQPage, issus des mêmes données :
+ * le balisage n'existe que si la FAQ est affichée (brief section 5).
+ * Accordéon en <details> : sans JavaScript, accessible au clavier.
+ */
+import JsonLd from '@/components/seo/JsonLd.astro';
+import { faqSchema, type FaqEntry } from '@/lib/seo';
+
+interface Props {
+  items: FaqEntry[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section aria-labelledby="faq" class="container-site pt-section">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow reveal">Questions fréquentes</p>
+        <h2 id="faq" class="text-subtitle reveal mt-5">
+          Vos questions,
+          <br />
+          <em>nos réponses.</em>
+        </h2>
+      </div>
+      <div class="border-line border-t md:col-span-6 md:col-start-7">
+        {items.map((item) => (
+          <details class="group/faq border-line reveal border-b">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+              <span class="font-display text-xl leading-snug md:text-2xl">{item.question}</span>
+              <span aria-hidden="true" class="relative block size-3 shrink-0">
+                <span class="bg-ink absolute top-1/2 left-0 h-px w-full" />
+                <span class="bg-ink absolute top-0 left-1/2 h-full w-px transition-transform duration-500 group-open/faq:scale-y-0" />
+              </span>
+            </summary>
+            <p class="text-ink-muted max-w-prose pb-6 leading-relaxed">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <JsonLd schema={faqSchema(items)} />
+  </section>
+)}

@@ -1,0 +1,59 @@
+---
+/** Grille des offres BLOC NOMADE (page concept et pages d'offre). */
+import Placeholder from '@/components/ui/Placeholder.astro';
+import { blocHref, getBlocOffers } from '@/lib/bloc';
+
+interface Props {
+  /** Offre à exclure (page courante). */
+  exclude?: string;
+  title: string;
+  titleItalic: string;
+}
+
+const { exclude, title, titleItalic } = Astro.props;
+const offers = (await getBlocOffers()).filter((o) => o.id !== exclude);
+---
+
+<section aria-labelledby="offres" class="container-site pt-section">
+  <p class="eyebrow reveal">Les offres</p>
+  <h2 id="offres" class="text-title reveal mt-6">
+    {title}
+    <br />
+    <em>{titleItalic}</em>
+  </h2>
+  <ul
+    class:list={[
+      'mt-14 grid gap-14 sm:grid-cols-2 md:mt-20 md:gap-8',
+      offers.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
+    ]}
+  >
+    {offers.map((o, i) => (
+      <li class="group relative">
+        <div class="reveal-curtain overflow-hidden">
+          <Placeholder
+            ratioClass="aspect-[4/5]"
+            class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+          />
+        </div>
+        <div class="relative mt-6 flex items-baseline justify-between pb-3">
+          <h3 class="font-display text-3xl leading-none">
+            <a href={blocHref(o)} class="after:absolute after:inset-0 focus-visible:outline-none">
+              {o.data.label}
+            </a>
+          </h3>
+          <span class="text-ink-muted text-[0.68rem] tracking-[0.24em]" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span aria-hidden="true" class="reveal-rule bg-line absolute inset-x-0 bottom-0 h-px">
+            <span class="bg-ink absolute inset-0 origin-left scale-x-0 transition-transform duration-1000 ease-(--ease-soft) group-hover:scale-x-100" />
+          </span>
+        </div>
+        <p class="text-ink-muted mt-4 text-[0.95rem] leading-relaxed">{o.data.summary}</p>
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
+        />
+      </li>
+    ))}
+  </ul>
+</section>

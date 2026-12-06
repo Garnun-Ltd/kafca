@@ -11,9 +11,11 @@ interface Props {
   /** Seconde ligne du titre, en italique. */
   titleItalic?: string;
   lead: string;
+  /** Texte alternatif prévu pour le futur visuel (relecture client). */
+  visualAlt?: string;
 }
 
-const { eyebrow, title, titleItalic, lead } = Astro.props;
+const { eyebrow, title, titleItalic, lead, visualAlt } = Astro.props;
 ---
 
 <section class="container-site pt-12 pb-16 md:pt-20 md:pb-24">
@@ -37,7 +39,7 @@ const { eyebrow, title, titleItalic, lead } = Astro.props;
       <slot />
     </div>
     <div class="anim-fade md:col-span-5" style={{ '--delay': '300ms' }}>
-      <Placeholder ratioClass="aspect-[3/4]" />
+      <Placeholder ratioClass="aspect-[3/4]" plannedAlt={visualAlt} />
     </div>
   </div>
 </section>

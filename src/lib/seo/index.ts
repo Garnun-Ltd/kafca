@@ -1,7 +1,14 @@
 /**
  * Utilitaires SEO : titres, URL absolues, indexabilité, données structurées.
  */
-import type { BreadcrumbList, Organization, WebSite, WithContext } from 'schema-dts';
+import type {
+  BreadcrumbList,
+  FAQPage,
+  Organization,
+  Service,
+  WebSite,
+  WithContext,
+} from 'schema-dts';
 import { CONTEXT, SITE_INDEXABLE } from 'astro:env/server';
 import { site, socialUrls } from '@/config/site';
 
@@ -86,6 +93,44 @@ export function breadcrumbSchema(
       position: i + 1,
       name: c.name,
       item: absoluteUrl(c.href ?? currentPath, base),
+    })),
+  };
+}
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+/**
+ * Service (pages BLOC NOMADE). Uniquement des informations visibles :
+ * nom, description, type, zone affichée sur le site.
+ */
+export function serviceSchema(
+  opts: { name: string; description: string; serviceType: string; path: string },
+  base: URL,
+): WithContext<Service> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: opts.name,
+    description: opts.description,
+    serviceType: opts.serviceType,
+    url: absoluteUrl(opts.path, base),
+    provider: { '@id': `${base.origin}/#organization` },
+    areaServed: { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+  };
+}
+
+/** FAQPage : uniquement pour une FAQ réellement affichée sur la page. */
+export function faqSchema(items: FaqEntry[]): WithContext<FAQPage> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((i) => ({
+      '@type': 'Question',
+      name: i.question,
+      acceptedAnswer: { '@type': 'Answer', text: i.answer },
     })),
   };
 }

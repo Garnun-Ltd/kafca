@@ -1,0 +1,36 @@
+---
+/**
+ * Sous-navigation de la section BLOC NOMADE : concept, offres, devis.
+ * Maillage interne : chaque page BLOC renvoie vers toutes les autres et le devis.
+ */
+import { BLOC_QUOTE, blocHref, getBlocEntries } from '@/lib/bloc';
+
+const entries = await getBlocEntries();
+const current = Astro.url.pathname;
+const links = [
+  ...entries.map((e) => ({ label: e.data.label, href: blocHref(e) })),
+  { label: 'Devis', href: BLOC_QUOTE },
+];
+---
+
+<nav aria-label="Bloc Nomade" class="border-line border-y">
+  <ul class="container-site flex gap-8 overflow-x-auto py-4 [scrollbar-width:none] md:gap-12">
+    {links.map((l) => {
+      const isCurrent = current === l.href;
+      return (
+        <li class="shrink-0">
+          <a
+            href={l.href}
+            aria-current={isCurrent ? 'page' : undefined}
+            class:list={[
+              'text-[0.68rem] font-medium tracking-[0.24em] whitespace-nowrap uppercase',
+              isCurrent ? 'bracket text-ink' : 'link-underline text-ink-muted hover:text-ink',
+            ]}
+          >
+            {l.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

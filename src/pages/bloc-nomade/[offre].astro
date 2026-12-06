@@ -1,0 +1,39 @@
+---
+/**
+ * BLOC NOMADE — une page par offre (événementiel, location, vente, formation).
+ * Contenu : src/content/bloc/<offre>.md.
+ */
+import type { GetStaticPaths } from 'astro';
+import BlocPage from '@/components/bloc/BlocPage.astro';
+import OfferGrid from '@/components/bloc/OfferGrid.astro';
+import { getBlocOffers, type BlocEntry } from '@/lib/bloc';
+
+/** Besoin pré-sélectionné dans le formulaire de devis, par offre. */
+const NEEDS = {
+  evenementiel: 'evenement',
+  location: 'location',
+  vente: 'achat',
+  formation: 'formation',
+} as const;
+
+export const getStaticPaths = (async () => {
+  const offers = await getBlocOffers();
+  return offers.map((entry) => ({ params: { offre: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: BlocEntry;
+}
+
+const { entry } = Astro.props;
+const need = NEEDS[entry.id as keyof typeof NEEDS];
+---
+
+<BlocPage entry={entry} need={need}>
+  <OfferGrid
+    slot="after-cta"
+    exclude={entry.id}
+    title="Les autres"
+    titleItalic="offres Bloc Nomade."
+  />
+</BlocPage>

@@ -1,0 +1,43 @@
+---
+/**
+ * Liste numérotée posée sur des filets fins (usages, inclus).
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  titleItalic?: string;
+  items: string[];
+  id: string;
+}
+
+const { eyebrow, title, titleItalic, items, id } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section aria-labelledby={id} class="container-site pt-section">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow reveal">{eyebrow}</p>
+        <h2 id={id} class="text-subtitle reveal mt-5">
+          {title}
+          {titleItalic && (
+            <>
+              <br />
+              <em>{titleItalic}</em>
+            </>
+          )}
+        </h2>
+      </div>
+      <ol class="border-line border-t md:col-span-6 md:col-start-7">
+        {items.map((item, i) => (
+          <li class="border-line reveal flex items-baseline gap-6 border-b py-5">
+            <span class="text-ink-muted w-6 text-[0.68rem] tracking-[0.2em]" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="font-display text-2xl leading-tight">{item}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

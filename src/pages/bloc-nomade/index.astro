@@ -1,25 +1,22 @@
 ---
 /**
- * BLOC NOMADE — page d'attente (phase 0). Contenu complet en phase 1 :
- * collection `bloc`, fiche technique, JSON-LD Service, lien vers le devis.
+ * BLOC NOMADE — page concept : présentation, offres, fiche technique, FAQ.
+ * Contenu : src/content/bloc/concept.md.
  */
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import SectionIntro from '@/components/ui/SectionIntro.astro';
-import ComingSoon from '@/components/ui/ComingSoon.astro';
+import { getEntry } from 'astro:content';
+import BlocPage from '@/components/bloc/BlocPage.astro';
+import OfferGrid from '@/components/bloc/OfferGrid.astro';
+import TechSheet from '@/components/bloc/TechSheet.astro';
+import TurnkeyPromise from '@/components/bloc/TurnkeyPromise.astro';
+
+const entry = await getEntry('bloc', 'concept');
+if (!entry) throw new Error('Contenu manquant : src/content/bloc/concept.md');
 ---
 
-<BaseLayout
-  title="Bloc Nomade, coffee shop mobile pour vos événements"
-  description="Bloc Nomade, le coffee shop mobile de KAFCA : un bar à café compact pour les événements, entreprises, salons et lancements. Location, vente et formation."
-  breadcrumbs={[{ name: 'Bloc Nomade' }]}
-  theme="bloc"
->
-  <SectionIntro
-    eyebrow="Coffee shop mobile"
-    title="Bloc Nomade,"
-    titleItalic="le coffee shop qui vient à vous."
-    lead="Un coffee shop mobile, compact et opérationnel dans différents lieux : événements, entreprises, salons, lancements, lieux de réception ou espaces de travail."
-  >
-    <ComingSoon phase="phase 1" />
-  </SectionIntro>
-</BaseLayout>
+<BlocPage entry={entry}>
+  <Fragment slot="after-intro">
+    <TurnkeyPromise />
+    <OfferGrid title="Quatre façons" titleItalic="de travailler avec nous." />
+  </Fragment>
+  <TechSheet />
+</BlocPage>

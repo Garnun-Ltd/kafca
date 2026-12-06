@@ -1,0 +1,33 @@
+---
+/** Bandeau d'appel au devis, présent sur chaque page BLOC (maillage, brief section 5). */
+import { BLOC_QUOTE } from '@/lib/bloc';
+
+interface Props {
+  /** Type de besoin pré-sélectionné dans le formulaire. */
+  need?: 'evenement' | 'location' | 'achat' | 'formation';
+}
+
+const { need } = Astro.props;
+const href = need ? `${BLOC_QUOTE}?besoin=${need}` : BLOC_QUOTE;
+---
+
+<section aria-labelledby="devis-cta" class="container-site pt-section">
+  <div class="bg-washi grid gap-10 px-8 py-16 md:grid-cols-12 md:items-end md:px-16 md:py-20">
+    <div class="md:col-span-7">
+      <p class="eyebrow reveal">Demande de devis</p>
+      <h2 id="devis-cta" class="text-title reveal mt-6">
+        Un projet,
+        <br />
+        <em>une date, un lieu ?</em>
+      </h2>
+    </div>
+    <div class="reveal md:col-span-4 md:col-start-9 md:justify-self-end">
+      <p class="text-ink-muted mb-8 leading-relaxed">
+        Décrivez votre besoin : nous revenons vers vous avec une proposition adaptée.
+      </p>
+      <a href={href} class="btn-line">
+        Demander un devis <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>

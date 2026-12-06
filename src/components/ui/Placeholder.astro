@@ -11,16 +11,25 @@ interface Props {
   ratioClass?: string;
   /** Mention discrète pour la relecture client. */
   label?: string;
+  /** Texte alternatif prévu pour la future photo (note de production). */
+  plannedAlt?: string;
   class?: string;
 }
 
-const { ratio = '4/5', ratioClass, label = 'Visuel à venir', class: className } = Astro.props;
+const {
+  ratio = '4/5',
+  ratioClass,
+  label = 'Visuel à venir',
+  plannedAlt,
+  class: className,
+} = Astro.props;
 ---
 
 <div
   aria-hidden="true"
   class:list={['bg-placeholder relative overflow-hidden', ratioClass, className]}
   style={ratioClass ? undefined : { aspectRatio: ratio }}
+  data-planned-alt={plannedAlt}
 >
   <span class="text-ink-muted absolute bottom-3 left-3 text-[0.65rem] tracking-[0.2em] uppercase">
     {label}
