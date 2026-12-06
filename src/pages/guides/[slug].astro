@@ -93,14 +93,14 @@ const image = ogPhoto
 
   <article class="container-site">
     <div class="grid gap-16 md:grid-cols-12">
-      <div class="prose-kafca md:col-span-7">
+      <div class="prose-kafca prose-motion md:col-span-7">
         <Content />
       </div>
 
       {linkedAtelier && (
-        <aside aria-labelledby="atelier-lie" class="md:col-span-4 md:col-start-9">
+        <aside aria-labelledby="atelier-lie" class="reveal md:col-span-4 md:col-start-9">
           <div class="border-line bg-washi md:sticky md:top-32 border p-8">
-            <p class="eyebrow">Atelier lié</p>
+            <p class="eyebrow reveal">Atelier lié</p>
             <h2 id="atelier-lie" class="font-display mt-4 text-3xl leading-tight">
               {[linkedAtelier.data.title, linkedAtelier.data.titleItalic].filter(Boolean).join(' ')}
             </h2>

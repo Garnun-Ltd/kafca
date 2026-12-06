@@ -9,6 +9,7 @@ import SectionIntro from '@/components/ui/SectionIntro.astro';
 import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
 import ActivityCard from '@/components/ui/ActivityCard.astro';
 import Photo from '@/components/ui/Photo.astro';
+import SplitText from '@/components/ui/SplitText.astro';
 import { site } from '@/config/site';
 import { about } from '@/data/about';
 
@@ -42,9 +43,8 @@ const complete = about.story !== null;
           <em>les outils, les lieux.</em>
         </h2>
       </div>
-      <p class="text-ink-muted reveal col-span-12 self-end leading-relaxed md:col-span-5 md:col-start-8">
-        Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel
-        qui le permet et le moment où on le partage.
+      <p class="ink-words font-display col-span-12 self-end text-[1.7rem] leading-snug md:col-span-5 md:col-start-8 md:text-[2rem]">
+        <SplitText text="Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel qui le permet et le moment où on le partage." />
       </p>
     </div>
 
@@ -60,8 +60,12 @@ const complete = about.story !== null;
               />
             </div>
           )}
-          <p class="text-ink-muted mt-7 text-[0.7rem] tracking-[0.24em]" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
+          <span aria-hidden="true" class="bg-line reveal-rule mt-8 block h-px w-full"></span>
+          <p
+            class="rise-line font-display text-ink-muted mt-5 overflow-clip text-[3rem] leading-none"
+            aria-hidden="true"
+          >
+            <span class="block">{String(i + 1).padStart(2, '0')}</span>
           </p>
           <h3 class="font-display reveal mt-2 text-[2rem] leading-none">{p.title}</h3>
           <p class="text-ink-muted reveal mt-4 text-[0.95rem] leading-relaxed">{p.text}</p>
@@ -69,6 +73,13 @@ const complete = about.story !== null;
       ))}
     </ol>
   </section>
+
+  <!-- Bandeau décoratif qui dérive au défilement -->
+  <div aria-hidden="true" class="mt-section overflow-clip">
+    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none whitespace-nowrap italic">
+      le produit · le geste · les outils · les lieux · le produit · le geste
+    </p>
+  </div>
 
   <!-- Sélection : coffrets ------------------------------------------------->
   <section aria-labelledby="selection" class="bg-washi mt-section py-section">
@@ -89,17 +100,22 @@ const complete = about.story !== null;
         </a>
       </div>
       <div class="grid grid-cols-2 gap-4 md:col-span-6 md:col-start-7">
-        <Photo
-          photo="coffret-experience"
-          ratioClass="aspect-square"
-          sizes="(min-width: 768px) 25vw, 50vw"
-        />
-        <Photo
-          photo="coffret-essentiel"
-          ratioClass="aspect-square"
-          sizes="(min-width: 768px) 25vw, 50vw"
-          class="mt-12"
-        />
+        <div class="reveal-curtain overflow-hidden">
+          <Photo
+            photo="coffret-experience"
+            ratioClass="aspect-square"
+            sizes="(min-width: 768px) 25vw, 50vw"
+          />
+        </div>
+        <div class="float mt-12">
+          <div class="reveal-curtain overflow-hidden">
+            <Photo
+              photo="coffret-essentiel"
+              ratioClass="aspect-square"
+              sizes="(min-width: 768px) 25vw, 50vw"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>

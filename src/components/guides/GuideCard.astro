@@ -30,13 +30,13 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
       />
     )}
   </div>
-  <p class="eyebrow mt-6">{data.eyebrow}</p>
-  <Heading class="font-display mt-3 text-2xl leading-tight md:text-[1.75rem]">
+  <p class="eyebrow reveal mt-6">{data.eyebrow}</p>
+  <Heading class="font-display reveal mt-3 text-2xl leading-tight md:text-[1.75rem]">
     <a href={guideHref(guide)} class="after:absolute after:inset-0 focus-visible:outline-none">
       {[data.title, data.titleItalic].filter(Boolean).join(' ')}
     </a>
   </Heading>
-  <p class="text-ink-muted mt-3 text-[0.95rem] leading-relaxed">{data.lead}</p>
+  <p class="text-ink-muted reveal mt-3 text-[0.95rem] leading-relaxed">{data.lead}</p>
   <span
     aria-hidden="true"
     class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"

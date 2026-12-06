@@ -359,6 +359,13 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Garde-fous** : en mode lettre, le texte lisible est doublé en `sr-only` ; un parent `overflow: clip` (jamais `hidden`) pour les éléments en `view()`, sinon la timeline devient inactive.
 - **Recette** : `npm run recette` (Playwright, hors CI, sur `npm run preview`) et `npm run todo:client` (génère `TODO-CLIENT.md`). Rapport dans `RECETTE.md`.
 
+### Décembre 2026 — badge Bloc, À propos et guides
+
+- **Badge Bloc Nomade** (`BlocBadge`) : anneau « Bring life on call » découpé dans l'image du client (`src/assets/brand/bloc-anneau.png`, utilisé comme masque CSS, couleur = `currentColor`) autour du signe `BlocMark` animé (carrés allumés un à un, anneau en rotation très lente). En tête des pages Bloc et du devis ; signe devant « Bloc Nomade » sur la carte de l'accueil.
+- **À propos** : approche qui s'encre mot à mot (`ink-words`, texte ≥ 24 px pour l'AA), grands numéros qui montent (`rise-line`), filets tracés, bandeau qui dérive, coffret en parallaxe douce (`float`).
+- **Guides** : classe `prose-motion` sur le texte MDX : intertitres au pinceau précédés d'un filet sand, étapes en grands chiffres qui entrent une à une, lignes de tableau en fondu ; cartes de l'index révélées ; bandeau « ratio · mouture · température · temps ».
+- **Contact** : volontairement sans animation (demande de la consultante).
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

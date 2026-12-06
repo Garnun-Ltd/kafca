@@ -222,6 +222,25 @@
   .prose-kafca code {
     @apply bg-washi px-1 text-[0.9em];
   }
+  /* Guides : filet d'encre au-dessus des intertitres, étapes numérotées
+     en grands chiffres. */
+  .prose-motion h2::before {
+    content: '';
+    @apply bg-sand mb-5 block h-px w-12;
+  }
+  .prose-motion ol {
+    counter-reset: step;
+    list-style: none;
+    @apply space-y-6 pl-0;
+  }
+  .prose-motion ol > li {
+    counter-increment: step;
+    @apply relative pl-14;
+  }
+  .prose-motion ol > li::before {
+    content: counter(step, decimal-leading-zero);
+    @apply font-display text-ink-muted absolute top-[-0.35rem] left-0 text-[1.75rem] leading-none;
+  }
   /* Blocs « À compléter » : visibles tant que le client n'a pas fourni le texte. */
   .prose-kafca blockquote {
     @apply border-accent bg-washi text-ink-muted border-l-2 px-5 py-4 text-sm;
@@ -402,6 +421,16 @@
   }
 }
 
+@keyframes float {
+  /* Visuel qui flotte légèrement plus vite que la page (parallaxe douce). */
+  from {
+    transform: translateY(2.5rem);
+  }
+  to {
+    transform: translateY(-2.5rem);
+  }
+}
+
 @keyframes pixel-in {
   /* Carré du signe Bloc qui s'allume. */
   from {
@@ -576,6 +605,45 @@
       animation: drift auto var(--ease-linear, linear) both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
+    }
+
+    /* Visuel en parallaxe douce (décor). */
+    .float {
+      animation: float auto var(--ease-linear, linear) both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Grand numéro qui monte depuis un masque (parent en overflow: clip). */
+    .rise-line {
+      view-timeline: --rise-line block;
+    }
+    .rise-line > * {
+      animation: rise auto var(--ease-soft) both;
+      animation-timeline: --rise-line;
+      animation-range: entry 30% entry 100%;
+    }
+
+    /* Texte long des guides : intertitres au pinceau précédés d'un filet
+       d'encre, étapes et lignes de tableau qui entrent une à une. Tout est
+       terminé quand l'élément est entièrement visible. */
+    .prose-motion h2 {
+      view-timeline: --prose-h2 block;
+      animation: wipe-in auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+    .prose-motion h2::before {
+      transform-origin: left;
+      animation: draw-x auto var(--ease-soft) both;
+      animation-timeline: --prose-h2;
+      animation-range: entry 0% cover 30%;
+    }
+    .prose-motion li,
+    .prose-motion tr {
+      animation: fade-up auto var(--ease-soft) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
     }
 
     /* Signature du pied de page : les lettres montent l'une après l'autre. */
