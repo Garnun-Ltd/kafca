@@ -1,0 +1,287 @@
+# KAFCA — Brief de développement
+
+Brief destiné à Claude Code pour lancer le développement du site KAFCA.
+À placer à la racine du dépôt (peut être renommé `CLAUDE.md`).
+
+Source : « Cahier des charges KAFCA et organigramme » (7 pages) + arbitrages de la consultante en charge du site et du SEO.
+
+---
+
+## 1. Le projet en bref
+
+KAFCA est une marque ombrelle autour du café de spécialité. Le site présente trois activités et doit générer de la visibilité organique (SEO) et des demandes de devis.
+
+| Activité | Rôle sur le site | Conversion attendue |
+|---|---|---|
+| KAFCA SHOP | Vente en ligne de cafés et de matériel de préparation | Achat (checkout Shopify) |
+| BLOC NOMADE | Coffee shop mobile : modules, événementiel, B2B. Garde sa propre identité visuelle | Demande de devis |
+| KAFCA MASTERCLASS | Ateliers (slow coffee, espresso) | Clic vers la réservation Luma |
+| KAFCA ROASTING | Développement futur | Aucune page au lancement |
+
+Priorité business et SEO : **BLOC NOMADE d'abord**, puis MASTERCLASS, puis SHOP.
+
+Langue : français uniquement au lancement. Public : France, avec un ancrage local Paris / Île-de-France pour BLOC NOMADE et les masterclasses.
+
+---
+
+## 2. Règles à ne jamais enfreindre
+
+1. **Ne jamais toucher à BLOC PASS.** Il existe un projet Netlify et un projet Supabase « BLOC PASS ». Le site KAFCA est totalement indépendant : nouveau dépôt, nouveau site Netlify, aucun accès ni modification sur ces projets.
+2. **Ne rien inventer.** Les prix, dimensions, références, capacités, délais d'installation, adresses, dates et conditions de vente non fournis restent des placeholders marqués `TODO(client)`. Voir la liste en section 11.
+3. **Aucun secret dans le dépôt.** Tokens et identifiants uniquement en variables d'environnement, avec un `.env.example` documenté.
+4. **Le nom « KAFCA » et le domaine ne sont pas validés.** Nom de marque, domaine, baseline et réseaux sociaux vivent dans un seul fichier de configuration (`src/config/site.ts`), jamais en dur dans les pages.
+5. **Pas d'indexation avant la mise en ligne.** Les déploiements de prévisualisation et de staging sont en `noindex` ; seule la production est indexable.
+6. **Demander avant** toute action irréversible ou payante : achat de domaine, souscription, publication, envoi d'e-mail.
+
+---
+
+## 3. Stack
+
+Architecture headless : un site vitrine qui affiche lui-même le catalogue Shopify, le tout sur un seul domaine.
+
+- **Framework : Astro** (TypeScript, rendu statique par défaut, îlots interactifs uniquement pour le panier et les formulaires).
+- **Styles : Tailwind CSS** avec des design tokens centralisés (couleurs, typographies, espacements).
+- **E-commerce : Shopify via l'API Storefront (GraphQL).** Shopify reste l'outil d'administration du client pour les produits, prix, visuels, stocks, livraisons, taxes et codes promo. Le paiement se fait sur le checkout hébergé par Shopify.
+- **Contenus éditoriaux : collections de contenu Astro** (fichiers Markdown/MDX typés) pour les offres BLOC, les masterclasses, les guides et les pages légales.
+- **Hébergement : Netlify** (nouveau site dédié). Formulaires via Netlify Forms.
+- **Réservation : Luma**, par simple lien sortant depuis chaque fiche atelier.
+
+Avant de coder l'intégration Shopify, **consulter la documentation Shopify en vigueur** pour la version de l'API Storefront, le type de token à utiliser et l'API Cart. Ne pas se fier à des versions mémorisées. La version d'API est une variable d'environnement.
+
+### Données produits
+
+- Pages collections et produits générées au build à partir de l'API Storefront.
+- Prix et disponibilité rafraîchis côté client à l'affichage, pour ne jamais montrer un stock périmé.
+- Un webhook Shopify (création/mise à jour/suppression de produit) déclenche un build hook Netlify.
+- Panier : API Cart de Shopify, identifiant de panier conservé côté navigateur, redirection vers `checkoutUrl`.
+
+### Variables d'environnement
+
+```
+PUBLIC_SITE_URL=
+PUBLIC_SHOPIFY_STORE_DOMAIN=
+PUBLIC_SHOPIFY_STOREFRONT_TOKEN=
+SHOPIFY_API_VERSION=
+PUBLIC_ANALYTICS_ID=
+NETLIFY_BUILD_HOOK_URL=
+```
+
+---
+
+## 4. Arborescence et plan d'URL
+
+Site multi-pages. Une page = une intention de recherche. URLs en français, en minuscules, sans accents, avec tirets.
+
+| URL | Page | Intention de recherche visée |
+|---|---|---|
+| `/` | Accueil | Marque ; accès rapide aux trois activités |
+| `/bloc-nomade/` | Présentation du concept et des modules | coffee shop mobile, bar à café mobile |
+| `/bloc-nomade/evenementiel/` | Prestations café pour événements | bar à café événementiel, barista événement entreprise Paris |
+| `/bloc-nomade/location/` | Location du module | location coffee shop mobile, location bar à café |
+| `/bloc-nomade/vente/` | Achat du module | acheter coffee cart, module coffee shop clé en main |
+| `/bloc-nomade/formation/` | Formation des équipes clientes | formation barista entreprise |
+| `/bloc-nomade/devis/` | Formulaire de devis B2B | — (conversion) |
+| `/masterclass/` | Programme et formats | atelier café Paris, cours barista Paris |
+| `/masterclass/[slug]/` | Une fiche par atelier | atelier V60, atelier Chemex, cours espresso maison |
+| `/shop/` | Entrée boutique | café de spécialité en ligne |
+| `/shop/[collection]/` | Collections : cafés, extraction douce, équipement, kits | café en grains de spécialité, kit V60, kit Chemex |
+| `/shop/[collection]/[produit]/` | Fiche produit | nom du produit + marque |
+| `/guides/` | Index des guides | — |
+| `/guides/[slug]/` | Guides et recettes | recette V60, régler sa mouture, Chemex ratio |
+| `/a-propos/` | Histoire, sourcing, valeurs | marque |
+| `/contact/` | Coordonnées et formulaire | marque + contact |
+| `/mentions-legales/`, `/confidentialite/`, `/cgv/`, `/cookies/` | Pages légales | — |
+
+Les mots-clés ci-dessus sont des hypothèses de départ, pas des volumes mesurés. Ils servent à nommer les pages et à rédiger les `title` ; ils seront ajustés après une étude de mots-clés.
+
+Navigation principale : ACCUEIL · SHOP · BLOC NOMADE · MASTERCLASS · À PROPOS · CONTACT. Les guides sont accessibles depuis le pied de page, les fiches produits et les fiches atelier.
+
+---
+
+## 5. Exigences SEO (à traiter comme des critères d'acceptation)
+
+### Sur chaque page
+
+- Un seul `h1`, hiérarchie de titres cohérente.
+- `title` et `meta description` uniques, définis dans le front matter ou générés depuis Shopify, avec un gabarit de repli.
+- URL canonique absolue.
+- Balises Open Graph et Twitter Card avec image dédiée.
+- Fil d'Ariane visible et balisé, sauf sur l'accueil.
+- Texte alternatif obligatoire sur toutes les images (le build échoue s'il manque sur une image de contenu).
+
+### Au niveau du site
+
+- `sitemap.xml` généré automatiquement, `robots.txt` pointant dessus.
+- `noindex` sur tout environnement hors production, sur le panier et sur les pages de confirmation de formulaire.
+- Redirections 301 gérées dans un fichier dédié ; slash final cohérent partout.
+- Page 404 utile, avec liens vers les trois activités.
+- Maillage interne : chaque guide renvoie vers les produits concernés et vers l'atelier lié ; chaque fiche produit renvoie vers le guide correspondant ; chaque page BLOC renvoie vers le devis.
+
+### Données structurées (JSON-LD)
+
+| Type | Où |
+|---|---|
+| `Organization` + `WebSite` | Accueil |
+| `BreadcrumbList` | Toutes les pages sauf l'accueil |
+| `Product` avec `Offer` (prix, devise, disponibilité) | Fiches produits |
+| `Event` (date, lieu, prix, lien de réservation) | Fiches masterclass, uniquement quand une date réelle existe |
+| `Service` | Pages BLOC NOMADE |
+| `FAQPage` | Pages qui affichent une vraie FAQ visible |
+| `Article` | Guides |
+| `LocalBusiness` | Uniquement si le client confirme une adresse publique |
+
+Ne jamais baliser une information qui n'est pas visible sur la page ou qui n'est pas validée.
+
+### Performance
+
+- Objectif Lighthouse mobile : 90+ en performance, SEO et accessibilité sur l'accueil, une page BLOC, une fiche atelier et une fiche produit.
+- Images en formats modernes, dimensions explicites, chargement différé sous la ligne de flottaison.
+- Polices auto-hébergées, deux familles au maximum.
+- JavaScript côté client limité au panier, aux formulaires et au bandeau cookies.
+
+### Mesure
+
+- Outil de mesure d'audience respectueux de la vie privée, branché derrière le consentement si nécessaire.
+- Événements suivis : envoi du formulaire de devis, envoi du formulaire de contact, clic vers Luma, ajout au panier, départ vers le checkout.
+- Fichier de vérification Google Search Console prévu.
+
+---
+
+## 6. Spécifications par section
+
+### Accueil
+
+Proposition de valeur, trois blocs d'entrée vers les activités, mise en avant d'un atelier à venir et de quelques produits. Pas de carrousel automatique.
+
+### BLOC NOMADE
+
+- Identité propre : la section peut avoir sa palette et son logo tout en gardant l'en-tête et le pied de page KAFCA.
+- Contenu de chaque offre dans une collection `bloc` (titre, résumé, usages, inclus, FAQ, visuels).
+- Bloc « fiche technique » alimenté par un fichier de données unique (`src/data/bloc-specs.ts`) : machine, moulin, gestion de l'eau, électricité, dimensions, poids, temps d'installation. **Toutes les valeurs sont des `TODO(client)`** tant qu'elles ne sont pas confirmées ; le composant n'affiche pas les champs vides.
+- Ne pas mélanger anciennes et nouvelles configurations du module : une seule configuration de référence dans le fichier de données.
+- La promesse « clé en main, 30 minutes, une prise, pas de plomberie » est un texte de travail non confirmé : la placer derrière un flag de contenu désactivé par défaut.
+- **Formulaire de devis** (Netlify Forms) : type de besoin (événement, location, achat, formation), date, lieu, nombre de personnes, société, nom, e-mail, téléphone, message. Champ pot de miel anti-spam, validation côté client et serveur, page de confirmation, consentement RGPD explicite.
+
+### MASTERCLASS
+
+- Collection `masterclass` : titre, thématique, durée, prix, niveau requis, contenu pédagogique, matériel utilisé, lieu, dates, URL Luma.
+- Le bouton de réservation ouvre la page Luma de l'atelier ; aucune réservation gérée sur le site.
+- Un atelier sans date affiche « dates à venir » et un lien de contact, sans balisage `Event`.
+- Mention de la vente complémentaire de café aux participants : texte fourni par le client.
+
+### SHOP
+
+- Collections de lancement : cafés, extraction douce, équipement, kits.
+- Fiche produit : visuels, variantes (format 250 g / 1 kg, mouture si applicable), prix, disponibilité, description, notes de dégustation ou caractéristiques, lien vers le guide associé.
+- Panier en tiroir latéral, accessible au clavier, puis redirection vers le checkout Shopify.
+- État vide et état d'erreur prévus si l'API Shopify ne répond pas : le site vitrine reste consultable.
+
+### GUIDES
+
+Collection `guides` en MDX : recettes et méthodes. Composant « produits liés » qui interroge Shopify par handle.
+
+### À PROPOS et CONTACT
+
+Contact : un formulaire avec un champ « objet » (shop, BLOC NOMADE, masterclass, autre) qui route la demande. Coordonnées et réseaux sociaux lus depuis `src/config/site.ts`.
+
+---
+
+## 7. Direction artistique
+
+Univers éditorial, contemporain, minimal et soigné ; mise en page aérée, typographies lisibles, grande place à la photographie.
+
+La direction artistique finale dépend de références visuelles que le client n'a pas encore fournies. En attendant :
+
+- Construire sur des **tokens** (couleurs, polices, rayons, espacements) faciles à remplacer.
+- Utiliser des blocs gris de la bonne proportion à la place des photos ; ne pas intégrer d'images de banque d'images ni de logos provisoires.
+- Mobile-first, puis tablette et desktop.
+
+---
+
+## 8. Accessibilité, légal, sécurité
+
+- Contrastes AA, navigation complète au clavier, focus visibles, libellés de formulaire associés.
+- Bandeau de consentement cookies conforme, refus aussi simple que l'acceptation, aucun traceur non essentiel avant consentement.
+- Pages légales en gabarits avec contenu `TODO(client)` : mentions légales, confidentialité, CGV, cookies.
+- En-têtes de sécurité configurés dans `netlify.toml` ; HTTPS forcé.
+
+---
+
+## 9. Phases et critères de sortie
+
+| Phase | Contenu | Terminé quand |
+|---|---|---|
+| 0. Socle | Projet Astro, Tailwind, tokens, config du site, mise en page commune, composant SEO, sitemap, robots, 404, `netlify.toml`, CI (lint, typage, build) | Le build passe et une page d'exemple sort avec toutes les balises de la section 5 |
+| 1. BLOC NOMADE | Collection `bloc`, cinq pages, fiche technique, formulaire de devis | Le formulaire arrive dans Netlify Forms et les pages valident leur JSON-LD |
+| 2. MASTERCLASS | Collection, index, gabarit de fiche, lien Luma | Une fiche d'exemple avec et sans date s'affiche correctement |
+| 3. SHOP | Client Storefront, collections, fiches produits, panier, checkout, webhook de rebuild | Un achat de test aboutit sur une boutique de développement |
+| 4. Contenus | Accueil, à propos, contact, guides, pages légales | Toutes les URL de la section 4 existent |
+| 5. Recette | Audit Lighthouse, tests mobiles, liens, formulaires, parcours d'achat, vérification du `noindex` hors production | Objectifs de la section 5 atteints et liste des `TODO(client)` restants générée |
+
+Travailler une phase à la fois, avec un commit par étape cohérente. À la fin de chaque phase, résumer ce qui est fait, ce qui reste bloqué par le client et ce qui doit être validé.
+
+---
+
+## 10. Structure de dépôt attendue
+
+```
+src/
+  config/site.ts          nom de marque, domaine, réseaux, navigation
+  data/bloc-specs.ts      fiche technique du module
+  content/
+    bloc/                 offres BLOC NOMADE
+    masterclass/          ateliers
+    guides/               guides et recettes
+    legal/                pages légales
+  lib/shopify/            client Storefront, requêtes, types
+  components/
+    seo/                  balises meta, JSON-LD, fil d'Ariane
+    shop/                 carte produit, panier, variantes
+    forms/                devis, contact
+  layouts/
+  pages/
+public/
+netlify.toml
+.env.example
+README.md                 installation, variables, déploiement, accès à transmettre
+```
+
+---
+
+## 11. En attente du client — ne pas inventer
+
+- Nom de marque définitif, disponibilité de la marque et nom de domaine.
+- Logos KAFCA et BLOC NOMADE, références visuelles, photos.
+- BLOC NOMADE : configuration retenue, dimensions, poids, puissance électrique, gestion de l'eau, temps réel d'installation, prix, conditions de location, de vente et de leasing, garanties.
+- Masterclasses : durées par atelier, dates, lieux, liens Luma. Tarifs de travail à confirmer : 50 € pour 2 heures, 70 € pour 3 heures.
+- Catalogue : références exactes, prix, descriptions, stocks, frais de port, zones de livraison, conditions de vente.
+- Coordonnées, adresse publique éventuelle, réseaux sociaux.
+- Textes légaux et identité de la structure juridique éditrice.
+
+---
+
+## 12. Premier message à donner à Claude Code
+
+> Lis `KAFCA-brief-dev.md` en entier. Commence par la phase 0 uniquement. Avant d'écrire du code, propose-moi le plan de la phase 0 et les choix techniques à valider (versions, dépendances). Respecte les règles de la section 2, en particulier : ne touche à aucun projet BLOC PASS et n'invente aucune donnée client.
+
+---
+
+## 13. Décisions prises (journal)
+
+Arbitrages validés par la consultante après la rédaction du brief. Ils complètent les sections ci-dessus et priment sur elles en cas de conflit.
+
+### Décembre 2026 — lancement de la phase 0
+
+- **Versions** : Node ≥ 22.23.4, Astro 7, Tailwind 4 (via `@tailwindcss/vite`, tokens dans `@theme`), **TypeScript 6** (et non 7 : `@astrojs/check` et `typescript-eslint` ne le supportent pas encore), ESLint 10 + Prettier 3, npm.
+- **Rendu** : 100 % statique, sans adaptateur Netlify.
+- **Variables d'environnement ajoutées** :
+  - `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` : jeton privé de l'API Storefront, utilisé uniquement au build, jamais préfixé `PUBLIC_`.
+  - `SITE_INDEXABLE` : verrou de mise en ligne. Le site n'est indexable que si `CONTEXT=production` (Netlify) **et** `SITE_INDEXABLE=true`. La production reste donc en `noindex` jusqu'au lancement officiel.
+- **Mesure d'audience** : outil non choisi (Plausible ou Matomo sans cookies, à décider par la cliente, abonnement payant).
+- **Direction artistique provisoire** : sobre, fond blanc, typographie élégante. Titres en serif (Cormorant Garamond), texte courant en sans-serif (Inter), deux familles auto-hébergées via Fontsource. L'identité visuelle définitive sera fournie plus tard : elle se branchera sur les tokens de `src/styles/global.css`.
+- **Accueil** : présente les trois activités sous forme de trois entrées cliquables qui mènent chacune à sa section. Ordre = priorité business (BLOC NOMADE, MASTERCLASS, SHOP), modifiable dans `src/config/site.ts`.
+- **Navigation** : un lien n'apparaît dans l'en-tête ou le pied de page que si sa page existe (`ready: true` dans `src/config/site.ts`). L'audit SEO refuse tout lien interne cassé.
+
+### Contrôles automatiques
+
+`npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 : `h1` unique, `title` et description présents et uniques, canonical absolue, Open Graph et Twitter Card, fil d'Ariane et `BreadcrumbList` hors accueil, `alt` sur toutes les images, JSON-LD valide, liens internes existants, slash final.
