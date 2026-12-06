@@ -3,7 +3,7 @@
 Site de la marque KAFCA : **BLOC NOMADE** (coffee shop mobile), **MASTERCLASS** (ateliers) et **SHOP** (cafés et matériel, via Shopify).
 
 - Cahier des charges technique et règles du projet : [`CLAUDE.md`](./CLAUDE.md)
-- Stack : Astro 7 (statique), Tailwind CSS 4, TypeScript, Netlify, Shopify Storefront API (phase 3), Luma (liens sortants).
+- Stack : Astro 7 (statique), Tailwind CSS 4, TypeScript, Netlify (fonctions pour le devis et le panier), Shopify Storefront API 2026-10, Luma (liens sortants).
 
 > ⚠️ Ce projet est **totalement indépendant de BLOC PASS**. Ne jamais réutiliser ni modifier le site Netlify ou le projet Supabase BLOC PASS.
 
@@ -33,7 +33,7 @@ Le site tourne sur http://localhost:4321.
 | `npm run lint`      | ESLint                                              |
 | `npm run format`    | Formate le code avec Prettier                       |
 | `npm run audit:seo` | Audit SEO du build (à lancer après `build`)         |
-| `npm test`          | Tests unitaires (devis, masterclass)                |
+| `npm test`          | Tests unitaires (devis, masterclass, Shopify)       |
 | `npm run ci`        | Toute la chaîne : types, lint, format, build, audit |
 
 ## Variables d'environnement
@@ -44,12 +44,13 @@ Documentées dans [`.env.example`](./.env.example). À renseigner dans Netlify :
 | ---------------------------------- | :----: | ------------------------------------------------------ |
 | `PUBLIC_SITE_URL`                  |  oui   | URL canonique du site (sans slash final)               |
 | `SITE_INDEXABLE`                   |  non   | Verrou de mise en ligne (voir ci-dessous)              |
-| `PUBLIC_SHOPIFY_STORE_DOMAIN`      |  oui   | `xxx.myshopify.com`                                    |
-| `PUBLIC_SHOPIFY_STOREFRONT_TOKEN`  |  oui   | Jeton public Storefront (panier, navigateur)           |
-| `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` |  non   | Jeton privé Storefront (build uniquement)              |
-| `SHOPIFY_API_VERSION`              |  non   | Version de l'API Storefront, ex. `2026-07`             |
+| `PUBLIC_SHOPIFY_STORE_DOMAIN`      |  oui   | `xxx.myshopify.com` ; vide = pas de boutique           |
+| `SHOPIFY_API_VERSION`              |  non   | Version **stable** de l'API Storefront, ex. `2026-10`  |
+| `SHOPIFY_STOREFRONT_PRIVATE_TOKEN` | secret | Jeton privé Storefront (build + fonctions)             |
+| `PUBLIC_SHOPIFY_STOREFRONT_TOKEN`  |  oui   | Jeton public Storefront (repli, optionnel)             |
+| `SHOPIFY_WEBHOOK_SECRET`           | secret | Clé de signature des webhooks Shopify                  |
 | `PUBLIC_ANALYTICS_ID`              |  oui   | Mesure d'audience (outil à choisir)                    |
-| `NETLIFY_BUILD_HOOK_URL`           |  non   | Build hook déclenché par les webhooks produits Shopify |
+| `NETLIFY_BUILD_HOOK_URL`           | secret | Build hook déclenché par les webhooks produits Shopify |
 
 ## Indexation : le verrou de mise en ligne
 
@@ -84,6 +85,7 @@ La 404, le panier et les pages de confirmation restent en `noindex` en toutes ci
 - une fiche atelier n'a ni lien Luma ni mention « Dates à venir » ;
 - un lien `target="_blank"` n'a pas `rel="noopener"` ;
 - une page non indexable (fiche d'exemple, ou `noindex` en mode indexable) figure dans le sitemap.
+- une fiche produit n'a pas de JSON-LD `Product` avec des `Offer` complètes dont le prix est affiché.
 
 Il signale aussi (sans bloquer) les titles de plus de 65 caractères et les descriptions de plus de 160.
 
@@ -97,6 +99,7 @@ Il signale aussi (sans bloquer) les titles de plus de 65 caractères et les desc
 | Fiche technique BLOC NOMADE                  | `src/data/bloc-specs.ts`   |
 | Ateliers, dates, liens Luma                  | `src/content/masterclass/` |
 | Vente de café aux participants (affichage)   | `src/data/masterclass.ts`  |
+| Collections de la boutique, mentions panier  | `src/data/shop.ts`         |
 | Redirections 301                             | `public/_redirects`        |
 | En-têtes de sécurité, configuration du build | `netlify.toml`             |
 
@@ -118,6 +121,24 @@ Parcours : navigateur → fonction `/api/devis` (validation serveur) → Netlify
 - Pot de miel rempli : succès simulé, rien n'est enregistré.
 - Données invalides : retour au formulaire avec les champs en erreur.
 - Échec d'enregistrement : retour au formulaire avec un message d'erreur d'envoi.
+
+### Boutique Shopify
+
+Parcours : pages produits générées au build → prix et stock rafraîchis par `/api/produit` → panier via `/api/panier` (cookie HttpOnly) → checkout hébergé par Shopify.
+
+Mise en service :
+
+1. Dans Shopify, installer le canal **Headless** et créer une vitrine : il fournit le jeton public et le jeton privé de l'API Storefront.
+2. Publier les produits sur ce canal (fiche produit > Canaux de vente).
+3. Créer les collections avec les handles `cafes`, `extraction-douce`, `equipement`, `kits` (voir `src/data/shop.ts`).
+4. Renseigner dans Netlify : `PUBLIC_SHOPIFY_STORE_DOMAIN`, `SHOPIFY_API_VERSION`, `SHOPIFY_STOREFRONT_PRIVATE_TOKEN`.
+5. Créer un build hook Netlify et le mettre dans `NETLIFY_BUILD_HOOK_URL`.
+6. Dans Shopify (Paramètres > Notifications > Webhooks), créer les webhooks « Création de produit », « Mise à jour de produit », « Suppression de produit », format JSON, vers `https://<domaine>/api/shopify/webhook`, puis copier la clé de signature affichée dans `SHOPIFY_WEBHOOK_SECRET`.
+7. Redéployer, puis passer une commande de test (passerelle de test Shopify).
+
+Chaque trimestre, vérifier la version stable de l'API ([calendrier Shopify](https://shopify.dev/docs/api/usage/versioning)) et mettre à jour `SHOPIFY_API_VERSION`.
+
+Sans boutique branchée, le site affiche hors production un catalogue d'exemple fictif (`src/lib/shopify/fixtures.ts`), et en production « La boutique ouvre prochainement ».
 
 ### Masterclass : publier des dates
 

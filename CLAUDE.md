@@ -320,6 +320,21 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Vente de café aux participants** : texte dans `src/data/masterclass.ts`, masqué (`showCoffeeOffer: false`) tant que le client ne l'a pas validé.
 - **Fonctions pures** (formats de date, durée, prix, lieu, sessions à venir) dans `src/lib/masterclass-format.ts`, testées par `npm test`.
 
+### Décembre 2026 — phase 3 SHOP
+
+- **Doc Shopify consultée le 6 décembre 2026** (shopify.dev) : dernière version stable de l'API Storefront **2026-10** (2027-01 en release candidate, stable le 1er janvier 2027). `SHOPIFY_API_VERSION` est obligatoire et doit être une version stable.
+- **Authentification** : jeton privé (`Shopify-Storefront-Private-Token`, + `Shopify-Storefront-Buyer-IP` pour le trafic acheteur) au build et dans les fonctions ; repli sur le jeton public, puis sur l'accès sans jeton (produits, collections, panier).
+- **Panier côté serveur** : la doc impose de ne jamais exposer la clé secrète contenue dans l'identifiant de panier (`<token>?key=<secret>`). Le panier passe donc par la fonction `netlify/functions/panier.mts` (`/api/panier`) ; l'identifiant vit dans un cookie `__Host-` HttpOnly, Secure, SameSite=Lax. Le navigateur ne reçoit qu'une vue sans identifiant. Écritures : même origine et JSON exigés. Interprétation de « identifiant de panier conservé côté navigateur » du brief.
+- **Checkout** : l'URL est redemandée au moment du clic (recommandation Shopify), puis navigation vers le checkout hébergé.
+- **Catalogue** : généré au build (`src/lib/shop.ts`) pour les collections de lancement de `src/data/shop.ts` (`cafes`, `extraction-douce`, `equipement`, `kits` : handles à créer tels quels dans Shopify). Une URL par produit, sous sa première collection de lancement. Si Shopify échoue au build, le build échoue et Netlify garde le déploiement précédent.
+- **Prix et stock frais** : `netlify/functions/produit.mts` (`/api/produit`, cache CDN 60 s) ; en cas d'échec, les données du build restent affichées.
+- **Rebuild** : webhook Shopify signé (HMAC vérifié) → `netlify/functions/shopify-webhook.mts` (`/api/shopify/webhook`) → `NETLIFY_BUILD_HOOK_URL`. Variable ajoutée : `SHOPIFY_WEBHOOK_SECRET`.
+- **Sans boutique** : hors production, catalogue d'exemple fictif (`src/lib/shopify/fixtures.ts`), bandeau « Exemple fictif », `noindex`, `/shop/` hors sitemap ; en production, « La boutique ouvre prochainement », ni panier ni fiches.
+- **Panier sans JavaScript** : impossible (message `noscript`) ; accepté, le brief autorise le JavaScript pour le panier.
+- **Images** : CDN Shopify en WebP (`srcset` 400/800/1200, dimensions explicites). Texte alternatif manquant dans Shopify : repli sur le nom du produit et avertissement au build (pas d'échec, pour ne pas bloquer une mise à jour de catalogue).
+- **CSP** : `img-src` autorise `https://cdn.shopify.com` ; `connect-src` reste `'self'`.
+- **À faire en phase 4** : lien de la fiche produit vers le guide associé.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :
@@ -336,4 +351,5 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - `Event` uniquement sur une fiche atelier, avec date visible, lieu et lien de réservation présent dans la page ;
 - chaque fiche atelier propose un lien Luma ou la mention « Dates à venir » ;
 - `rel="noopener"` sur les liens `target="_blank"` ;
-- fiches d'exemple en `noindex` et hors sitemap ; en mode indexable, aucune page `noindex` dans le sitemap.
+- fiches d'exemple en `noindex` et hors sitemap ; en mode indexable, aucune page `noindex` dans le sitemap ;
+- `Product` sur chaque fiche produit et seulement là, avec des `Offer` complètes dont le prix est affiché.
