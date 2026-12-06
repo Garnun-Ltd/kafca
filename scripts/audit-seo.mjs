@@ -15,7 +15,13 @@
  *  - FAQPage : chaque question et réponse balisée est visible dans la page ;
  *  - pages BLOC NOMADE : JSON-LD Service et lien vers le devis ;
  *  - pages de confirmation (/merci/) en noindex ;
- *  - chaque champ de formulaire a un libellé.
+ *  - chaque champ de formulaire a un libellé ;
+ *  - Event : seulement sur une fiche atelier, avec date de début et lieu,
+ *    date visible (<time datetime>) et lien de réservation présent ;
+ *  - fiche atelier : un lien Luma ou la mention « Dates à venir » ;
+ *  - liens target="_blank" avec rel="noopener" ;
+ *  - fiches d'exemple (data-draft) en noindex et hors sitemap ;
+ *  - site indexable : aucune page noindex dans le sitemap.
  * Vérifie aussi la présence de robots.txt et du sitemap.
  *
  * Usage : node scripts/audit-seo.mjs [dossier]   (défaut : dist)
@@ -60,6 +66,20 @@ function routeExists(pathname) {
 }
 
 const files = htmlFiles(DIST);
+
+// URLs listées dans le sitemap (chemins).
+const sitemapPaths = new Set(
+  readdirSync(DIST)
+    .filter((f) => /^sitemap-\d+\.xml$/.test(f))
+    .flatMap((f) =>
+      [...readFileSync(join(DIST, f), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+        (m) => new URL(m[1]).pathname,
+      ),
+    ),
+);
+const homeIndexable = !/name="robots" content="[^"]*noindex/.test(
+  readFileSync(join(DIST, 'index.html'), 'utf8'),
+);
 const titles = new Map();
 const descriptions = new Map();
 
@@ -165,6 +185,46 @@ for (const file of files) {
   // --- Pages de confirmation : jamais indexées ------------------------------------
   if (/\/merci\/$/.test(route) && !robots.includes('noindex'))
     err(route, 'page de confirmation sans noindex');
+
+  // --- Masterclass : Event seulement pour une date réelle et visible ----------------
+  const isAtelier = /^\/masterclass\/[^/]+\/$/.test(route);
+  const mainLinks = root.querySelectorAll('main a[href]').map((a) => a.getAttribute('href'));
+  const visibleDates = new Set(
+    root.querySelectorAll('main time[datetime]').map((t) => t.getAttribute('datetime')),
+  );
+  for (const ev of jsonLd.filter((i) => i['@type'] === 'Event')) {
+    if (!isAtelier) err(route, 'JSON-LD Event hors d’une fiche atelier');
+    if (!ev.startDate) err(route, 'Event sans startDate');
+    else if (!visibleDates.has(ev.startDate))
+      err(route, `Event : date ${ev.startDate} non affichée dans la page`);
+    if (!ev.location?.name || !ev.location?.address?.addressLocality)
+      err(route, 'Event sans lieu complet');
+    if (ev.offers?.url && !mainLinks.includes(ev.offers.url))
+      err(route, `Event : lien de réservation absent de la page (${ev.offers.url})`);
+  }
+  if (isAtelier) {
+    // Bloc de réservation de la fiche (et non les cartes des autres ateliers).
+    const booking = root.querySelector('main [data-booking]');
+    const hasLuma = (booking?.querySelectorAll('a[href]') ?? []).some((a) =>
+      /^https:\/\/(lu\.ma|(www\.)?luma\.com)\//.test(a.getAttribute('href')),
+    );
+    const noDate = (booking?.text ?? '').replace(/\s+/g, ' ').includes('Dates à venir');
+    if (!booking) err(route, 'fiche atelier sans bloc de réservation');
+    else if (!hasLuma && !noDate)
+      err(route, 'fiche atelier sans lien Luma ni mention « Dates à venir »');
+  }
+
+  // --- Liens externes ouverts dans un nouvel onglet ----------------------------------
+  for (const a of root.querySelectorAll('a[target="_blank"]')) {
+    if (!(a.getAttribute('rel') ?? '').split(/\s+/).includes('noopener'))
+      err(route, `target="_blank" sans rel="noopener" : ${a.getAttribute('href')}`);
+  }
+
+  // --- Sitemap : pas de page non indexable ---------------------------------------------
+  const isDraft = Boolean(root.querySelector('[data-draft]'));
+  if (isDraft && !robots.includes('noindex')) err(route, 'fiche d’exemple sans noindex');
+  if ((isDraft || (homeIndexable && robots.includes('noindex'))) && sitemapPaths.has(route))
+    err(route, 'page non indexable listée dans le sitemap');
 
   // --- Formulaires : chaque champ a un libellé -------------------------------------
   for (const control of root.querySelectorAll('input, select, textarea')) {
