@@ -1,0 +1,6 @@
+# ---------------------------------------------------------------------------
+# Redirections KAFCA (format Netlify). Une ligne par règle :
+#   /ancienne-url/   /nouvelle-url/   301
+# Toujours avec slash final. Toute URL modifiée après la mise en ligne
+# (handle Shopify compris) doit avoir sa 301 ici.
+# ---------------------------------------------------------------------------
