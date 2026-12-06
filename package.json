@@ -16,7 +16,9 @@
     "format:check": "prettier --check .",
     "audit:seo": "node scripts/audit-seo.mjs",
     "test": "node --test tests/*.test.ts",
-    "ci": "npm run check && npm run lint && npm run format:check && npm test && npm run build && npm run audit:seo"
+    "ci": "npm run check && npm run lint && npm run format:check && npm test && npm run build && npm run audit:seo",
+    "recette": "node scripts/recette.mjs",
+    "todo:client": "node scripts/todo-client.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

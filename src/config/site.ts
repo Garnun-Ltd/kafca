@@ -7,7 +7,7 @@ import type { PhotoKey } from '@/data/photos';
  * réseaux sociaux vivent ICI et nulle part ailleurs. Aucune page ne doit
  * les écrire en dur.
  *
- * Toute valeur marquée TODO(client) attend une validation du client.
+ * Les valeurs marquées « TODO » + « (client) » attendent une validation du client.
  */
 
 export interface NavItem {

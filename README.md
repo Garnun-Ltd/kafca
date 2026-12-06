@@ -24,17 +24,19 @@ Le site tourne sur http://localhost:4321.
 
 ## Commandes
 
-| Commande            | Rôle                                                |
-| ------------------- | --------------------------------------------------- |
-| `npm run dev`       | Serveur de développement                            |
-| `npm run build`     | Génère le site statique dans `dist/`                |
-| `npm run preview`   | Sert le contenu de `dist/` en local                 |
-| `npm run check`     | Vérification des types (Astro + TypeScript)         |
-| `npm run lint`      | ESLint                                              |
-| `npm run format`    | Formate le code avec Prettier                       |
-| `npm run audit:seo` | Audit SEO du build (à lancer après `build`)         |
-| `npm test`          | Tests unitaires (devis, masterclass, Shopify)       |
-| `npm run ci`        | Toute la chaîne : types, lint, format, build, audit |
+| Commande              | Rôle                                                                             |
+| --------------------- | -------------------------------------------------------------------------------- |
+| `npm run dev`         | Serveur de développement                                                         |
+| `npm run build`       | Génère le site statique dans `dist/`                                             |
+| `npm run preview`     | Sert le contenu de `dist/` en local                                              |
+| `npm run check`       | Vérification des types (Astro + TypeScript)                                      |
+| `npm run lint`        | ESLint                                                                           |
+| `npm run format`      | Formate le code avec Prettier                                                    |
+| `npm run audit:seo`   | Audit SEO du build (à lancer après `build`)                                      |
+| `npm test`            | Tests unitaires (devis, contact, masterclass, Shopify)                           |
+| `npm run ci`          | Toute la chaîne : types, lint, format, build, audit                              |
+| `npm run recette`     | Parcours navigateur sur `npm run preview` (Playwright requis, voir `RECETTE.md`) |
+| `npm run todo:client` | Génère `TODO-CLIENT.md` : tout ce qui attend le client                           |
 
 ## Variables d'environnement
 

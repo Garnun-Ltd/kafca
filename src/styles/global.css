@@ -211,6 +211,11 @@
   .prose-kafca td {
     @apply border-line border-b py-3 pr-4 text-left align-top;
   }
+  /* Mobile : les cellules (noms de cookies, valeurs) passent à la ligne. */
+  .prose-kafca td,
+  .prose-kafca th {
+    overflow-wrap: anywhere;
+  }
   .prose-kafca th {
     @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
   }

@@ -347,6 +347,18 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Guides** : collection MDX (`@astrojs/mdx`), trois recettes rédigées avec des repères usuels (V60, Chemex, mouture), `relu: false`. Maillage : `atelier` (référence masterclass), `produits` (handles Shopify, TODO client) ou repli sur `collections`. Fiche produit → guides associés ; fiche atelier → guides qui y renvoient. JSON-LD `Article` sans auteur nommé.
 - **Accueil** : atelier mis en avant (prochaine date, sinon premier atelier) et un produit par collection de lancement.
 
+### Décembre 2026 — phase 5 Recette et mouvement
+
+- **Mouvement « encre »**, 100 % CSS, découpage au build par `SplitText` (mots pour les titres, lettres pour le décoratif) :
+  - h1 qui émergent mot à mot de la brume, puis filet d'encre (sand) tracé sous l'italique ;
+  - italiques des h2 dévoilés d'un coup de pinceau au défilement, étiquettes dévoilées de même ;
+  - manifeste de l'accueil qui s'encre mot à mot (départ #8a857d, contraste AA grand texte maintenu) ;
+  - grande phrase « du grain au geste » qui dérive avec le défilement (décor, `aria-hidden`) ;
+  - signature du pied de page : les lettres du nom montent une à une ;
+  - texte vertical du hero goutte à goutte, vague lettre par lettre au survol du menu.
+- **Garde-fous** : en mode lettre, le texte lisible est doublé en `sr-only` ; un parent `overflow: clip` (jamais `hidden`) pour les éléments en `view()`, sinon la timeline devient inactive.
+- **Recette** : `npm run recette` (Playwright, hors CI, sur `npm run preview`) et `npm run todo:client` (génère `TODO-CLIENT.md`). Rapport dans `RECETTE.md`.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

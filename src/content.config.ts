@@ -90,7 +90,7 @@ const masterclass = defineCollection({
     titleItalic: z.string().optional(),
     lead: z.string(),
     summary: z.string(),
-    /** Champs TODO(client) : null = non affiché. */
+    /** Champs à fournir par le client : null = non affiché. */
     durationMinutes: z.number().int().positive().nullable().default(null),
     priceEur: z.number().positive().nullable().default(null),
     level: z.string().nullable().default(null),
