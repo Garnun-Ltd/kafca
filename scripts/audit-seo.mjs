@@ -12,6 +12,10 @@
  *  - JSON-LD analysable, avec @context schema.org ;
  *  - attribut alt sur chaque <img> ;
  *  - liens internes pointant vers une page existante, avec slash final.
+ *  - FAQPage : chaque question et réponse balisée est visible dans la page ;
+ *  - pages BLOC NOMADE : JSON-LD Service et lien vers le devis ;
+ *  - pages de confirmation (/merci/) en noindex ;
+ *  - chaque champ de formulaire a un libellé.
  * Vérifie aussi la présence de robots.txt et du sitemap.
  *
  * Usage : node scripts/audit-seo.mjs [dossier]   (défaut : dist)
@@ -110,6 +114,7 @@ for (const file of files) {
 
   // --- JSON-LD ----------------------------------------------------------------
   const types = [];
+  const jsonLd = [];
   for (const script of root.querySelectorAll('script[type="application/ld+json"]')) {
     try {
       const data = JSON.parse(script.textContent);
@@ -117,6 +122,7 @@ for (const file of files) {
         if (item['@context'] !== 'https://schema.org')
           err(route, 'JSON-LD sans @context schema.org');
         types.push(item['@type']);
+        jsonLd.push(item);
       }
     } catch (e) {
       err(route, `JSON-LD invalide : ${e.message}`);
@@ -131,6 +137,48 @@ for (const file of files) {
   } else {
     for (const t of ['Organization', 'WebSite'])
       if (!types.includes(t)) err(route, `JSON-LD ${t} manquant sur l’accueil`);
+  }
+
+  // --- FAQPage : uniquement pour une FAQ visible --------------------------------
+  // Texte affiché : on retire les <script> (dont le JSON-LD lui-même).
+  const main = parse(root.querySelector('main')?.innerHTML ?? '');
+  main.querySelectorAll('script, style').forEach((el) => el.remove());
+  const visibleText = main.text.replace(/\s+/g, ' ');
+  for (const faq of jsonLd.filter((i) => i['@type'] === 'FAQPage')) {
+    for (const q of faq.mainEntity ?? []) {
+      if (!visibleText.includes(q.name)) err(route, `FAQPage : question non visible « ${q.name} »`);
+      if (!visibleText.includes(q.acceptedAnswer?.text))
+        err(route, `FAQPage : réponse non visible pour « ${q.name} »`);
+    }
+  }
+
+  // --- Section BLOC NOMADE : Service + lien vers le devis -------------------------
+  const isBlocOffer = route.startsWith('/bloc-nomade/') && !route.startsWith('/bloc-nomade/devis/');
+  if (isBlocOffer) {
+    if (!types.includes('Service')) err(route, 'JSON-LD Service manquant (page BLOC)');
+    const toQuote = root
+      .querySelectorAll('main a[href]')
+      .some((a) => new URL(a.getAttribute('href'), 'http://x').pathname === '/bloc-nomade/devis/');
+    if (!toQuote) err(route, 'aucun lien vers /bloc-nomade/devis/ (maillage BLOC)');
+  }
+
+  // --- Pages de confirmation : jamais indexées ------------------------------------
+  if (/\/merci\/$/.test(route) && !robots.includes('noindex'))
+    err(route, 'page de confirmation sans noindex');
+
+  // --- Formulaires : chaque champ a un libellé -------------------------------------
+  for (const control of root.querySelectorAll('input, select, textarea')) {
+    const type = control.getAttribute('type');
+    if (['hidden', 'submit', 'button'].includes(type)) continue;
+    if (control.closest('[aria-hidden="true"]')) continue; // pot de miel
+    const id = control.getAttribute('id');
+    const labelled =
+      control.hasAttribute('aria-label') ||
+      control.hasAttribute('aria-labelledby') ||
+      control.closest('label') ||
+      (id && root.querySelector(`label[for="${id}"]`));
+    if (!labelled)
+      err(route, `champ sans libellé : ${control.getAttribute('name') ?? control.tagName}`);
   }
 
   // --- Images ---------------------------------------------------------------------
