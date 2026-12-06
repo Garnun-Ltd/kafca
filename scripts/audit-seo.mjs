@@ -21,7 +21,9 @@
  *  - fiche atelier : un lien Luma ou la mention « Dates à venir » ;
  *  - liens target="_blank" avec rel="noopener" ;
  *  - fiches d'exemple (data-draft) en noindex et hors sitemap ;
- *  - site indexable : aucune page noindex dans le sitemap.
+ *  - site indexable : aucune page noindex dans le sitemap ;
+ *  - Product (avec Offer complètes, prix affichés) sur chaque fiche produit
+ *    et seulement là.
  * Vérifie aussi la présence de robots.txt et du sitemap.
  *
  * Usage : node scripts/audit-seo.mjs [dossier]   (défaut : dist)
@@ -126,7 +128,10 @@ for (const file of files) {
   }
   const ogImage = meta('meta[property="og:image"]');
   if (ogImage && !/^https?:\/\//.test(ogImage)) err(route, 'og:image non absolue');
-  if (ogImage && !routeExists(new URL(ogImage).pathname))
+  // Image Open Graph du site : doit exister dans le build (les images
+  // produits viennent du CDN Shopify et ne sont pas vérifiées ici).
+  const siteOrigin = canonical && /^https?:\/\//.test(canonical) ? new URL(canonical).origin : null;
+  if (ogImage && new URL(ogImage).origin === siteOrigin && !routeExists(new URL(ogImage).pathname))
     err(route, `og:image introuvable dans le build : ${ogImage}`);
   for (const t of ['twitter:card', 'twitter:title', 'twitter:image']) {
     if (!meta(`meta[name="${t}"]`)) err(route, `${t} manquant`);
@@ -212,6 +217,28 @@ for (const file of files) {
     if (!booking) err(route, 'fiche atelier sans bloc de réservation');
     else if (!hasLuma && !noDate)
       err(route, 'fiche atelier sans lien Luma ni mention « Dates à venir »');
+  }
+
+  // --- Shop : Product sur chaque fiche produit, prix balisés visibles ---------------
+  const isProductPage = /^\/shop\/[^/]+\/[^/]+\/$/.test(route);
+  const products = jsonLd.filter((i) => i['@type'] === 'Product');
+  if (isProductPage && products.length !== 1)
+    err(route, 'fiche produit sans JSON-LD Product unique');
+  if (!isProductPage && products.length > 0) err(route, 'JSON-LD Product hors d’une fiche produit');
+  const euro = (n) =>
+    new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' })
+      .format(Number(n))
+      .replace(/\s/g, ' ');
+  const visibleNoNbsp = visibleText.replace(/\s/g, ' ');
+  for (const pr of products) {
+    const offers = [pr.offers ?? []].flat();
+    if (offers.length === 0) err(route, 'Product sans Offer');
+    for (const o of offers) {
+      if (!o.price || !o.priceCurrency || !o.availability)
+        err(route, 'Offer incomplète (prix, devise, disponibilité)');
+      else if (o.priceCurrency === 'EUR' && !visibleNoNbsp.includes(euro(o.price)))
+        err(route, `Offer : prix ${euro(o.price)} non affiché dans la page`);
+    }
   }
 
   // --- Liens externes ouverts dans un nouvel onglet ----------------------------------
