@@ -16,25 +16,30 @@
 
 @theme {
   /* --- Couleurs -------------------------------------------------------- */
-  /* Direction « pop rétro », orientée vente : fond crème, encre franche,
-     trois couleurs pop en aplat (fonds, pastilles, boutons). */
-  --color-paper: #fff8ec; /* crème : fond principal */
-  --color-washi: #fdebd0; /* crème pêche : sections alternées, pied de page */
-  --color-ink: #161412; /* encre, contraste ≈ 18:1 */
-  --color-ink-muted: #4d463e; /* texte secondaire, contraste ≈ 8,9:1 (AA) */
-  --color-line: #e8d9bf; /* filets discrets */
-  --color-placeholder: #f1e4cc; /* blocs remplaçant les photos */
-  --color-sky: #bfe0f7; /* pop : aplats (visuel « Drink ») */
-  --color-sand: #bfe0f7; /* décor (filets, signature du pied de page) */
-  --color-sage: #bfe0f7; /* décor (vapeur, repères) */
-  --color-accent: #1d5a85; /* bleu profond pour du texte, contraste ≈ 7:1 */
-  --color-focus: #1d4ed8; /* anneau de focus clavier */
-  --color-error: #9b1c1c; /* erreurs de formulaire, contraste ≈ 7,9:1 */
+  /* Trois couleurs, pas plus : blanc (fond), encre (texte), bleu Klein
+     (marque : boutons, repères, aplats). Tout le reste en dérive par
+     mélange (teintes du bleu ou gris de l'encre) : changer ces trois
+     valeurs suffit à changer la palette du site. */
+  --color-paper: #ffffff; /* fond */
+  --color-ink: #111111; /* texte, contraste ≈ 18,9:1 */
+  --color-brand: #002fa7; /* bleu Klein, contraste ≈ 10,3:1 sur blanc */
+  --color-on-brand: #ffffff; /* texte posé sur le bleu */
 
-  /* BLOC NOMADE peut avoir sa propre palette (brief section 6).
-     TODO(client) : valeurs à remplacer par l'identité BLOC NOMADE. */
-  --color-bloc-ink: #1c1b19;
-  --color-bloc-accent: #6a5442;
+  /* Dérivées (aucune nouvelle teinte). */
+  --color-washi: color-mix(in oklab, var(--color-brand) 5%, var(--color-paper));
+  --color-sky: color-mix(in oklab, var(--color-brand) 12%, var(--color-paper));
+  --color-placeholder: color-mix(in oklab, var(--color-brand) 8%, var(--color-paper));
+  --color-ink-muted: color-mix(in oklab, var(--color-ink) 74%, var(--color-paper));
+  --color-line: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
+  --color-sand: var(--color-brand);
+  --color-sage: var(--color-sky);
+  --color-accent: var(--color-brand);
+  --color-focus: var(--color-brand);
+  --color-error: #9b1c1c; /* erreurs de formulaire uniquement, contraste ≈ 7,9:1 */
+
+  /* BLOC NOMADE : même palette (trois couleurs pour tout le site). */
+  --color-bloc-ink: var(--color-ink);
+  --color-bloc-accent: var(--color-brand);
 
   /* --- Typographies ---------------------------------------------------- */
   /* Titres : linéale géométrique grasse (inspiration Confiture Parisienne,
@@ -151,53 +156,50 @@
     background-size: 100% 1px;
   }
 
-  /* Boutons pilule rétro : bordure encre et ombre portée franche.
-     Au survol, le bouton « s'enfonce » vers son ombre. */
+  /* Boutons pilule en aplat : ni contour ni ombre.
+     Principal : bleu de marque. Secondaire : teinte claire du bleu. */
   .btn-line,
   .btn-pop {
-    @apply border-ink text-ink bg-paper relative inline-flex cursor-pointer items-center justify-center gap-3 rounded-full border-2 px-7 py-3.5 text-[0.78rem] font-bold tracking-[0.08em] uppercase;
-    box-shadow: 4px 4px 0 var(--btn-shadow, var(--color-ink));
+    @apply bg-sky text-ink relative inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[0.78rem] font-bold tracking-[0.08em] uppercase;
     transition:
-      transform 0.18s var(--ease-soft),
-      box-shadow 0.18s var(--ease-soft),
-      background-color 0.3s;
+      background-color 0.25s var(--ease-soft),
+      color 0.25s var(--ease-soft);
   }
   .btn-pop {
-    @apply bg-sky;
+    @apply bg-brand text-on-brand;
   }
-  .btn-line:hover,
+  .btn-line:hover {
+    @apply bg-brand text-on-brand;
+  }
   .btn-pop:hover {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--btn-shadow, var(--color-ink));
-  }
-  .btn-line:active,
-  .btn-pop:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--btn-shadow, var(--color-ink));
+    @apply bg-ink text-paper;
   }
   .btn-line:disabled,
   .btn-pop:disabled {
     @apply bg-placeholder text-ink-muted cursor-not-allowed;
-    transform: none;
-    box-shadow: none;
   }
 
-  /* Pastille « sticker » rétro (prix, étiquettes). */
+  /* Pastille (prix, étiquettes) : aplat, sans contour. */
   .sticker {
-    @apply border-ink inline-flex items-center rounded-full border-2 px-3 py-1 text-[0.72rem] font-bold tracking-[0.06em] uppercase;
+    @apply bg-sky text-ink inline-flex items-center rounded-full px-3 py-1 text-[0.72rem] font-bold tracking-[0.06em] uppercase;
   }
 
-  /* Cadre des visuels : coins arrondis et bordure encre. */
-  /* Fonds sombres : ombre des boutons et focus clavier en jaune. */
-  .on-dark {
-    --btn-shadow: var(--color-sky);
+  /* Fonds bleus : boutons et focus clavier inversés. */
+  .on-dark .btn-pop,
+  .on-dark .btn-line {
+    @apply bg-paper text-ink;
+  }
+  .on-dark .btn-pop:hover,
+  .on-dark .btn-line:hover {
+    @apply bg-ink text-paper;
   }
   .on-dark :focus-visible {
-    outline-color: var(--color-sky);
+    outline-color: var(--color-on-brand);
   }
 
+  /* Visuels : coins arrondis, sans cadre. */
   .media-frame {
-    @apply border-ink rounded-(--radius-card) border-2;
+    @apply rounded-(--radius-card);
   }
 }
 
@@ -444,7 +446,7 @@
   /* Le mot s'encre : d'un gris lavé à l'encre sumi. Le gris de départ
      (#8a857d, contraste 3,7:1) reste conforme AA pour un grand texte. */
   from {
-    color: #8a857d;
+    color: color-mix(in oklab, var(--color-ink) 55%, var(--color-paper));
   }
   to {
     color: var(--color-ink);
@@ -535,14 +537,21 @@
 .text-title em,
 .text-subtitle em,
 .ink-underline {
-  /* Surligneur jaune pop sous la seconde ligne des titres. */
-  --mark-h: 0.38em;
-  background-image: linear-gradient(var(--color-sky), var(--color-sky));
+  /* Seconde partie des titres en bleu de marque, soulignée d'un trait fin
+     qui se trace. */
+  --mark-h: 0.09em;
+  color: var(--color-brand);
+  background-image: linear-gradient(var(--color-brand), var(--color-brand));
   background-repeat: no-repeat;
-  background-position: 0 88%;
+  background-position: 0 100%;
   background-size: 100% var(--mark-h);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+/* Sur un aplat de marque, la seconde partie du titre reste dans la couleur du texte. */
+.on-dark :is(.text-display em, .text-title em, .text-subtitle em, .ink-underline) {
+  color: inherit;
+  background-image: linear-gradient(currentColor, currentColor);
 }
 
 /* Visuels révélés au défilement : même arrondi que leur cadre. */

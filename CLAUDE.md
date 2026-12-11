@@ -435,6 +435,21 @@ Demande de la consultante : le site doit vendre (e-commerce en avant), sans ital
   - « Voir les cafés » sur la boutique ;
   - bandeau `CtaBand` en fin d'accueil, d'À propos, de l'index des guides et de chaque guide.
 
+### Décembre 2026 — trois couleurs, blanc et bleu Klein, sans contour ni ombre
+
+- **Trois couleurs, pas plus** (`src/styles/global.css`) :
+  - paper `#ffffff` (fond) ;
+  - ink `#111111` (texte) ;
+  - brand `#002fa7` (bleu Klein), avec `on-brand` `#ffffff` pour le texte posé sur le bleu.
+- Toutes les autres teintes (washi, sky, placeholder, line, ink-muted) sont **dérivées** par `color-mix` du bleu ou de l'encre : changer ces trois valeurs change tout le site. Seule exception : `error`, réservée aux erreurs de formulaire. Bloc Nomade suit la même palette.
+- **Ni contour ni ombre** :
+  - boutons en aplat (`btn-pop` bleu, `btn-line` teinte claire), pastilles, visuels, tuiles et cartes sans bordure ;
+  - en-tête séparé par un filet fin.
+- **Titres** : la seconde partie est en bleu, avec un trait fin qui se trace.
+- **Aplats bleus** : pied de page, bandeau défilant, `CtaBand` (classe `on-dark` : boutons blancs, focus blanc).
+- **Aperçus des palettes** comparées (5465ff, 5aa9e6, 03045e/0077b6) : générés en surchargeant les trois variables. 5aa9e6 échoue au contraste AA pour du texte sur blanc.
+- Remplace les palettes des deux entrées précédentes.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

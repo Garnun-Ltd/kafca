@@ -18,17 +18,16 @@ const { items } = Astro.props;
       <a
         href={c.href}
         class:list={[
-          'group border-ink block overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1',
+          'group block overflow-hidden rounded-(--radius-card) transition-transform duration-200 hover:-translate-y-1',
           c.tone,
         ]}
-        style={{ boxShadow: '4px 4px 0 var(--color-ink)' }}
       >
         <span class="block overflow-hidden">
           <Photo
             photo={c.photo}
             ratioClass="aspect-square"
             sizes="(min-width: 1024px) 22vw, 45vw"
-            class="rounded-none border-0 border-b-2 transition-transform duration-700 group-hover:scale-[1.04]"
+            class="rounded-none transition-transform duration-700 group-hover:scale-[1.04]"
           />
         </span>
         <span class="flex items-center justify-between gap-2 px-4 py-3 md:px-5 md:py-4">

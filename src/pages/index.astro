@@ -56,7 +56,7 @@ for (const c of catalog.collections) {
   }
   if (picks.length === 4) break;
 }
-const cardTones = ['sky', 'paper', 'sky', 'paper'] as const;
+const cardTones = ['paper', 'paper', 'paper', 'paper'] as const;
 
 // Prochain atelier daté (mis en avant seulement s'il existe une vraie date).
 const ateliers = (await getAteliers()).filter((a) => !a.data.draft);
@@ -102,7 +102,7 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
       />
       <p
         aria-hidden="true"
-        class="bg-sky border-ink absolute -bottom-5 -left-4 flex size-28 rotate-[-12deg] items-center justify-center rounded-full border-2 text-center text-[0.72rem] leading-tight font-extrabold tracking-[0.04em] uppercase md:size-32"
+        class="bg-brand text-on-brand absolute -bottom-5 -left-4 flex size-28 rotate-[-12deg] items-center justify-center rounded-full text-center text-[0.72rem] leading-tight font-extrabold tracking-[0.04em] uppercase md:size-32"
       >
         Cafés
         <br />
@@ -169,15 +169,15 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
 
   <!-- Repères factuels (aucune promesse non confirmée) ---------------------->
   <section aria-label="Pourquoi nous choisir" class="container-site pt-section">
-    <ul class="border-ink bg-washi grid gap-0 overflow-hidden rounded-(--radius-card) border-2 md:grid-cols-3">
-      <li class="border-ink border-b-2 p-6 md:border-r-2 md:border-b-0 md:p-8">
+    <ul class="bg-washi grid gap-0 overflow-hidden rounded-(--radius-card) md:grid-cols-3">
+      <li class="border-line border-b p-6 md:border-r md:border-b-0 md:p-8">
         <p aria-hidden="true" class="text-accent text-2xl font-extrabold">
           ★
         </p>
         <h3 class="mt-3 text-lg">Torréfacteurs choisis</h3>
         <p class="text-ink-muted mt-2 text-sm">Fèves Coffee, Ministerio del Café.</p>
       </li>
-      <li class="border-ink border-b-2 p-6 md:border-r-2 md:border-b-0 md:p-8">
+      <li class="border-line border-b p-6 md:border-r md:border-b-0 md:p-8">
         <p aria-hidden="true" class="text-accent text-2xl font-extrabold">
           ●
         </p>
@@ -208,15 +208,14 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
       {bloc && (
         <a
           href={bloc.href}
-          class="group bg-sky border-ink theme-bloc grid overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
-          style={{ boxShadow: '6px 6px 0 var(--color-ink)' }}
+          class="group bg-sky theme-bloc grid overflow-hidden rounded-(--radius-card) transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
         >
           {bloc.photo && (
             <Photo
               photo={bloc.photo}
               ratioClass="aspect-square sm:aspect-auto sm:h-full"
               sizes="(min-width: 768px) 25vw, 100vw"
-              class="rounded-none border-0 border-b-2 sm:border-r-2 sm:border-b-0"
+              class="rounded-none"
             />
           )}
           <span class="flex flex-col justify-between gap-8 p-6 md:p-8">
@@ -227,22 +226,21 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
                 {bloc.name}
               </span>
             </span>
-            <span class="btn-line self-start">Demander un devis</span>
+            <span class="btn-pop self-start">Demander un devis</span>
           </span>
         </a>
       )}
       {masterclass && (
         <a
           href={masterclass.href}
-          class="group bg-washi border-ink grid overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
-          style={{ boxShadow: '6px 6px 0 var(--color-ink)' }}
+          class="group bg-washi grid overflow-hidden rounded-(--radius-card) transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
         >
           {masterclass.photo && (
             <Photo
               photo={masterclass.photo}
               ratioClass="aspect-square sm:aspect-auto sm:h-full"
               sizes="(min-width: 768px) 25vw, 100vw"
-              class="rounded-none border-0 border-b-2 sm:border-r-2 sm:border-b-0"
+              class="rounded-none"
             />
           )}
           <span class="flex flex-col justify-between gap-8 p-6 md:p-8">
@@ -258,7 +256,7 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
                 </span>
               )}
             </span>
-            <span class="btn-line self-start">Voir les ateliers</span>
+            <span class="btn-pop self-start">Voir les ateliers</span>
           </span>
         </a>
       )}

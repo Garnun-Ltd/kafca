@@ -12,7 +12,7 @@ interface Props {
 const { items, class: className } = Astro.props;
 ---
 
-<div class:list={['marquee border-ink overflow-clip border-y-2 py-3', className ?? 'bg-sky']}>
+<div class:list={['marquee overflow-clip py-3', className ?? 'bg-brand text-on-brand']}>
   <p class="sr-only">{items.join(', ')}</p>
   <div class="marquee__track" aria-hidden="true">
     {[0, 1].map(() => (
