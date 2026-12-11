@@ -66,9 +66,6 @@ const number = String(index + 1).padStart(2, '0');
   </div>
 
   <p class="eyebrow mt-5">{activity.tagline}</p>
-  {!compact && (
-    <p class="text-ink-muted mt-4 max-w-sm text-[0.95rem] leading-relaxed">{activity.summary}</p>
-  )}
 
   <p class="mt-7 flex items-center gap-3 text-[0.8rem] tracking-wide" aria-hidden="true">
     <span class="link-underline">{activity.cta}</span>

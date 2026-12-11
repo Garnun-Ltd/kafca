@@ -1,6 +1,6 @@
 # En attente du client
 
-Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier à la main : relancer la commande.
+Liste générée le 11 décembre 2026 par `npm run todo:client`. Ne pas modifier à la main : relancer la commande.
 
 ## Pages non publiables (noindex tant que non validées)
 
@@ -121,7 +121,7 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 
 ### `src/pages/a-propos.astro`
 
-- [ ] L140 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
+- [ ] L135 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
 
 ### `src/styles/global.css`
 

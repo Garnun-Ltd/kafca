@@ -8,7 +8,7 @@ description: 'Formation barista pour les équipes en entreprise : prise en main 
 eyebrow: Formation des équipes
 title: Former vos équipes
 titleItalic: aux gestes du café.
-lead: Nous formons vos équipes à l’utilisation du module Bloc Nomade et aux gestes métier, pour servir un café de spécialité dans les règles de l’art.
+lead: 'Vos équipes formées au module et aux gestes du café de spécialité.'
 summary: Vos équipes formées au module et aux gestes métier.
 serviceType: Formation barista en entreprise
 usages:
@@ -24,5 +24,3 @@ visuals:
   - ratio: 3/4
     alt: Une formation barista autour du module Bloc Nomade
 ---
-
-La formation s’adresse aux équipes qui utilisent le module au quotidien, en location comme après un achat. Son contenu et sa durée sont adaptés à votre usage et précisés sur devis.

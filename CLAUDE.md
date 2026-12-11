@@ -372,6 +372,18 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Rubrique « Merch shop »** sur `/bloc-nomade/` (entre la fiche technique et la FAQ) : veste de travail, t-shirt, emblème « nomade family », visuel « Drink », photo « Bring life on call ». Visuels du client (maquettes) dans le registre `src/data/photos.ts` (clés `merch-*`).
 - **Pas de vente** tant que le client n'a fourni ni prix, ni tailles, ni articles Shopify : galerie seule. `src/data/merch.ts` → `shopUrl` affiche le lien d'achat une fois renseigné.
 
+### Décembre 2026 — moins de texte, titres en gras
+
+- **Titres en gras** : `h1`–`h3` en graisse 620 (Cormorant variable, aucun fichier de police ajouté), seconde ligne en italique en 520. Le texte courant reste léger.
+- **Moins de texte, plus d'images** :
+  - chapeaux raccourcis à une phrase ; corps Markdown des pages Bloc et des fiches atelier supprimés (le chapeau suffit) ;
+  - résumés retirés des cartes d'activité et des cartes d'offres Bloc ;
+  - accueil : photo dans le hero (le texte vertical décoratif est retiré, il chevauchait l'image), manifeste ramené à « Le grain, le geste, le moment partagé. » ;
+  - À propos : piliers en une ligne, phrase d'approche retirée ;
+  - fiche technique Bloc masquée tant qu'aucune valeur n'est confirmée (remplace la mention « en cours de finalisation »).
+- **Photos à la place des blocs gris** : offres Bloc (photo de chaque offre ; location → `merch-bring-life`, vente → `merch-drink`), atelier espresso → `latte`, guide Chemex → `carafe`.
+- Les guides et les pages légales gardent leur texte (recettes et obligations).
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

@@ -82,12 +82,19 @@
   h2,
   h3 {
     @apply font-display text-balance;
-    font-weight: 360;
+    /* Titres en gras pour bien les détacher du texte courant. */
+    font-weight: 620;
   }
 
   em {
     @apply text-accent;
     font-weight: 330;
+  }
+
+  h1 em,
+  h2 em,
+  h3 em {
+    font-weight: 520;
   }
 
   p {

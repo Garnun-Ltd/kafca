@@ -9,15 +9,14 @@ thematique: espresso
 eyebrow: Masterclass · Espresso
 title: L’espresso,
 titleItalic: comprendre et le préparer chez soi.
-lead: Comprendre ce qui fait un bon espresso, puis apprendre à le préparer à la maison avec les gestes essentiels.
+lead: 'Comprendre un bon espresso et le préparer chez soi.'
 summary: Comprendre et préparer un espresso à la maison.
 contenu:
   - Comprendre l’espresso
   - Préparer un espresso à la maison
   - Pratiquer les gestes essentiels
+photo: latte
 visuals:
   - ratio: 3/4
     alt: Extraction d’un espresso pendant un atelier
 ---
-
-Un atelier pour passer de la théorie à la pratique, et retrouver chez soi les repères d’un espresso réussi.

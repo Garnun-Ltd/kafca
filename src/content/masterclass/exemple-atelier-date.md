@@ -37,5 +37,3 @@ visuals:
   - ratio: 3/4
     alt: Visuel d’exemple
 ---
-
-Texte d’exemple. Cette fiche n’est jamais construite en production.

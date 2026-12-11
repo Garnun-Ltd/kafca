@@ -48,8 +48,8 @@ for (const c of catalog.collections) {
   <!-- Hero ---------------------------------------------------------------->
   <section class="relative isolate">
     <Steam />
-    <div class="container-site relative grid min-h-[min(88svh,56rem)] grid-cols-12 content-center gap-y-12 py-20 md:py-28">
-      <div class="col-span-12 lg:col-span-10">
+    <div class="container-site relative grid min-h-[min(88svh,56rem)] grid-cols-12 content-center gap-y-12 py-16 md:py-24 lg:items-center lg:gap-x-10">
+      <div class="col-span-12 lg:col-span-7">
         <p class="eyebrow anim-fade">{site.tagline}</p>
         <h1 class="text-display mt-10">
           <span class="block">
@@ -61,24 +61,20 @@ for (const c of catalog.collections) {
             </em>
           </span>
         </h1>
-      </div>
-
-      <div class="col-span-12 md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
-        <p class="text-lead text-ink-muted anim-fade" style={{ '--delay': '700ms' }}>
-          Une sélection de cafés et de matériel, un coffee shop mobile qui se déplace jusqu’à vous,
-          et des ateliers pour apprendre les gestes. Trois façons de vivre le café, une même
-          exigence.
+        <p class="text-lead text-ink-muted anim-fade mt-10" style={{ '--delay': '700ms' }}>
+          Cafés, coffee shop mobile et ateliers.
         </p>
       </div>
 
-      <!-- Texte vertical décoratif (tategaki). -->
-      <p
-        aria-hidden="true"
-        class="vertical text-ink-muted absolute top-1/2 right-[var(--spacing-gutter)] hidden -translate-y-1/2 text-[0.62rem] tracking-[0.4em] uppercase xl:block"
-        style={{ '--delay': '1400ms' }}
-      >
-        <SplitText text="Café · Geste · Transmission" by="char" pieceClass="anim-drop" decorative />
-      </p>
+      <!-- Visuel du hero : la photo prend le pas sur le texte. -->
+      <div class="anim-fade col-span-12 lg:col-span-5" style={{ '--delay': '300ms' }}>
+        <Photo
+          photo="carafe"
+          ratioClass="aspect-[4/5]"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          eager
+        />
+      </div>
     </div>
   </section>
 
@@ -108,7 +104,7 @@ for (const c of catalog.collections) {
   <!-- Manifeste : la phrase s'encre mot à mot au défilement ----------------->
   <section aria-label="Manifeste" class="container-site pt-section">
     <p class="ink-words font-display text-title max-w-5xl leading-[1.18] md:text-[3.4rem]">
-      <SplitText text="Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel qui le permet, et le moment où on le partage." />
+      <SplitText text="Le grain, le geste, le moment partagé." />
     </p>
   </section>
 
@@ -123,10 +119,6 @@ for (const c of catalog.collections) {
           <em>une même exigence.</em>
         </h2>
       </div>
-      <p class="text-ink-muted reveal col-span-12 self-end leading-relaxed md:col-span-5 md:col-start-8">
-        Choisissez votre porte d’entrée : faire venir le café à votre événement, apprendre à le
-        préparer, ou trouver les grains et les outils pour l’infuser chez vous.
-      </p>
     </div>
 
     <div class="mt-16 grid gap-20 md:mt-24 md:grid-cols-3 md:gap-8 lg:gap-14">

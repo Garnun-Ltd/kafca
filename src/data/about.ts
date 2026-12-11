@@ -22,22 +22,22 @@ export const about = {
   pillars: [
     {
       title: 'Sélection',
-      text: 'Des cafés de spécialité choisis auprès de torréfacteurs, dont Fèves Coffee et Ministerio del Café, en grains et en formats adaptés à l’espresso comme au filtre.',
+      text: 'Des cafés de torréfacteurs choisis, dont Fèves Coffee et Ministerio del Café.',
       photo: 'ministerio-caturra-creme',
     },
     {
       title: 'Extraction',
-      text: 'Les méthodes douces, V60 et Chemex, et l’espresso : comprendre ce qui se passe dans la tasse pour révéler chaque café.',
+      text: 'V60, Chemex et espresso : révéler chaque café.',
       photo: 'v60',
     },
     {
       title: 'Équipement',
-      text: 'Le matériel pour bien préparer chez soi : drippers, carafes, filtres et accessoires, réunis aussi en kits pour bien commencer.',
+      text: 'Drippers, carafes, filtres et kits pour préparer chez soi.',
       photo: 'carafe',
     },
     {
       title: 'Transmission',
-      text: 'Des ateliers et des guides pour apprendre les gestes, et un coffee shop mobile qui fait vivre le café là où l’on se réunit.',
+      text: 'Ateliers, guides et un coffee shop mobile.',
       photo: 'barista-v60',
     },
   ] satisfies AboutPillar[],

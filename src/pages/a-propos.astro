@@ -9,7 +9,6 @@ import SectionIntro from '@/components/ui/SectionIntro.astro';
 import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
 import ActivityCard from '@/components/ui/ActivityCard.astro';
 import Photo from '@/components/ui/Photo.astro';
-import SplitText from '@/components/ui/SplitText.astro';
 import { site } from '@/config/site';
 import { about } from '@/data/about';
 
@@ -28,7 +27,7 @@ const complete = about.story !== null;
     eyebrow="À propos"
     title="Du produit au geste,"
     titleItalic="le café de spécialité."
-    lead={`${site.name} réunit un écosystème dédié au café de spécialité : la sélection des cafés, les méthodes d’extraction, l’équipement et la transmission du savoir-faire.`}
+    lead="Sélection, extraction, équipement et transmission."
     photo="cupping"
   />
 
@@ -43,9 +42,6 @@ const complete = about.story !== null;
           <em>les outils, les lieux.</em>
         </h2>
       </div>
-      <p class="ink-words font-display col-span-12 self-end text-[1.7rem] leading-snug md:col-span-5 md:col-start-8 md:text-[2rem]">
-        <SplitText text="Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel qui le permet et le moment où on le partage." />
-      </p>
     </div>
 
     <ol class="mt-16 grid gap-16 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-10">
@@ -92,8 +88,7 @@ const complete = about.story !== null;
           <em>à partager.</em>
         </h2>
         <p class="text-ink-muted reveal mt-8 leading-relaxed">
-          Cafés de spécialité en grains, coffrets et matériel de préparation : la boutique réunit ce
-          qu’il faut pour retrouver chez soi la tasse goûtée en atelier.
+          Cafés en grains, coffrets et matériel.
         </p>
         <a href="/shop/" class="btn-line reveal mt-10">
           Voir la boutique <span aria-hidden="true">→</span>
