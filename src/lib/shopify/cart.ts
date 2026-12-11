@@ -18,7 +18,7 @@ import {
 } from './queries.ts';
 import { EMPTY_CART, type CartView } from './types.ts';
 
-export const CART_COOKIE = '__Host-kafca-panier';
+export const CART_COOKIE = '__Host-kaffka-panier';
 /** Durée de conservation du cookie (le panier Shopify peut expirer avant). */
 export const CART_COOKIE_MAX_AGE = 60 * 60 * 24 * 14;
 export const MAX_LINE_QUANTITY = 20;

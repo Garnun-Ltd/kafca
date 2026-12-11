@@ -1,5 +1,5 @@
 /*
- * KAFCA — styles globaux et design tokens.
+ * KAFFKA — styles globaux et design tokens.
  *
  * Direction artistique provisoire : « finesse japonaise ».
  * Fond blanc, beaucoup de vide (ma 間), encre sumi, filets très fins,
@@ -10,10 +10,10 @@
 
 @import 'tailwindcss';
 
-/* Polices auto-hébergées (deux familles maximum, brief section 5). */
+/* Police auto-hébergée : une seule famille, Montserrat, pour les titres
+   et le texte courant (deux familles maximum, brief section 5). */
 @import '@fontsource-variable/montserrat/wght.css';
 @import '@fontsource-variable/montserrat/wght-italic.css';
-@import '@fontsource-variable/inter/wght.css';
 
 @theme {
   /* --- Couleurs -------------------------------------------------------- */
@@ -40,14 +40,14 @@
      l'équivalent libre le plus proche). */
   --font-display: 'Montserrat Variable', 'Montserrat', 'Century Gothic', sans-serif;
   --font-sans:
-    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    sans-serif;
+    'Montserrat Variable', 'Montserrat', 'Century Gothic', ui-sans-serif, system-ui, sans-serif;
 
   /* Échelle fluide : mobile → desktop. */
   /* Titres volontairement petits et gras (la photo domine). */
-  --text-display: clamp(1.9rem, 1.4rem + 2vw, 3rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.025em;
+  /* Grand titre (h1 de l'accueil) : seul titre en grand. */
+  --text-display: clamp(2.6rem, 1.2rem + 6vw, 6.25rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
   --text-title: clamp(1.6rem, 1.25rem + 1.5vw, 2.5rem);
   --text-title--line-height: 1.1;
   --text-title--letter-spacing: -0.02em;
@@ -79,8 +79,7 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    font-weight: 380;
-    font-feature-settings: 'ss01', 'cv11';
+    font-weight: 400;
   }
 
   h1,
@@ -178,60 +177,60 @@
 
 /* Texte long issu du Markdown (pages légales, guides, à propos). */
 @layer components {
-  .prose-kafca {
+  .prose-kaffka {
     @apply max-w-prose leading-relaxed text-ink;
   }
-  .prose-kafca > * + * {
+  .prose-kaffka > * + * {
     margin-top: 1.25em;
   }
-  .prose-kafca h2 {
+  .prose-kaffka h2 {
     @apply text-subtitle mt-16 mb-6;
   }
-  .prose-kafca h3 {
+  .prose-kaffka h3 {
     @apply mt-10 mb-4 text-2xl;
   }
-  .prose-kafca h2 + *,
-  .prose-kafca h3 + * {
+  .prose-kaffka h2 + *,
+  .prose-kaffka h3 + * {
     margin-top: 0;
   }
-  .prose-kafca ul,
-  .prose-kafca ol {
+  .prose-kaffka ul,
+  .prose-kaffka ol {
     @apply space-y-2 pl-5;
   }
-  .prose-kafca ul {
+  .prose-kaffka ul {
     list-style: '–  ';
   }
-  .prose-kafca ol {
+  .prose-kaffka ol {
     @apply list-decimal;
   }
-  .prose-kafca li::marker {
+  .prose-kaffka li::marker {
     @apply text-ink-muted;
   }
-  .prose-kafca a {
+  .prose-kaffka a {
     @apply underline decoration-(--color-ink-muted) decoration-1 underline-offset-4 transition-colors duration-500;
   }
-  .prose-kafca a:hover {
+  .prose-kaffka a:hover {
     @apply decoration-ink;
   }
-  .prose-kafca strong {
+  .prose-kaffka strong {
     font-weight: 560;
   }
-  .prose-kafca table {
+  .prose-kaffka table {
     @apply w-full border-collapse text-sm;
   }
-  .prose-kafca th,
-  .prose-kafca td {
+  .prose-kaffka th,
+  .prose-kaffka td {
     @apply border-line border-b py-3 pr-4 text-left align-top;
   }
   /* Mobile : les cellules (noms de cookies, valeurs) passent à la ligne. */
-  .prose-kafca td,
-  .prose-kafca th {
+  .prose-kaffka td,
+  .prose-kaffka th {
     overflow-wrap: anywhere;
   }
-  .prose-kafca th {
+  .prose-kaffka th {
     @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
   }
-  .prose-kafca code {
+  .prose-kaffka code {
     @apply bg-washi px-1 text-[0.9em];
   }
   /* Guides : filet d'encre au-dessus des intertitres, étapes numérotées
@@ -254,7 +253,7 @@
     @apply font-display text-ink-muted absolute top-[-0.1rem] left-0 text-[1.35rem] leading-none font-semibold;
   }
   /* Blocs « À compléter » : visibles tant que le client n'a pas fourni le texte. */
-  .prose-kafca blockquote {
+  .prose-kaffka blockquote {
     @apply border-accent bg-washi text-ink-muted border-l-2 px-5 py-4 text-sm;
   }
 }

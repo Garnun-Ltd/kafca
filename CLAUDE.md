@@ -391,6 +391,13 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Accueil** : le h1 devient simplement « Le café de spécialité. ».
 - Cela remplace le « serif fin » de la direction artistique « finesse japonaise » ; le reste (vide, filets, mouvement) est conservé.
 
+### Décembre 2026 — nom KAFFKA, domaine kaffka.shop, Montserrat partout
+
+- **Nom de marque validé : KAFFKA** (et non plus KAFCA). Domaine acheté par la consultante : **https://www.kaffka.shop** (`site.url` dans `src/config/site.ts` ; à reporter dans `PUBLIC_SITE_URL` sur Netlify). Le nom reste lu depuis `site.name` : aucune page ne l'écrit en dur. Identifiants techniques renommés aussi (cookie `__Host-kaffka-panier`, stockage `kaffka:panier:compte`, événements `kaffka:*`, classe `.prose-kaffka`, paquet `kaffka-site`).
+- **Une seule famille** : Montserrat pour les titres et le texte courant (Inter retiré).
+- **Grand titre** : seul le h1 de l'accueil utilise `--text-display` (2,6 → 6,25 rem) ; les autres titres restent petits et gras.
+- Les mentions « KAFCA » plus haut dans ce brief sont historiques.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

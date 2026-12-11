@@ -89,7 +89,7 @@ const NOINDEX_PATHS = [
  */
 function noindexHeaders() {
   return {
-    name: 'kafca:noindex-headers',
+    name: 'kaffka:noindex-headers',
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
         if (INDEXABLE) {

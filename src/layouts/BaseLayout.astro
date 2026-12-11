@@ -3,7 +3,7 @@
  * Mise en page commune à tout le site.
  * - Balises SEO (composant Seo) sur chaque page.
  * - Fil d'Ariane visible + JSON-LD sur toutes les pages sauf l'accueil.
- * - Thème « bloc » : BLOC NOMADE garde son identité sous l'en-tête KAFCA.
+ * - Thème « bloc » : BLOC NOMADE garde son identité sous l'en-tête KAFFKA.
  */
 import '@/styles/global.css';
 import Seo, { type SeoProps } from '@/components/seo/Seo.astro';
@@ -19,7 +19,6 @@ import type { Crumb } from '@/lib/seo';
 import type { Thing, WithContext } from 'schema-dts';
 // Polices critiques (sous-ensemble latin) préchargées pour l'affichage du h1.
 import displayFont from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
-import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props extends SeoProps {
   /** Miettes après l'accueil. Obligatoire hors accueil. */
@@ -42,7 +41,6 @@ const withCart = shopIsOpen(await getCatalog());
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="generator" content={Astro.generator} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <Seo {...seo} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {schema.map((s) => (

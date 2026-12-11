@@ -4,7 +4,7 @@
 order: 0
 label: Le concept
 seoTitle: Coffee shop mobile et bar à café · Bloc Nomade
-description: Bloc Nomade, le coffee shop mobile de KAFCA pour vos événements, entreprises, salons et lancements. Prestations, location, vente et formation.
+description: Bloc Nomade, le coffee shop mobile pour vos événements, entreprises, salons et lancements. Prestations, location, vente et formation.
 eyebrow: Coffee shop mobile
 title: Bloc Nomade,
 titleItalic: le coffee shop qui vient à vous.

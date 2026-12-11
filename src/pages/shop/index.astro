@@ -7,6 +7,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/ui/SectionIntro.astro';
 import FictionalBanner from '@/components/ui/FictionalBanner.astro';
 import ShopImage from '@/components/shop/ShopImage.astro';
+import { site } from '@/config/site';
 import { collectionHref, collectionLabel, collectionProducts, getCatalog } from '@/lib/shop';
 
 const catalog = await getCatalog();
@@ -16,7 +17,7 @@ const countLabel = (n: number) => `${n} produit${n > 1 ? 's' : ''}`;
 
 <BaseLayout
   title="Café de spécialité en ligne"
-  description="La boutique KAFCA : cafés de spécialité, matériel d’extraction douce, équipement et kits pour préparer un café de spécialité chez soi."
+  description={`La boutique ${site.name} : cafés de spécialité, matériel d’extraction douce, équipement et kits pour préparer un café de spécialité chez soi.`}
   noindex={catalog.source === 'fixtures'}
   breadcrumbs={[{ name: 'Shop' }]}
 >

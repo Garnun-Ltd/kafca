@@ -1,6 +1,6 @@
 /**
  * Fiche produit : prix et disponibilité à jour, sélection de variante,
- * ajout au panier (délégué au tiroir via l'événement kafca:cart-add).
+ * ajout au panier (délégué au tiroir via l'événement kaffka:cart-add).
  */
 import { formatMoney } from '@/lib/shopify/format';
 import type { Money } from '@/lib/shopify/types';
@@ -86,7 +86,7 @@ if (form) {
     if (!id || button.disabled) return;
     status.textContent = '';
     document.dispatchEvent(
-      new CustomEvent('kafca:cart-add', {
+      new CustomEvent('kaffka:cart-add', {
         detail: {
           merchandiseId: id,
           quantity: qty,
