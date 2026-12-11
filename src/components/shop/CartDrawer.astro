@@ -16,7 +16,7 @@ import { SHOP_ROOT } from '@/lib/shop';
 >
   <div class="flex h-full flex-col">
     <div class="border-line flex items-center justify-between border-b px-6 py-5">
-      <h2 id="panier-titre" class="font-display text-3xl">
+      <h2 id="panier-titre" class="font-display text-2xl">
         Panier
       </h2>
       <button type="button" class="eyebrow cursor-pointer py-2" data-cart-close>
@@ -36,7 +36,7 @@ import { SHOP_ROOT } from '@/lib/shop';
         Chargement…
       </p>
       <div data-cart-empty hidden class="py-10">
-        <p class="font-display text-2xl">
+        <p class="font-display text-xl">
           Votre panier est <em>vide.</em>
         </p>
         <a href={SHOP_ROOT} class="btn-line mt-8">
@@ -49,7 +49,7 @@ import { SHOP_ROOT } from '@/lib/shop';
     <div data-cart-footer hidden class="border-line border-t px-6 py-6">
       <p class="flex items-baseline justify-between">
         <span class="eyebrow">Sous-total</span>
-        <span class="font-display text-2xl" data-cart-subtotal></span>
+        <span class="font-display text-xl" data-cart-subtotal></span>
       </p>
       <p class="text-ink-muted mt-2 text-xs">{shopSettings.checkoutNote}</p>
       <button
@@ -68,7 +68,7 @@ import { SHOP_ROOT } from '@/lib/shop';
         <img data-line-image alt="" width="80" height="80" class="size-20 object-cover" hidden />
       </div>
       <div class="flex min-w-0 flex-1 flex-col">
-        <a data-line-link class="font-display text-xl leading-tight"></a>
+        <a data-line-link class="font-display text-lg leading-tight"></a>
         <p data-line-variant class="text-ink-muted mt-1 text-xs"></p>
         <p data-line-unavailable class="text-error mt-1 text-xs" hidden>
           Plus disponible

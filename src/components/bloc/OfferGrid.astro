@@ -46,7 +46,7 @@ const offers = (await getBlocOffers()).filter((o) => o.id !== exclude);
           )}
         </div>
         <div class="relative mt-6 flex items-baseline justify-between pb-3">
-          <h3 class="font-display text-3xl leading-none">
+          <h3 class="font-display text-2xl leading-none">
             <a href={blocHref(o)} class="after:absolute after:inset-0 focus-visible:outline-none">
               {o.data.label}
             </a>

@@ -29,7 +29,7 @@ const { items } = Astro.props;
         {items.map((item) => (
           <details class="group/faq border-line reveal border-b">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-              <span class="font-display text-xl leading-snug md:text-2xl">{item.question}</span>
+              <span class="font-display text-lg leading-snug md:text-2xl">{item.question}</span>
               <span aria-hidden="true" class="relative block size-3 shrink-0">
                 <span class="bg-ink absolute top-1/2 left-0 h-px w-full" />
                 <span class="bg-ink absolute top-0 left-1/2 h-full w-px transition-transform duration-500 group-open/faq:scale-y-0" />

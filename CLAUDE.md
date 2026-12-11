@@ -384,6 +384,13 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Photos à la place des blocs gris** : offres Bloc (photo de chaque offre ; location → `merch-bring-life`, vente → `merch-drink`), atelier espresso → `latte`, guide Chemex → `carafe`.
 - Les guides et les pages légales gardent leur texte (recettes et obligations).
 
+### Décembre 2026 — typographie des titres
+
+- **Référence** : Confiture Parisienne (titres en ITC Avant Garde Gothic Bold, police sous licence payante). Équivalent libre retenu : **Montserrat** variable (Fontsource), qui remplace Cormorant Garamond. Deux familles : Montserrat (titres) + Inter (texte).
+- **Titres petits et gras** : `h1`–`h3` en 700, seconde ligne en italique 600 ; échelle réduite (`--text-display` 1,9 → 3 rem, `--text-title` 1,6 → 2,5 rem, `--text-subtitle` 1,25 → 1,6 rem), interlettrage légèrement resserré. Les tailles en dur des éléments en `font-display` ont été réduites d'environ 25 %.
+- **Accueil** : le h1 devient simplement « Le café de spécialité. ».
+- Cela remplace le « serif fin » de la direction artistique « finesse japonaise » ; le reste (vide, filets, mouvement) est conservé.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

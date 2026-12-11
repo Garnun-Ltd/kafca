@@ -38,7 +38,7 @@ const variantsJson = JSON.stringify(
   data-live={live ? 'true' : undefined}
 >
   <script type="application/json" data-variants set:html={variantsJson} />
-  <p class="font-display text-3xl" data-price aria-live="polite">
+  <p class="font-display text-2xl" data-price aria-live="polite">
     {selected && formatMoney(selected.price)}
     {selected?.compareAtPrice && selected.compareAtPrice.amount > selected.price.amount && (
       <s class="text-ink-muted ml-3 text-xl">{formatMoney(selected.compareAtPrice)}</s>
