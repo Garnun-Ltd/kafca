@@ -10,7 +10,7 @@ import { formatMoney } from '@/lib/shopify/format';
 import { isDefaultVariantTitle } from '@/lib/shopify/normalize';
 import type { CartLineView, CartView } from '@/lib/shopify/types';
 
-const COUNT_KEY = 'kafca:panier:compte';
+const COUNT_KEY = 'kaffka:panier:compte';
 const MAX_QTY = 20;
 
 const dialog = document.querySelector<HTMLDialogElement>('dialog[data-cart-drawer]');
@@ -34,7 +34,7 @@ if (dialog) {
       .catch(() => ({})));
 
   const track = (name: string) =>
-    document.dispatchEvent(new CustomEvent('kafca:track', { detail: name }));
+    document.dispatchEvent(new CustomEvent('kaffka:track', { detail: name }));
 
   const setCount = (n: number) => {
     try {
@@ -172,7 +172,7 @@ if (dialog) {
     }
   });
 
-  document.addEventListener('kafca:cart-add', async (event) => {
+  document.addEventListener('kaffka:cart-add', async (event) => {
     const { merchandiseId, quantity, onError } = (event as CustomEvent).detail as {
       merchandiseId: string;
       quantity: number;

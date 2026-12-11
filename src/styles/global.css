@@ -1,5 +1,5 @@
 /*
- * KAFCA — styles globaux et design tokens.
+ * KAFFKA — styles globaux et design tokens.
  *
  * Direction artistique provisoire : « finesse japonaise ».
  * Fond blanc, beaucoup de vide (ma 間), encre sumi, filets très fins,
@@ -10,52 +10,66 @@
 
 @import 'tailwindcss';
 
-/* Polices auto-hébergées (deux familles maximum, brief section 5). */
-@import '@fontsource-variable/cormorant-garamond/wght.css';
-@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-@import '@fontsource-variable/inter/wght.css';
+/* Police auto-hébergée : une seule famille, Montserrat, pour les titres
+   et le texte courant (deux familles maximum, brief section 5). */
+@import '@fontsource-variable/montserrat/wght.css';
 
 @theme {
   /* --- Couleurs -------------------------------------------------------- */
-  --color-paper: #ffffff; /* fond principal */
-  --color-washi: #f7f5f0; /* papier washi : sections alternées, pied de page */
-  --color-ink: #1c1b19; /* encre sumi, contraste ≈ 17:1 */
-  --color-ink-muted: #5f5b54; /* texte secondaire, contraste ≈ 6,6:1 (AA) */
-  --color-line: #e4e0d8; /* filets */
-  --color-placeholder: #ecebe6; /* blocs gris remplaçant les photos */
-  --color-sand: #c0b4a2; /* décor uniquement (jamais pour du texte) */
-  --color-sage: #9a9c80; /* décor uniquement (vapeur, repères) */
-  --color-accent: #6a5442; /* brun torréfié, italiques, contraste ≈ 7,3:1 */
-  --color-focus: #1d4ed8; /* anneau de focus clavier */
-  --color-error: #9b1c1c; /* erreurs de formulaire, contraste ≈ 7,9:1 */
+  /* Trois couleurs, pas plus : blanc (fond), encre (texte), bleu Klein
+     (marque : boutons, repères, aplats). Tout le reste en dérive par
+     mélange (teintes du bleu ou gris de l'encre) : changer ces trois
+     valeurs suffit à changer la palette du site. */
+  --color-paper: #ffffff; /* fond */
+  --color-ink: #111111; /* texte, contraste ≈ 18,9:1 */
+  --color-brand: #002fa7; /* bleu Klein, contraste ≈ 10,3:1 sur blanc */
+  --color-on-brand: #ffffff; /* texte posé sur le bleu */
 
-  /* BLOC NOMADE peut avoir sa propre palette (brief section 6).
-     TODO(client) : valeurs à remplacer par l'identité BLOC NOMADE. */
-  --color-bloc-ink: #1c1b19;
-  --color-bloc-accent: #6a5442;
+  /* Dérivées (aucune nouvelle teinte). Surfaces en gris très clair tiré de
+     l'encre ; le bleu reste réservé aux actions (boutons, liens, repères). */
+  --color-washi: color-mix(in oklab, var(--color-ink) 4%, var(--color-paper));
+  --color-sky: color-mix(in oklab, var(--color-brand) 8%, var(--color-paper));
+  --color-placeholder: color-mix(in oklab, var(--color-ink) 6%, var(--color-paper));
+  --color-brand-strong: color-mix(in oklab, var(--color-brand) 82%, var(--color-ink));
+  --color-ink-muted: color-mix(in oklab, var(--color-ink) 74%, var(--color-paper));
+  --color-line: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
+  --color-sand: var(--color-brand);
+  --color-sage: var(--color-sky);
+  --color-accent: var(--color-brand);
+  --color-focus: var(--color-brand);
+  --color-error: #9b1c1c; /* erreurs de formulaire uniquement, contraste ≈ 7,9:1 */
+
+  /* BLOC NOMADE : même palette (trois couleurs pour tout le site). */
+  --color-bloc-ink: var(--color-ink);
+  --color-bloc-accent: var(--color-brand);
 
   /* --- Typographies ---------------------------------------------------- */
-  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  /* Titres : linéale géométrique grasse (inspiration Confiture Parisienne,
+     qui utilise ITC Avant Garde Gothic, sous licence : Montserrat est
+     l'équivalent libre le plus proche). */
+  --font-display: 'Montserrat Variable', 'Montserrat', 'Century Gothic', sans-serif;
   --font-sans:
-    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    sans-serif;
+    'Montserrat Variable', 'Montserrat', 'Century Gothic', ui-sans-serif, system-ui, sans-serif;
 
   /* Échelle fluide : mobile → desktop. */
-  --text-display: clamp(2.9rem, 1.6rem + 5.6vw, 6.75rem);
+  /* Titres volontairement petits et gras (la photo domine). */
+  /* Grand titre (h1 de l'accueil) : seul titre en grand. */
+  --text-display: clamp(2.6rem, 1.2rem + 6vw, 6.25rem);
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(2.25rem, 1.5rem + 3vw, 4.25rem);
-  --text-title--line-height: 1.04;
-  --text-title--letter-spacing: -0.01em;
-  --text-subtitle: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
-  --text-subtitle--line-height: 1.15;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.6rem, 1.25rem + 1.5vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-subtitle: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --text-subtitle--line-height: 1.2;
+  --text-subtitle--letter-spacing: -0.01em;
   --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
   --text-lead--line-height: 1.75;
 
   /* --- Espacements, rayons, largeurs ----------------------------------- */
   --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3.75rem);
   --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
-  --radius-card: 0;
+  --radius-card: 1.25rem;
   --container-site: 88rem;
   --container-prose: 38rem;
 
@@ -74,20 +88,21 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    font-weight: 380;
-    font-feature-settings: 'ss01', 'cv11';
+    font-weight: 400;
   }
 
   h1,
   h2,
   h3 {
     @apply font-display text-balance;
-    font-weight: 360;
+    /* Titres en gras pour bien les détacher du texte courant. */
+    font-weight: 700;
   }
 
-  em {
-    @apply text-accent;
-    font-weight: 330;
+  /* Pas d'italique : la mise en valeur passe par le surligneur. */
+  em,
+  i {
+    font-style: normal;
   }
 
   p {
@@ -143,83 +158,97 @@
     background-size: 100% 1px;
   }
 
-  /* Bouton au filet fin, rempli à l'encre au survol. */
-  .btn-line {
-    @apply border-ink text-ink relative inline-flex items-center gap-3 overflow-hidden border px-7 py-3.5 text-[0.7rem] font-medium tracking-[0.24em] uppercase;
-    transition: color 0.6s var(--ease-soft);
-    isolation: isolate;
+  /* Boutons sobres (inspiration Apple, Fève) : pilule en aplat, texte en
+     casse normale, ni contour ni ombre. Principal : bleu Klein. Secondaire :
+     gris très clair. */
+  .btn-line,
+  .btn-pop {
+    @apply bg-washi text-ink relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.94rem] font-semibold;
+    transition:
+      background-color 0.2s var(--ease-soft),
+      color 0.2s var(--ease-soft);
   }
-  .btn-line::before {
-    content: '';
-    @apply bg-ink absolute inset-0 -z-10;
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.6s var(--ease-soft);
+  .btn-pop {
+    @apply bg-brand text-on-brand;
+  }
+  .btn-pop:hover {
+    @apply bg-brand-strong;
   }
   .btn-line:hover {
-    @apply text-paper;
+    @apply bg-line;
   }
-  .btn-line:hover::before {
-    transform: scaleY(1);
+  .btn-line:disabled,
+  .btn-pop:disabled {
+    @apply bg-placeholder text-ink-muted cursor-not-allowed;
+  }
+
+  /* Pastille discrète (prix, étiquettes). */
+  .sticker {
+    @apply bg-paper text-ink inline-flex items-center rounded-full px-3 py-1 text-[0.75rem] font-semibold;
+  }
+
+  /* Visuels : coins arrondis, sans cadre. */
+  .media-frame {
+    @apply rounded-(--radius-card);
   }
 }
 
 /* Texte long issu du Markdown (pages légales, guides, à propos). */
 @layer components {
-  .prose-kafca {
+  .prose-kaffka {
     @apply max-w-prose leading-relaxed text-ink;
   }
-  .prose-kafca > * + * {
+  .prose-kaffka > * + * {
     margin-top: 1.25em;
   }
-  .prose-kafca h2 {
+  .prose-kaffka h2 {
     @apply text-subtitle mt-16 mb-6;
   }
-  .prose-kafca h3 {
+  .prose-kaffka h3 {
     @apply mt-10 mb-4 text-2xl;
   }
-  .prose-kafca h2 + *,
-  .prose-kafca h3 + * {
+  .prose-kaffka h2 + *,
+  .prose-kaffka h3 + * {
     margin-top: 0;
   }
-  .prose-kafca ul,
-  .prose-kafca ol {
+  .prose-kaffka ul,
+  .prose-kaffka ol {
     @apply space-y-2 pl-5;
   }
-  .prose-kafca ul {
+  .prose-kaffka ul {
     list-style: '–  ';
   }
-  .prose-kafca ol {
+  .prose-kaffka ol {
     @apply list-decimal;
   }
-  .prose-kafca li::marker {
+  .prose-kaffka li::marker {
     @apply text-ink-muted;
   }
-  .prose-kafca a {
+  .prose-kaffka a {
     @apply underline decoration-(--color-ink-muted) decoration-1 underline-offset-4 transition-colors duration-500;
   }
-  .prose-kafca a:hover {
+  .prose-kaffka a:hover {
     @apply decoration-ink;
   }
-  .prose-kafca strong {
+  .prose-kaffka strong {
     font-weight: 560;
   }
-  .prose-kafca table {
+  .prose-kaffka table {
     @apply w-full border-collapse text-sm;
   }
-  .prose-kafca th,
-  .prose-kafca td {
+  .prose-kaffka th,
+  .prose-kaffka td {
     @apply border-line border-b py-3 pr-4 text-left align-top;
   }
   /* Mobile : les cellules (noms de cookies, valeurs) passent à la ligne. */
-  .prose-kafca td,
-  .prose-kafca th {
+  .prose-kaffka td,
+  .prose-kaffka th {
     overflow-wrap: anywhere;
   }
-  .prose-kafca th {
+  .prose-kaffka th {
     @apply text-[0.68rem] font-medium tracking-[0.28em] uppercase text-ink-muted;
   }
-  .prose-kafca code {
+  .prose-kaffka code {
     @apply bg-washi px-1 text-[0.9em];
   }
   /* Guides : filet d'encre au-dessus des intertitres, étapes numérotées
@@ -239,10 +268,10 @@
   }
   .prose-motion ol > li::before {
     content: counter(step, decimal-leading-zero);
-    @apply font-display text-ink-muted absolute top-[-0.35rem] left-0 text-[1.75rem] leading-none;
+    @apply font-display text-ink-muted absolute top-[-0.1rem] left-0 text-[1.35rem] leading-none font-semibold;
   }
   /* Blocs « À compléter » : visibles tant que le client n'a pas fourni le texte. */
-  .prose-kafca blockquote {
+  .prose-kaffka blockquote {
     @apply border-accent bg-washi text-ink-muted border-l-2 px-5 py-4 text-sm;
   }
 }
@@ -294,12 +323,12 @@
 }
 
 @keyframes curtain {
-  /* Rideau qui se lève sur l'image (inspiration Meiso). */
+  /* Rideau qui se lève sur l'image, coins arrondis conservés. */
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% 0 0 0 round var(--radius-card));
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0 round var(--radius-card));
   }
 }
 
@@ -384,12 +413,12 @@
 }
 
 @keyframes ink-draw {
-  /* Filet d'encre qui se trace sous les italiques. */
+  /* Coup de surligneur sous le mot mis en valeur. */
   from {
-    background-size: 0% 1px;
+    background-size: 0% var(--mark-h);
   }
   to {
-    background-size: 100% 1px;
+    background-size: 100% var(--mark-h);
   }
 }
 
@@ -397,7 +426,7 @@
   /* Le mot s'encre : d'un gris lavé à l'encre sumi. Le gris de départ
      (#8a857d, contraste 3,7:1) reste conforme AA pour un grand texte. */
   from {
-    color: #8a857d;
+    color: color-mix(in oklab, var(--color-ink) 55%, var(--color-paper));
   }
   to {
     color: var(--color-ink);
@@ -483,16 +512,16 @@
   transform-origin: center;
 }
 
-/* Filet d'encre sous les italiques des grands titres (état final, sans animation). */
 .text-display em,
 .text-title em,
+.text-subtitle em,
 .ink-underline {
-  background-image: linear-gradient(var(--color-sand), var(--color-sand));
-  background-repeat: no-repeat;
-  background-position: 0 94%;
-  background-size: 100% 1px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  /* Seconde partie des titres en gris, sans soulignement (sobriété). */
+  color: var(--color-ink-muted);
+}
+/* Visuels révélés au défilement : même arrondi que leur cadre. */
+.reveal-curtain {
+  border-radius: var(--radius-card);
 }
 
 /* Morceaux de texte découpés (SplitText) : animables individuellement. */

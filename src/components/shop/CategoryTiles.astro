@@ -1,0 +1,45 @@
+---
+/**
+ * Tuiles « acheter par catégorie » : photo, bandeau de couleur, flèche.
+ * Partagées par l'accueil et l'entrée de la boutique.
+ */
+import Photo from '@/components/ui/Photo.astro';
+import type { PhotoKey } from '@/data/photos';
+
+interface Props {
+  items: { label: string; href: string; photo: PhotoKey; tone: string; note?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+  {items.map((c) => (
+    <li>
+      <a
+        href={c.href}
+        class:list={[
+          'group block overflow-hidden rounded-(--radius-card) transition-transform duration-200 hover:-translate-y-1',
+          c.tone,
+        ]}
+      >
+        <span class="block overflow-hidden">
+          <Photo
+            photo={c.photo}
+            ratioClass="aspect-square"
+            sizes="(min-width: 1024px) 22vw, 45vw"
+            class="rounded-none transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+        </span>
+        <span class="flex items-center justify-between gap-2 px-4 py-3 md:px-5 md:py-4">
+          <span>
+            <span class="block font-bold md:text-lg">{c.label}</span>
+            {c.note && <span class="block text-xs font-semibold">{c.note}</span>}
+          </span>
+          <span aria-hidden="true" class="font-bold">
+            →
+          </span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -124,7 +124,7 @@ describe('normalisation', () => {
     id: 'gid://shopify/Product/1',
     handle: 'cafe-test',
     title: 'Café test',
-    vendor: 'KAFCA',
+    vendor: 'KAFFKA',
     productType: 'Café',
     description: 'Un café.',
     descriptionHtml: '<p>Un café.</p>',
@@ -242,10 +242,10 @@ describe('fonction /api/panier', () => {
 
   const post = (body: unknown, headers: Record<string, string> = {}) =>
     panier(
-      new Request('https://kafca.example/api/panier', {
+      new Request('https://kaffka.example/api/panier', {
         method: 'POST',
         headers: {
-          Origin: 'https://kafca.example',
+          Origin: 'https://kaffka.example',
           'Content-Type': 'application/json',
           ...headers,
         },
@@ -350,7 +350,7 @@ describe('fonction /api/panier', () => {
 
   it('renvoie un panier vide sans cookie, sans appeler Shopify', async () => {
     const f = mockShopify({});
-    const res = await panier(new Request('https://kafca.example/api/panier'));
+    const res = await panier(new Request('https://kaffka.example/api/panier'));
     assert.equal((await res.json()).cart.totalQuantity, 0);
     assert.equal(f.mock.callCount(), 0);
   });
@@ -359,13 +359,13 @@ describe('fonction /api/panier', () => {
     mock.method(globalThis, 'fetch', async () => new Response('', { status: 500 }));
     mock.method(console, 'error', () => {});
     const res = await panier(
-      new Request('https://kafca.example/api/panier', {
+      new Request('https://kaffka.example/api/panier', {
         headers: { Cookie: cartCookie(CART_ID).split(';')[0] },
       }),
     );
     assert.equal(res.status, 502);
     delete process.env.PUBLIC_SHOPIFY_STORE_DOMAIN;
-    assert.equal((await panier(new Request('https://kafca.example/api/panier'))).status, 503);
+    assert.equal((await panier(new Request('https://kaffka.example/api/panier'))).status, 503);
   });
 });
 
@@ -418,7 +418,7 @@ describe('fonction /api/produit', () => {
         },
       }),
     });
-    const res = await produit(new Request('https://kafca.example/api/produit?handle=cafe-test'));
+    const res = await produit(new Request('https://kaffka.example/api/produit?handle=cafe-test'));
     assert.equal(res.status, 200);
     assert.match(res.headers.get('Netlify-CDN-Cache-Control')!, /max-age=60/);
     assert.deepEqual((await res.json()).variants[0], {
@@ -430,7 +430,7 @@ describe('fonction /api/produit', () => {
   });
 
   it('refuse un handle invalide', async () => {
-    const res = await produit(new Request('https://kafca.example/api/produit?handle=../x'));
+    const res = await produit(new Request('https://kaffka.example/api/produit?handle=../x'));
     assert.equal(res.status, 400);
   });
 });
@@ -453,7 +453,7 @@ describe('webhook Shopify → rebuild', () => {
 
   const deliver = (signature: string | null) =>
     webhook(
-      new Request('https://kafca.example/api/shopify/webhook', {
+      new Request('https://kaffka.example/api/shopify/webhook', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -1,6 +1,6 @@
 # En attente du client
 
-Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier à la main : relancer la commande.
+Liste générée le 11 décembre 2026 par `npm run todo:client`. Ne pas modifier à la main : relancer la commande.
 
 ## Pages non publiables (noindex tant que non validées)
 
@@ -24,12 +24,11 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 
 ### `src/config/site.ts`
 
-- [ ] L36 — nom de marque non validé (disponibilité à vérifier).
-- [ ] L38 — baseline de travail, reprise du cahier des charges.
-- [ ] L56 — remplacer le bloc gris par un visuel validé.
-- [ ] L87 — téléphone. Champs vides = non affichés.
-- [ ] L94 — adresse publique. LocalBusiness uniquement si confirmée.
-- [ ] L102 — URL complètes des réseaux sociaux. Vides = non affichés.
+- [ ] L40 — baseline de travail, reprise du cahier des charges.
+- [ ] L58 — remplacer le bloc gris par un visuel validé.
+- [ ] L89 — téléphone. Champs vides = non affichés.
+- [ ] L96 — adresse publique. LocalBusiness uniquement si confirmée.
+- [ ] L104 — URL complètes des réseaux sociaux. Vides = non affichés.
 
 ### `src/content.config.ts`
 
@@ -113,7 +112,7 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 
 ### `src/data/shop.ts`
 
-- [ ] L6 — `(/shop/<handle>/).` : créer ces collections dans Shopify avec
+- [ ] L8 — `(/shop/<handle>/).` : créer ces collections dans Shopify avec
 
 ### `src/lib/seo/index.ts`
 
@@ -121,8 +120,4 @@ Liste générée le 6 décembre 2026 par `npm run todo:client`. Ne pas modifier 
 
 ### `src/pages/a-propos.astro`
 
-- [ ] L140 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
-
-### `src/styles/global.css`
-
-- [ ] L33 — valeurs à remplacer par l'identité BLOC NOMADE.
+- [ ] L138 — `<strong>À compléter —` : : l’histoire de la marque, les personnes

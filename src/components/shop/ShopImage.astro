@@ -40,7 +40,7 @@ const height = image?.height ?? 1500;
     loading={eager ? 'eager' : 'lazy'}
     decoding={eager ? 'sync' : 'async'}
     fetchpriority={eager ? 'high' : undefined}
-    class:list={['bg-placeholder h-auto w-full object-cover', ratioClass, className]}
+    class:list={['media-frame bg-placeholder h-auto w-full object-cover', ratioClass, className]}
   />
 ) : (
   <Placeholder ratioClass={ratioClass} class={className} />

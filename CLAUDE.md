@@ -372,6 +372,102 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Rubrique « Merch shop »** sur `/bloc-nomade/` (entre la fiche technique et la FAQ) : veste de travail, t-shirt, emblème « nomade family », visuel « Drink », photo « Bring life on call ». Visuels du client (maquettes) dans le registre `src/data/photos.ts` (clés `merch-*`).
 - **Pas de vente** tant que le client n'a fourni ni prix, ni tailles, ni articles Shopify : galerie seule. `src/data/merch.ts` → `shopUrl` affiche le lien d'achat une fois renseigné.
 
+### Décembre 2026 — moins de texte, titres en gras
+
+- **Titres en gras** : `h1`–`h3` en graisse 620 (Cormorant variable, aucun fichier de police ajouté), seconde ligne en italique en 520. Le texte courant reste léger.
+- **Moins de texte, plus d'images** :
+  - chapeaux raccourcis à une phrase ; corps Markdown des pages Bloc et des fiches atelier supprimés (le chapeau suffit) ;
+  - résumés retirés des cartes d'activité et des cartes d'offres Bloc ;
+  - accueil : photo dans le hero (le texte vertical décoratif est retiré, il chevauchait l'image), manifeste ramené à « Le grain, le geste, le moment partagé. » ;
+  - À propos : piliers en une ligne, phrase d'approche retirée ;
+  - fiche technique Bloc masquée tant qu'aucune valeur n'est confirmée (remplace la mention « en cours de finalisation »).
+- **Photos à la place des blocs gris** : offres Bloc (photo de chaque offre ; location → `merch-bring-life`, vente → `merch-drink`), atelier espresso → `latte`, guide Chemex → `carafe`.
+- Les guides et les pages légales gardent leur texte (recettes et obligations).
+
+### Décembre 2026 — typographie des titres
+
+- **Référence** : Confiture Parisienne (titres en ITC Avant Garde Gothic Bold, police sous licence payante). Équivalent libre retenu : **Montserrat** variable (Fontsource), qui remplace Cormorant Garamond. Deux familles : Montserrat (titres) + Inter (texte).
+- **Titres petits et gras** : `h1`–`h3` en 700, seconde ligne en italique 600 ; échelle réduite (`--text-display` 1,9 → 3 rem, `--text-title` 1,6 → 2,5 rem, `--text-subtitle` 1,25 → 1,6 rem), interlettrage légèrement resserré. Les tailles en dur des éléments en `font-display` ont été réduites d'environ 25 %.
+- **Accueil** : le h1 devient simplement « Le café de spécialité. ».
+- Cela remplace le « serif fin » de la direction artistique « finesse japonaise » ; le reste (vide, filets, mouvement) est conservé.
+
+### Décembre 2026 — nom KAFFKA, domaine kaffka.shop, Montserrat partout
+
+- **Nom de marque validé : KAFFKA** (et non plus KAFCA). Domaine acheté par la consultante : **https://www.kaffka.shop** (`site.url` dans `src/config/site.ts` ; à reporter dans `PUBLIC_SITE_URL` sur Netlify). Le nom reste lu depuis `site.name` : aucune page ne l'écrit en dur. Identifiants techniques renommés aussi (cookie `__Host-kaffka-panier`, stockage `kaffka:panier:compte`, événements `kaffka:*`, classe `.prose-kaffka`, paquet `kaffka-site`).
+- **Une seule famille** : Montserrat pour les titres et le texte courant (Inter retiré).
+- **Grand titre** : seul le h1 de l'accueil utilise `--text-display` (2,6 → 6,25 rem) ; les autres titres restent petits et gras.
+- Les mentions « KAFCA » plus haut dans ce brief sont historiques.
+
+### Décembre 2026 — DA pop rétro, orientée vente
+
+Demande de la consultante : le site doit vendre (e-commerce en avant), sans italique, avec une vibe pop et rétro.
+
+- **Palette** (`src/styles/global.css`) :
+  - paper `#fff8ec`, washi `#fdebd0`, ink `#161412`, ink-muted `#4d463e`, line `#e8d9bf` ;
+  - couleurs pop : tangerine `#ff6b2c` (orange de la veste merch), sky `#bfe0f7` (bleu du visuel « Drink »), sun `#ffd23f` ;
+  - accent texte `#b8441a` ; cartes arrondies (`--radius-card` 1,25 rem).
+- **Aucun italique** : `em, i { font-style: normal }`. La seconde ligne des titres est soulignée d'un surligneur jaune (sun) qui se trace.
+- **Composants** :
+  - boutons pilule `btn-pop` (orange) et `btn-line`, bordure encre et ombre portée franche ; dans les zones sombres, classe `on-dark` (ombre et focus en jaune) ;
+  - pastilles `sticker` ; visuels encadrés `media-frame` ;
+  - bandeau défilant `Marquee` (CSS, en pause au survol, arrêté en mouvement réduit) ;
+  - tuiles `CategoryTiles` (photo et couleur définies dans `launchCollections`, `src/data/shop.ts`).
+- **Parcours d'achat** :
+  - lien Shop en pastille dans l'en-tête ;
+  - accueil ordonné pour la vente : hero « Acheter », catégories, sélection produits, réassurance, puis Bloc Nomade et Masterclass. Cet ordre remplace la priorité BLOC d'abord pour l'accueil ;
+  - ajout direct au panier depuis les cartes produit à variante unique (`src/scripts/quick-add.ts`) ; prix en pastille sur l'image ;
+  - « Ajouter au panier » en `btn-pop`.
+- **Réassurance factuelle uniquement** : torréfacteurs nommés, paiement Shopify, guides. Pas de promesse de livraison, de délai ni de retour tant que le client ne les a pas fournis.
+- **Pied de page** sombre (ink), signature en orange.
+
+### Décembre 2026 — sans couleurs chaudes, plus d'appels à l'action
+
+- **Jaune et orange retirés** (demande de la consultante). Palette : crème (paper, washi), encre, bleu ciel (sky `#bfe0f7`). Accent texte bleu profond `#1d5a85` (≈ 7:1). `btn-pop`, surligneur des titres, signature du pied de page et pastilles passent en bleu ciel. Cela remplace tangerine et sun de l'entrée précédente.
+- **Menu, page en cours** : pastille bleue bordée d'encre sur le lien actif (desktop) et fond bleu (mobile), avec `aria-current`. Correctifs :
+  - le soulignement ne s'affichait pas, car les lettres découpées sont en `inline-block` ;
+  - « Shop » était toujours mis en avant ;
+  - le menu mobile n'avait aucun repère ;
+  - le chemin est normalisé avec un slash final.
+- **Appels à l'action** :
+  - bouton principal dans l'en-tête et dans le menu mobile : `salesCta()` (`src/lib/shop.ts`) renvoie « Acheter » si la boutique a des produits, sinon « Demander un devis » ;
+  - bouton « Demander un devis » dans l'en-tête de chaque page Bloc ;
+  - « Choisir un atelier » sur Masterclass ;
+  - « Voir les cafés » sur la boutique ;
+  - bandeau `CtaBand` en fin d'accueil, d'À propos, de l'index des guides et de chaque guide.
+
+### Décembre 2026 — trois couleurs, blanc et bleu Klein, sans contour ni ombre
+
+- **Trois couleurs, pas plus** (`src/styles/global.css`) :
+  - paper `#ffffff` (fond) ;
+  - ink `#111111` (texte) ;
+  - brand `#002fa7` (bleu Klein), avec `on-brand` `#ffffff` pour le texte posé sur le bleu.
+- Toutes les autres teintes (washi, sky, placeholder, line, ink-muted) sont **dérivées** par `color-mix` du bleu ou de l'encre : changer ces trois valeurs change tout le site. Seule exception : `error`, réservée aux erreurs de formulaire. Bloc Nomade suit la même palette.
+- **Ni contour ni ombre** :
+  - boutons en aplat (`btn-pop` bleu, `btn-line` teinte claire), pastilles, visuels, tuiles et cartes sans bordure ;
+  - en-tête séparé par un filet fin.
+- **Titres** : la seconde partie est en bleu, avec un trait fin qui se trace.
+- **Aplats bleus** : pied de page, bandeau défilant, `CtaBand` (classe `on-dark` : boutons blancs, focus blanc).
+- **Aperçus des palettes** comparées (5465ff, 5aa9e6, 03045e/0077b6) : générés en surchargeant les trois variables. 5aa9e6 échoue au contraste AA pour du texte sur blanc.
+- Remplace les palettes des deux entrées précédentes.
+
+### Décembre 2026 — blanc et bleu Klein subtil, sobriété e-commerce
+
+Références de la consultante : Apple et Fève Coffee (sobre, orienté achat). Les palettes pastel et les autres bleus ont été présentés en aperçu, non retenus.
+
+- **Le bleu Klein ne sert qu'à l'action** :
+  - boutons principaux (`btn-pop`) ;
+  - page en cours du menu (pastille bleu très clair, texte bleu) ;
+  - compteur du panier, repères de la réassurance.
+- **Surfaces** : blanc, et un gris très clair tiré de l'encre (`washi`, 4 %) pour le pied de page, les cartes, les tuiles, les bandeaux d'action et les boutons secondaires. Plus aucun grand aplat bleu.
+- **Boutons** : pilule en aplat, casse normale, 15 px, graisse 600 ; ni contour ni ombre.
+- **Titres** : seconde partie en gris (`ink-muted`), sans soulignement.
+- **Retirés** :
+  - bandeau défilant (`Marquee`) ;
+  - pastille ronde inclinée du hero ;
+  - étiquettes en pastille remplacées par des étiquettes texte (`eyebrow`).
+- Signature du pied de page en gris très clair.
+- Toujours trois couleurs (blanc `#ffffff`, encre `#111111`, bleu Klein `#002fa7`), le reste dérivé. Remplace les choix de couleurs des entrées précédentes.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

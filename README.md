@@ -1,6 +1,6 @@
-# KAFCA — site vitrine et boutique
+# KAFFKA — site vitrine et boutique
 
-Site de la marque KAFCA : **BLOC NOMADE** (coffee shop mobile), **MASTERCLASS** (ateliers) et **SHOP** (cafés et matériel, via Shopify).
+Site de la marque KAFFKA : **BLOC NOMADE** (coffee shop mobile), **MASTERCLASS** (ateliers) et **SHOP** (cafés et matériel, via Shopify).
 
 - Cahier des charges technique et règles du projet : [`CLAUDE.md`](./CLAUDE.md)
 - Stack : Astro 7 (statique), Tailwind CSS 4, TypeScript, Netlify (fonctions pour le devis et le panier), Shopify Storefront API 2026-10, Luma (liens sortants).

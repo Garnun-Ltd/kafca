@@ -9,7 +9,7 @@ thematique: slow-coffee
 eyebrow: Masterclass · Slow coffee
 title: Slow coffee,
 titleItalic: V60, Chemex et méthodes douces.
-lead: 'Découvrez les méthodes douces d’extraction et les gestes essentiels pour révéler un café de spécialité : V60, Chemex et autres méthodes au filtre.'
+lead: 'Les méthodes douces, V60 et Chemex, et les gestes pour révéler un café de spécialité.'
 summary: V60, Chemex et méthodes douces d’extraction.
 contenu:
   - Découvrir le café de spécialité
@@ -23,5 +23,3 @@ visuals:
   - ratio: 3/4
     alt: Préparation d’un café filtre au V60 pendant un atelier
 ---
-
-Un atelier pour ralentir et comprendre ce qui se passe dans la tasse, du choix du café jusqu’au geste de versement.

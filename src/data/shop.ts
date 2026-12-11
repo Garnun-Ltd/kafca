@@ -1,3 +1,5 @@
+import type { PhotoKey } from '@/data/photos';
+
 /**
  * Réglages éditoriaux du SHOP.
  *
@@ -7,12 +9,21 @@
  * exactement ces handles (Produits > Collections > « Modifier le référencement »).
  * Une collection absente de Shopify n'est simplement pas affichée.
  */
+/**
+ * `photo` : visuel éditorial de la tuile catégorie (registre src/data/photos.ts).
+ * `tone` : couleur du bandeau de la tuile (gris très clair, sobre).
+ */
 export const launchCollections = [
-  { handle: 'cafes', label: 'Cafés' },
-  { handle: 'extraction-douce', label: 'Extraction douce' },
-  { handle: 'equipement', label: 'Équipement' },
-  { handle: 'kits', label: 'Kits' },
-] as const;
+  {
+    handle: 'cafes',
+    label: 'Cafés',
+    photo: 'ministerio-pacamara-89',
+    tone: 'bg-washi',
+  },
+  { handle: 'extraction-douce', label: 'Extraction douce', photo: 'v60', tone: 'bg-washi' },
+  { handle: 'equipement', label: 'Équipement', photo: 'carafe', tone: 'bg-washi' },
+  { handle: 'kits', label: 'Kits', photo: 'coffret-experience', tone: 'bg-washi' },
+] as const satisfies readonly { handle: string; label: string; photo: PhotoKey; tone: string }[];
 
 export const shopSettings = {
   /** Quantité maximale par ligne (contrôlée aussi côté serveur). */

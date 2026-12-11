@@ -1,5 +1,10 @@
 ---
-/** Carte produit : visuel, nom, prix (« à partir de »), disponibilité. */
+/**
+ * Carte produit orientée achat : visuel encadré, nom, prix en pastille.
+ * - Variante unique et en stock : bouton « Ajouter » (ajout direct au panier).
+ * - Plusieurs variantes : bouton « Choisir » vers la fiche (format, mouture).
+ * Toute la carte reste cliquable vers la fiche produit.
+ */
 import ShopImage from './ShopImage.astro';
 import { formatMoney, hasPriceRange, lowestPrice } from '@/lib/shopify/format';
 import type { Product } from '@/lib/shopify/types';
@@ -8,35 +13,68 @@ interface Props {
   product: Product;
   href: string;
   eager?: boolean;
+  /** Fond de la pastille de prix (couleur pop). */
+  tone?: 'paper' | 'washi';
 }
 
-const { product, href, eager } = Astro.props;
+const { product, href, eager, tone = 'paper' } = Astro.props;
 const price = lowestPrice(product);
+const single = product.variants.length === 1 ? product.variants[0] : undefined;
+const quickAdd = single && single.availableForSale ? single : undefined;
+const toneClass = { paper: 'bg-paper', washi: 'bg-washi' }[tone];
 ---
 
 <article class="group relative flex flex-col">
-  <div class="reveal-curtain overflow-hidden">
+  <div class="reveal-curtain relative overflow-hidden">
     <ShopImage
       image={product.images[0]}
       fallbackAlt={product.title}
       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
       eager={eager}
-      class="transition-transform duration-[1600ms] ease-(--ease-soft) group-hover:scale-[1.04]"
+      class="transition-transform duration-700 ease-(--ease-soft) group-hover:scale-[1.03]"
     />
+    {price && (
+      <p class:list={['sticker absolute top-3 left-3', toneClass]}>
+        {hasPriceRange(product) ? `Dès ${formatMoney(price)}` : formatMoney(price)}
+      </p>
+    )}
+    {!product.availableForSale && <p class="sticker bg-paper absolute top-3 right-3">Épuisé</p>}
   </div>
-  <h3 class="font-display mt-6 text-2xl leading-tight md:text-[1.75rem]">
+  <h3 class="mt-5 text-lg leading-tight">
     <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none">
       {product.title}
     </a>
   </h3>
-  <p class="text-ink-muted mt-2 flex items-baseline justify-between gap-4 text-sm">
-    <span>
-      {price && (hasPriceRange(product) ? `À partir de ${formatMoney(price)}` : formatMoney(price))}
-    </span>
-    {!product.availableForSale && <span class="eyebrow">Épuisé</span>}
-  </p>
+  <div class="relative z-10 mt-4 flex flex-wrap items-center gap-3">
+    {quickAdd ? (
+      <>
+        <button
+          type="button"
+          class="btn-pop px-5 py-2.5"
+          data-quick-add={quickAdd.id}
+          aria-label={`Ajouter ${product.title} au panier`}
+        >
+          Ajouter <span aria-hidden="true">+</span>
+        </button>
+        <p class="text-error text-sm" data-quick-status aria-live="polite"></p>
+      </>
+    ) : (
+      <a
+        href={href}
+        class="btn-line px-5 py-2.5"
+        aria-label={`${product.availableForSale ? 'Choisir' : 'Voir'} : ${product.title}`}
+      >
+        {product.availableForSale ? 'Choisir' : 'Voir'} <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
   <span
     aria-hidden="true"
-    class="pointer-events-none absolute -inset-3 hidden outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
+    class="pointer-events-none absolute -inset-3 hidden rounded-[1.5rem] outline-2 outline-(--color-focus) group-has-[a:focus-visible]:block"
   ></span>
 </article>
+
+<script>
+  import { initQuickAdd } from '@/scripts/quick-add';
+  initQuickAdd();
+</script>

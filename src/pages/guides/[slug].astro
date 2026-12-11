@@ -16,7 +16,8 @@ import { photos } from '@/data/photos';
 import { articleSchema } from '@/lib/seo';
 import { getGuides, guideHref, guideProducts, type Guide } from '@/lib/guides';
 import { atelierHref, upcomingSessions, formatDay } from '@/lib/masterclass';
-import { getCatalog, productHref } from '@/lib/shop';
+import { getCatalog, productHref, salesCta, shopIsOpen } from '@/lib/shop';
+import CtaBand from '@/components/ui/CtaBand.astro';
 
 export async function getStaticPaths() {
   const guides = await getGuides();
@@ -93,7 +94,7 @@ const image = ogPhoto
 
   <article class="container-site">
     <div class="grid gap-16 md:grid-cols-12">
-      <div class="prose-kafca prose-motion md:col-span-7">
+      <div class="prose-kaffka prose-motion md:col-span-7">
         <Content />
       </div>
 
@@ -101,14 +102,14 @@ const image = ogPhoto
         <aside aria-labelledby="atelier-lie" class="reveal md:col-span-4 md:col-start-9">
           <div class="border-line bg-washi md:sticky md:top-32 border p-8">
             <p class="eyebrow reveal">Atelier lié</p>
-            <h2 id="atelier-lie" class="font-display mt-4 text-3xl leading-tight">
+            <h2 id="atelier-lie" class="font-display mt-4 text-2xl leading-tight">
               {[linkedAtelier.data.title, linkedAtelier.data.titleItalic].filter(Boolean).join(' ')}
             </h2>
             <p class="text-ink-muted mt-4 text-sm leading-relaxed">{linkedAtelier.data.summary}</p>
             <p class="text-ink-muted mt-4 text-sm">
               {nextSession ? `Prochaine date : ${formatDay(nextSession.start)}` : 'Dates à venir'}
             </p>
-            <a href={atelierHref(linkedAtelier)} class="btn-line mt-8">
+            <a href={atelierHref(linkedAtelier)} class="btn-pop mt-8">
               Voir l’atelier <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -136,4 +137,13 @@ const image = ogPhoto
       </ul>
     </section>
   )}
+
+  <CtaBand
+    title="Tout pour"
+    highlight="bien préparer."
+    primary={
+      shopIsOpen(catalog) ? { label: 'Voir la boutique', href: '/shop/' } : salesCta(catalog)
+    }
+    secondary={{ label: 'Tous les guides', href: '/guides/' }}
+  />
 </BaseLayout>

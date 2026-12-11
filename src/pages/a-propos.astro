@@ -9,11 +9,13 @@ import SectionIntro from '@/components/ui/SectionIntro.astro';
 import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
 import ActivityCard from '@/components/ui/ActivityCard.astro';
 import Photo from '@/components/ui/Photo.astro';
-import SplitText from '@/components/ui/SplitText.astro';
 import { site } from '@/config/site';
 import { about } from '@/data/about';
+import CtaBand from '@/components/ui/CtaBand.astro';
+import { getCatalog, salesCta } from '@/lib/shop';
 
 const complete = about.story !== null;
+const catalog = await getCatalog();
 ---
 
 <BaseLayout
@@ -28,7 +30,7 @@ const complete = about.story !== null;
     eyebrow="À propos"
     title="Du produit au geste,"
     titleItalic="le café de spécialité."
-    lead={`${site.name} réunit un écosystème dédié au café de spécialité : la sélection des cafés, les méthodes d’extraction, l’équipement et la transmission du savoir-faire.`}
+    lead="Sélection, extraction, équipement et transmission."
     photo="cupping"
   />
 
@@ -43,9 +45,6 @@ const complete = about.story !== null;
           <em>les outils, les lieux.</em>
         </h2>
       </div>
-      <p class="ink-words font-display col-span-12 self-end text-[1.7rem] leading-snug md:col-span-5 md:col-start-8 md:text-[2rem]">
-        <SplitText text="Un grand café se joue à chaque étape : le grain choisi, la façon de l’extraire, le matériel qui le permet et le moment où on le partage." />
-      </p>
     </div>
 
     <ol class="mt-16 grid gap-16 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-10">
@@ -62,12 +61,12 @@ const complete = about.story !== null;
           )}
           <span aria-hidden="true" class="bg-line reveal-rule mt-8 block h-px w-full"></span>
           <p
-            class="rise-line font-display text-ink-muted mt-5 overflow-clip text-[3rem] leading-none"
+            class="rise-line font-display text-ink-muted mt-5 overflow-clip text-[2.25rem] leading-none"
             aria-hidden="true"
           >
             <span class="block">{String(i + 1).padStart(2, '0')}</span>
           </p>
-          <h3 class="font-display reveal mt-2 text-[2rem] leading-none">{p.title}</h3>
+          <h3 class="font-display reveal mt-2 text-[1.5rem] leading-none">{p.title}</h3>
           <p class="text-ink-muted reveal mt-4 text-[0.95rem] leading-relaxed">{p.text}</p>
         </li>
       ))}
@@ -76,7 +75,7 @@ const complete = about.story !== null;
 
   <!-- Bandeau décoratif qui dérive au défilement -->
   <div aria-hidden="true" class="mt-section overflow-clip">
-    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none whitespace-nowrap italic">
+    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none font-bold whitespace-nowrap">
       le produit · le geste · les outils · les lieux · le produit · le geste
     </p>
   </div>
@@ -92,10 +91,9 @@ const complete = about.story !== null;
           <em>à partager.</em>
         </h2>
         <p class="text-ink-muted reveal mt-8 leading-relaxed">
-          Cafés de spécialité en grains, coffrets et matériel de préparation : la boutique réunit ce
-          qu’il faut pour retrouver chez soi la tasse goûtée en atelier.
+          Cafés en grains, coffrets et matériel.
         </p>
-        <a href="/shop/" class="btn-line reveal mt-10">
+        <a href="/shop/" class="btn-pop reveal mt-10">
           Voir la boutique <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -131,7 +129,7 @@ const complete = about.story !== null;
           <em>venons.</em>
         </h2>
       </div>
-      <div class="prose-kafca md:col-span-7 md:col-start-6">
+      <div class="prose-kaffka md:col-span-7 md:col-start-6">
         {about.story ? (
           about.story.map((paragraph) => <p>{paragraph}</p>)
         ) : (
@@ -160,4 +158,10 @@ const complete = about.story !== null;
       ))}
     </div>
   </section>
+  <CtaBand
+    title="Envie de"
+    highlight="goûter ?"
+    primary={salesCta(catalog)}
+    secondary={{ label: 'Bloc Nomade', href: '/bloc-nomade/' }}
+  />
 </BaseLayout>

@@ -8,7 +8,7 @@ description: Louez le coffee shop mobile Bloc Nomade pour votre entreprise, votr
 eyebrow: Location du module
 title: Louer Bloc Nomade,
 titleItalic: le coffee shop mobile.
-lead: Installez le module Bloc Nomade le temps qu’il vous faut, dans vos locaux, sur un salon ou dans un lieu de réception.
+lead: 'Le module installé le temps qu’il vous faut : bureaux, salons, lieux de réception.'
 summary: Le module à disposition, pour la durée de votre projet.
 serviceType: Location de coffee shop mobile
 usages:
@@ -16,9 +16,8 @@ usages:
   - Lieux de réception
   - Salons
   - Événements
+photo: merch-bring-life
 visuals:
   - ratio: 3/4
     alt: Le module Bloc Nomade installé dans un espace de travail
 ---
-
-La location vous donne accès au module sans l’acquérir. Durée, conditions et accompagnement sont précisés sur devis, selon votre lieu et votre usage. Vos équipes peuvent également être formées à son utilisation.

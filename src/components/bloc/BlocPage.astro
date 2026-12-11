@@ -1,11 +1,10 @@
 ---
 /**
  * Gabarit commun des pages BLOC NOMADE (concept et offres).
- * - Thème « bloc » (identité propre sous l'en-tête KAFCA).
+ * - Thème « bloc » (identité propre sous l'en-tête KAFFKA).
  * - JSON-LD Service + BreadcrumbList ; FAQPage seulement si FAQ visible.
  * - Sous-navigation et appel au devis : maillage interne exigé par le brief.
  */
-import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/ui/SectionIntro.astro';
 import BlocSubnav from './BlocSubnav.astro';
@@ -13,7 +12,7 @@ import BlocBadge from './BlocBadge.astro';
 import RuledList from '@/components/ui/RuledList.astro';
 import Faq from './Faq.astro';
 import QuoteCta from './QuoteCta.astro';
-import { blocHref, type BlocEntry } from '@/lib/bloc';
+import { BLOC_QUOTE, blocHref, type BlocEntry } from '@/lib/bloc';
 import { serviceSchema } from '@/lib/seo';
 import { site } from '@/config/site';
 
@@ -24,8 +23,8 @@ interface Props {
 }
 
 const { entry, need } = Astro.props;
+const quoteHref = need ? `${BLOC_QUOTE}?besoin=${need}` : BLOC_QUOTE;
 const { data } = entry;
-const { Content } = await render(entry);
 const base = Astro.site ?? new URL(Astro.url.origin);
 const isConcept = entry.id === 'concept';
 const fullTitle = [data.title, data.titleItalic].filter(Boolean).join(' ');
@@ -66,12 +65,11 @@ const breadcrumbs = isConcept
     photo={data.photo}
   >
     <BlocBadge slot="before" class="mb-10 w-28 md:w-36" />
-    <div
-      class="text-ink-muted anim-fade mt-8 max-w-prose leading-relaxed"
-      style={{ '--delay': '800ms' }}
-    >
-      <Content />
-    </div>
+    <p class="anim-fade mt-10 flex flex-wrap gap-4" style={{ '--delay': '700ms' }}>
+      <a href={quoteHref} class="btn-pop">
+        Demander un devis <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </SectionIntro>
 
   <slot name="after-intro" />

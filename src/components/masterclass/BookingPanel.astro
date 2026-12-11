@@ -36,7 +36,7 @@ const contact = contactLink();
         const place = sessionPlace(atelier, s);
         return (
           <li class="border-line border-b py-5">
-            <p class="font-display text-2xl leading-tight first-letter:uppercase">
+            <p class="font-display text-xl leading-tight first-letter:uppercase">
               <time datetime={s.start}>{formatDay(s.start)}</time>
             </p>
             <p class="text-ink-muted mt-1 text-sm">
@@ -64,7 +64,7 @@ const contact = contactLink();
     </ol>
   ) : (
     <div class="mt-4">
-      <p class="font-display text-3xl leading-tight">
+      <p class="font-display text-2xl leading-tight">
         Dates <em>à venir.</em>
       </p>
       <p class="text-ink-muted mt-3 text-sm leading-relaxed">

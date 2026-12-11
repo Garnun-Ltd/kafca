@@ -302,7 +302,9 @@ const error = 'mt-2 text-sm text-error empty:hidden';
       }
       clear();
       // Point d'accroche pour la mesure d'audience (outil à choisir).
-      form.dispatchEvent(new CustomEvent('kafca:track', { bubbles: true, detail: 'devis_submit' }));
+      form.dispatchEvent(
+        new CustomEvent('kaffka:track', { bubbles: true, detail: 'devis_submit' }),
+      );
     });
   }
 </script>

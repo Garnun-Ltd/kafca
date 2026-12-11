@@ -8,7 +8,7 @@ description: Achetez le module Bloc Nomade, un coffee shop mobile et compact pou
 eyebrow: Vente du module
 title: Acquérir Bloc Nomade,
 titleItalic: votre coffee shop mobile.
-lead: 'Faites de Bloc Nomade votre propre coffee shop : un module compact, opérationnel dans différents lieux, pour votre entreprise ou votre activité.'
+lead: 'Bloc Nomade devient votre propre coffee shop mobile.'
 summary: Le module devient le vôtre, avec l’accompagnement associé.
 serviceType: Vente de coffee shop mobile
 usages:
@@ -16,9 +16,8 @@ usages:
   - Lieux de réception
   - Espaces de travail
   - Activité commerciale
+photo: merch-drink
 visuals:
   - ratio: 3/4
     alt: Vue détaillée du module Bloc Nomade
 ---
-
-L’achat du module s’accompagne, si vous le souhaitez, d’une formation de vos équipes à son utilisation et aux gestes métier. La configuration, les conditions de vente et les garanties sont précisées sur devis.

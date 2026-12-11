@@ -89,7 +89,7 @@ describe('validateDevis', () => {
 describe('fonction serveur /api/devis', () => {
   const post = (fields: Record<string, string>) =>
     handler(
-      new Request('https://kafca.example/api/devis', {
+      new Request('https://kaffka.example/api/devis', {
         method: 'POST',
         body: new URLSearchParams(fields),
       }),
@@ -98,7 +98,7 @@ describe('fonction serveur /api/devis', () => {
   afterEach(() => mock.restoreAll());
 
   it('refuse les méthodes autres que POST', async () => {
-    const res = await handler(new Request('https://kafca.example/api/devis'));
+    const res = await handler(new Request('https://kaffka.example/api/devis'));
     assert.equal(res.status, 405);
   });
 
@@ -111,10 +111,10 @@ describe('fonction serveur /api/devis', () => {
     const res = await post({ ...valid, date: '2099-01-01' });
 
     assert.equal(res.status, 303);
-    assert.equal(res.headers.get('Location'), 'https://kafca.example/bloc-nomade/devis/merci/');
+    assert.equal(res.headers.get('Location'), 'https://kaffka.example/bloc-nomade/devis/merci/');
     assert.equal(fetchMock.mock.callCount(), 1);
     const [url, init] = fetchMock.mock.calls[0].arguments as [URL, RequestInit];
-    assert.equal(String(url), 'https://kafca.example/');
+    assert.equal(String(url), 'https://kaffka.example/');
     const sent = new URLSearchParams(String(init.body));
     assert.equal(sent.get('form-name'), 'devis');
     assert.equal(sent.get('email'), valid.email);
@@ -138,7 +138,7 @@ describe('fonction serveur /api/devis', () => {
   it('ignore silencieusement les robots (pot de miel rempli)', async () => {
     const fetchMock = mock.method(globalThis, 'fetch', async () => new Response(''));
     const res = await post({ ...valid, date: '2099-01-01', 'bot-field': 'spam' });
-    assert.equal(res.headers.get('Location'), 'https://kafca.example/bloc-nomade/devis/merci/');
+    assert.equal(res.headers.get('Location'), 'https://kaffka.example/bloc-nomade/devis/merci/');
     assert.equal(fetchMock.mock.callCount(), 0);
   });
 
@@ -148,7 +148,7 @@ describe('fonction serveur /api/devis', () => {
     const res = await post({ ...valid, date: '2099-01-01' });
     assert.equal(
       res.headers.get('Location'),
-      'https://kafca.example/bloc-nomade/devis/?erreur=envoi#formulaire',
+      'https://kaffka.example/bloc-nomade/devis/?erreur=envoi#formulaire',
     );
   });
 });

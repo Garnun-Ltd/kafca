@@ -9,9 +9,15 @@ import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
 import GuideCard from '@/components/guides/GuideCard.astro';
 import { site } from '@/config/site';
 import { getGuides } from '@/lib/guides';
+import CtaBand from '@/components/ui/CtaBand.astro';
+import { getCatalog, salesCta, shopIsOpen } from '@/lib/shop';
 
 const guides = await getGuides();
 const anyReviewed = guides.some((g) => g.data.relu);
+const catalog = await getCatalog();
+const primary = shopIsOpen(catalog)
+  ? { label: 'Acheter le matériel', href: '/shop/' }
+  : salesCta(catalog);
 ---
 
 <BaseLayout
@@ -27,7 +33,7 @@ const anyReviewed = guides.some((g) => g.data.relu);
     eyebrow="Guides · Recettes et méthodes"
     title="Les guides,"
     titleItalic="du grain à la tasse."
-    lead="Des recettes et des repères pour préparer un café de spécialité chez soi : méthodes douces, ratios, mouture. Chaque guide renvoie vers l’atelier et le matériel correspondants."
+    lead="Recettes et repères pour préparer un café de spécialité chez soi."
     photo="v60"
   />
 
@@ -46,8 +52,14 @@ const anyReviewed = guides.some((g) => g.data.relu);
 
   <!-- Bandeau décoratif qui dérive au défilement -->
   <div aria-hidden="true" class="overflow-clip pb-section">
-    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none whitespace-nowrap italic">
+    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none font-bold whitespace-nowrap">
       ratio · mouture · température · temps · ratio · mouture · température · temps
     </p>
   </div>
+  <CtaBand
+    title="Passer"
+    highlight="à la pratique."
+    primary={primary}
+    secondary={{ label: 'Les ateliers', href: '/masterclass/' }}
+  />
 </BaseLayout>

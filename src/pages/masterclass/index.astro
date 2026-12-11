@@ -12,7 +12,7 @@ import { site } from '@/config/site';
 
 <BaseLayout
   title="Ateliers café et cours barista à Paris"
-  description="Les masterclasses KAFCA : ateliers slow coffee (V60, Chemex) et espresso pour découvrir le café de spécialité et maîtriser les gestes essentiels."
+  description={`Les masterclasses ${site.name} : ateliers slow coffee (V60, Chemex) et espresso pour découvrir le café de spécialité et maîtriser les gestes essentiels.`}
   breadcrumbs={[{ name: 'Masterclass' }]}
   image={site.ogImages.masterclass}
 >
@@ -21,10 +21,15 @@ import { site } from '@/config/site';
     title="Masterclass,"
     titleItalic="apprendre les gestes du café."
     photo="cupping"
-    lead="Des ateliers pour découvrir le café de spécialité, comprendre les méthodes d’extraction et pratiquer les gestes essentiels : slow coffee avec V60 et Chemex, ou espresso à la maison."
+    lead="Slow coffee ou espresso : des ateliers pour pratiquer les gestes du café."
     visualAlt="Participants d’une masterclass autour d’un comptoir de préparation"
   >
-    <p class="text-ink-muted anim-fade mt-8 max-w-prose text-sm" style={{ '--delay': '800ms' }}>
+    <p class="anim-fade mt-10" style={{ '--delay': '700ms' }}>
+      <a href="#ateliers" class="btn-pop">
+        Choisir un atelier <span aria-hidden="true">↓</span>
+      </a>
+    </p>
+    <p class="text-ink-muted anim-fade mt-6 max-w-prose text-sm" style={{ '--delay': '800ms' }}>
       La réservation se fait sur Luma, depuis la fiche de chaque atelier.
     </p>
   </SectionIntro>
@@ -44,10 +49,9 @@ import { site } from '@/config/site';
       </h2>
       <div class="md:col-span-6 md:col-start-7">
         <p class="text-ink-muted reveal leading-relaxed">
-          Vous souhaitez former une équipe à la préparation du café, sur son lieu de travail ou
-          autour du module Bloc Nomade ? La formation des équipes se demande sur devis.
+          Former une équipe à la préparation du café : sur devis.
         </p>
-        <a href="/bloc-nomade/formation/" class="btn-line reveal mt-8">
+        <a href="/bloc-nomade/formation/" class="btn-pop reveal mt-8">
           Formation des équipes <span aria-hidden="true">→</span>
         </a>
       </div>

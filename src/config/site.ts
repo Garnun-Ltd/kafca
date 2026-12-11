@@ -1,7 +1,7 @@
 import type { PhotoKey } from '@/data/photos';
 
 /**
- * Configuration centrale du site KAFCA.
+ * Configuration centrale du site KAFFKA.
  *
  * Règle n° 4 du brief : le nom de marque, le domaine, la baseline et les
  * réseaux sociaux vivent ICI et nulle part ailleurs. Aucune page ne doit
@@ -33,13 +33,15 @@ export interface Activity {
 }
 
 export const site = {
-  /** TODO(client) : nom de marque non validé (disponibilité à vérifier). */
-  name: 'KAFCA',
+  /** Nom de marque validé par la consultante (décembre 2026). */
+  name: 'KAFFKA',
+  /** Domaine acheté : URL canonique de production (PUBLIC_SITE_URL dans Netlify). */
+  url: 'https://www.kaffka.shop',
   /** TODO(client) : baseline de travail, reprise du cahier des charges. */
   tagline: 'Specialty coffee · Brewing · Culture',
   /** Description par défaut, utilisée en repli pour la meta description. */
   description:
-    'KAFCA, l’écosystème du café de spécialité : boutique de cafés et de matériel, coffee shop mobile BLOC NOMADE et masterclasses autour des méthodes d’extraction.',
+    'KAFFKA, l’écosystème du café de spécialité : boutique de cafés et de matériel, coffee shop mobile BLOC NOMADE et masterclasses autour des méthodes d’extraction.',
   /** Zone d'activité affichée en pied de page (brief section 1). */
   area: 'Paris · Île-de-France',
   locale: 'fr_FR',
@@ -49,7 +51,7 @@ export const site = {
    * Gabarit de <title>. %s est remplacé par le titre de la page.
    * L'accueil utilise son titre tel quel.
    */
-  titleTemplate: '%s · KAFCA',
+  titleTemplate: '%s · KAFFKA',
 
   /**
    * Image Open Graph par défaut (1200 × 630).
@@ -59,7 +61,7 @@ export const site = {
     src: '/og/default.png',
     width: 1200,
     height: 630,
-    alt: 'KAFCA, café de spécialité',
+    alt: 'KAFFKA, café de spécialité',
   },
 
   /** Images Open Graph de section (1200 × 630), tirées des visuels du client. */

@@ -10,10 +10,10 @@ title: 'Cookies et stockage local'
 
 Le site n’utilise que des éléments strictement nécessaires à son fonctionnement. Ils ne demandent pas de consentement préalable et aucun bandeau n’est donc affiché.
 
-| Nom                   | Type           | Rôle                                                                                       | Durée                                 |
-| --------------------- | -------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
-| `__Host-kafca-panier` | Cookie         | Retrouver votre panier Shopify d’une page à l’autre. Illisible par les scripts de la page. | 14 jours                              |
-| `kafca:panier:compte` | Stockage local | Afficher le nombre d’articles du panier dans l’en-tête.                                    | Jusqu’à suppression par le navigateur |
+| Nom                    | Type           | Rôle                                                                                       | Durée                                 |
+| ---------------------- | -------------- | ------------------------------------------------------------------------------------------ | ------------------------------------- |
+| `__Host-kaffka-panier` | Cookie         | Retrouver votre panier Shopify d’une page à l’autre. Illisible par les scripts de la page. | 14 jours                              |
+| `kaffka:panier:compte` | Stockage local | Afficher le nombre d’articles du panier dans l’en-tête.                                    | Jusqu’à suppression par le navigateur |
 
 Ces deux éléments n’existent qu’après un ajout au panier.
 

@@ -139,3 +139,12 @@ export const shopIsOpen = (catalog: Catalog) => catalog.products.size > 0;
 /** Libellé de repli d'une collection (src/data/shop.ts). */
 export const collectionLabel = (c: Collection) =>
   launchCollections.find((l) => l.handle === c.handle)?.label ?? c.title;
+
+/**
+ * Appel à l'action commercial principal : la boutique si elle a des produits,
+ * sinon la demande de devis Bloc Nomade (jamais un lien vers une boutique vide).
+ */
+export const salesCta = (catalog: Catalog) =>
+  shopIsOpen(catalog)
+    ? { label: 'Acheter', href: '/shop/' }
+    : { label: 'Demander un devis', href: '/bloc-nomade/devis/' };

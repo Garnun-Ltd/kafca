@@ -7,7 +7,7 @@ description: Bar à café mobile pour vos événements d’entreprise, salons, l
 eyebrow: Prestations café
 title: Le bar à café
 titleItalic: de vos événements.
-lead: Bloc Nomade installe un coffee shop complet le temps de votre événement, et sert un café de spécialité à vos invités, avec ou sans barista selon la formule.
+lead: 'Un coffee shop complet le temps de votre événement, avec ou sans barista.'
 summary: Un coffee shop éphémère pour vos événements, avec ou sans barista.
 serviceType: Bar à café événementiel
 usages:
@@ -23,5 +23,3 @@ visuals:
   - ratio: 3/4
     alt: Un barista Bloc Nomade servant des cafés lors d’un événement
 ---
-
-Salon professionnel, lancement, séminaire ou réception : le module s’intègre au lieu et à votre format. Chaque prestation est construite sur mesure à partir de votre demande de devis : date, lieu, nombre de personnes et formule de service.
