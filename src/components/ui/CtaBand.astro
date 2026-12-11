@@ -1,0 +1,44 @@
+---
+/**
+ * Bandeau d'appel à l'action : titre court, bouton principal, bouton secondaire.
+ * Placé en fin de page pour qu'aucune page ne se termine sans suite.
+ */
+interface Link {
+  label: string;
+  href: string;
+}
+interface Props {
+  title: string;
+  /** Seconde partie du titre, soulignée. */
+  highlight?: string;
+  text?: string;
+  primary: Link;
+  secondary?: Link;
+  id?: string;
+}
+const { title, highlight, text, primary, secondary, id = 'suite' } = Astro.props;
+---
+
+<section aria-labelledby={id} class="container-site pt-section">
+  <div
+    class="border-ink bg-washi flex flex-col gap-8 rounded-(--radius-card) border-2 p-8 md:flex-row md:items-center md:justify-between md:p-12"
+    style={{ boxShadow: '6px 6px 0 var(--color-ink)' }}
+  >
+    <div class="max-w-xl">
+      <h2 id={id} class="text-title">
+        {title} {highlight && <em>{highlight}</em>}
+      </h2>
+      {text && <p class="mt-4">{text}</p>}
+    </div>
+    <div class="flex flex-wrap gap-4">
+      <a href={primary.href} class="btn-pop">
+        {primary.label} <span aria-hidden="true">→</span>
+      </a>
+      {secondary && (
+        <a href={secondary.href} class="btn-line">
+          {secondary.label}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

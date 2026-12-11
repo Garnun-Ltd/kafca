@@ -9,9 +9,15 @@ import IncompleteBanner from '@/components/ui/IncompleteBanner.astro';
 import GuideCard from '@/components/guides/GuideCard.astro';
 import { site } from '@/config/site';
 import { getGuides } from '@/lib/guides';
+import CtaBand from '@/components/ui/CtaBand.astro';
+import { getCatalog, salesCta, shopIsOpen } from '@/lib/shop';
 
 const guides = await getGuides();
 const anyReviewed = guides.some((g) => g.data.relu);
+const catalog = await getCatalog();
+const primary = shopIsOpen(catalog)
+  ? { label: 'Acheter le matériel', href: '/shop/' }
+  : salesCta(catalog);
 ---
 
 <BaseLayout
@@ -50,4 +56,10 @@ const anyReviewed = guides.some((g) => g.data.relu);
       ratio · mouture · température · temps · ratio · mouture · température · temps
     </p>
   </div>
+  <CtaBand
+    title="Passer"
+    highlight="à la pratique."
+    primary={primary}
+    secondary={{ label: 'Les ateliers', href: '/masterclass/' }}
+  />
 </BaseLayout>

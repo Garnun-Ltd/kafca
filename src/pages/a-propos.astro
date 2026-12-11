@@ -11,8 +11,11 @@ import ActivityCard from '@/components/ui/ActivityCard.astro';
 import Photo from '@/components/ui/Photo.astro';
 import { site } from '@/config/site';
 import { about } from '@/data/about';
+import CtaBand from '@/components/ui/CtaBand.astro';
+import { getCatalog, salesCta } from '@/lib/shop';
 
 const complete = about.story !== null;
+const catalog = await getCatalog();
 ---
 
 <BaseLayout
@@ -90,7 +93,7 @@ const complete = about.story !== null;
         <p class="text-ink-muted reveal mt-8 leading-relaxed">
           Cafés en grains, coffrets et matériel.
         </p>
-        <a href="/shop/" class="btn-line reveal mt-10">
+        <a href="/shop/" class="btn-pop reveal mt-10">
           Voir la boutique <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -155,4 +158,10 @@ const complete = about.story !== null;
       ))}
     </div>
   </section>
+  <CtaBand
+    title="Envie de"
+    highlight="goûter ?"
+    primary={salesCta(catalog)}
+    secondary={{ label: 'Bloc Nomade', href: '/bloc-nomade/' }}
+  />
 </BaseLayout>

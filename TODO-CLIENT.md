@@ -120,8 +120,8 @@ Liste générée le 11 décembre 2026 par `npm run todo:client`. Ne pas modifier
 
 ### `src/pages/a-propos.astro`
 
-- [ ] L135 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
+- [ ] L138 — `<strong>À compléter —` : : l’histoire de la marque, les personnes
 
 ### `src/styles/global.css`
 
-- [ ] L37 — valeurs à remplacer par l'identité BLOC NOMADE.
+- [ ] L35 — valeurs à remplacer par l'identité BLOC NOMADE.

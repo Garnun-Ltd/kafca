@@ -14,9 +14,9 @@ import type { PhotoKey } from '@/data/photos';
  * `tone` : couleur du bandeau de la tuile (palette pop rétro).
  */
 export const launchCollections = [
-  { handle: 'cafes', label: 'Cafés', photo: 'ministerio-pacamara-89', tone: 'bg-tangerine' },
-  { handle: 'extraction-douce', label: 'Extraction douce', photo: 'v60', tone: 'bg-sky' },
-  { handle: 'equipement', label: 'Équipement', photo: 'carafe', tone: 'bg-sun' },
+  { handle: 'cafes', label: 'Cafés', photo: 'ministerio-pacamara-89', tone: 'bg-sky' },
+  { handle: 'extraction-douce', label: 'Extraction douce', photo: 'v60', tone: 'bg-washi' },
+  { handle: 'equipement', label: 'Équipement', photo: 'carafe', tone: 'bg-sky' },
   { handle: 'kits', label: 'Kits', photo: 'coffret-experience', tone: 'bg-washi' },
 ] as const satisfies readonly { handle: string; label: string; photo: PhotoKey; tone: string }[];
 

@@ -420,6 +420,21 @@ Demande de la consultante : le site doit vendre (e-commerce en avant), sans ital
 - **Réassurance factuelle uniquement** : torréfacteurs nommés, paiement Shopify, guides. Pas de promesse de livraison, de délai ni de retour tant que le client ne les a pas fournis.
 - **Pied de page** sombre (ink), signature en orange.
 
+### Décembre 2026 — sans couleurs chaudes, plus d'appels à l'action
+
+- **Jaune et orange retirés** (demande de la consultante). Palette : crème (paper, washi), encre, bleu ciel (sky `#bfe0f7`). Accent texte bleu profond `#1d5a85` (≈ 7:1). `btn-pop`, surligneur des titres, signature du pied de page et pastilles passent en bleu ciel. Cela remplace tangerine et sun de l'entrée précédente.
+- **Menu, page en cours** : pastille bleue bordée d'encre sur le lien actif (desktop) et fond bleu (mobile), avec `aria-current`. Correctifs :
+  - le soulignement ne s'affichait pas, car les lettres découpées sont en `inline-block` ;
+  - « Shop » était toujours mis en avant ;
+  - le menu mobile n'avait aucun repère ;
+  - le chemin est normalisé avec un slash final.
+- **Appels à l'action** :
+  - bouton principal dans l'en-tête et dans le menu mobile : `salesCta()` (`src/lib/shop.ts`) renvoie « Acheter » si la boutique a des produits, sinon « Demander un devis » ;
+  - bouton « Demander un devis » dans l'en-tête de chaque page Bloc ;
+  - « Choisir un atelier » sur Masterclass ;
+  - « Voir les cafés » sur la boutique ;
+  - bandeau `CtaBand` en fin d'accueil, d'À propos, de l'index des guides et de chaque guide.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

@@ -47,6 +47,19 @@ const tiles = collections.flatMap((c) => {
     visualAlt="Sachets de café et matériel de préparation sur un plan de travail"
     photo="ministerio-caturra"
   >
+    {collections.length > 0 && (
+      <p class="anim-fade mt-10 flex flex-wrap gap-4" style={{ '--delay': '700ms' }}>
+        <a href={collectionHref(collections[0]!)} class="btn-pop">
+          {collections[0]!.handle === 'cafes'
+            ? 'Voir les cafés'
+            : `Voir ${collectionLabel(collections[0]!)}`}{' '}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="#collections" class="btn-line">
+          Toutes les catégories
+        </a>
+      </p>
+    )}
     {collections.length === 0 && (
       <p class="border-line text-ink-muted anim-fade mt-10 border-l-2 pl-4 text-sm">
         La boutique ouvre prochainement.

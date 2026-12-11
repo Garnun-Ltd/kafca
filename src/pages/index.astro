@@ -17,6 +17,7 @@ import BlocMark from '@/components/bloc/BlocMark.astro';
 import { site } from '@/config/site';
 import { launchCollections } from '@/data/shop';
 import CategoryTiles from '@/components/shop/CategoryTiles.astro';
+import CtaBand from '@/components/ui/CtaBand.astro';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { atelierHref, formatDay, getAteliers, upcomingSessions } from '@/lib/masterclass';
 import {
@@ -25,6 +26,7 @@ import {
   getCatalog,
   productHref,
   shopIsOpen,
+  salesCta,
 } from '@/lib/shop';
 import type { Product } from '@/lib/shopify/types';
 
@@ -54,7 +56,7 @@ for (const c of catalog.collections) {
   }
   if (picks.length === 4) break;
 }
-const cardTones = ['sun', 'sky', 'tangerine', 'sun'] as const;
+const cardTones = ['sky', 'paper', 'sky', 'paper'] as const;
 
 // Prochain atelier daté (mis en avant seulement s'il existe une vraie date).
 const ateliers = (await getAteliers()).filter((a) => !a.data.draft);
@@ -100,7 +102,7 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
       />
       <p
         aria-hidden="true"
-        class="bg-sun border-ink absolute -bottom-5 -left-4 flex size-28 rotate-[-12deg] items-center justify-center rounded-full border-2 text-center text-[0.72rem] leading-tight font-extrabold tracking-[0.04em] uppercase md:size-32"
+        class="bg-sky border-ink absolute -bottom-5 -left-4 flex size-28 rotate-[-12deg] items-center justify-center rounded-full border-2 text-center text-[0.72rem] leading-tight font-extrabold tracking-[0.04em] uppercase md:size-32"
       >
         Cafés
         <br />
@@ -225,14 +227,14 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
                 {bloc.name}
               </span>
             </span>
-            <span class="btn-pop self-start">Demander un devis</span>
+            <span class="btn-line self-start">Demander un devis</span>
           </span>
         </a>
       )}
       {masterclass && (
         <a
           href={masterclass.href}
-          class="group bg-sun border-ink grid overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
+          class="group bg-washi border-ink grid overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
           style={{ boxShadow: '6px 6px 0 var(--color-ink)' }}
         >
           {masterclass.photo && (
@@ -272,4 +274,12 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
       </p>
     )}
   </section>
+
+  <CtaBand
+    id="commencer"
+    title="On commence"
+    highlight="par quoi ?"
+    primary={salesCta(catalog)}
+    secondary={{ label: 'Les ateliers', href: '/masterclass/' }}
+  />
 </BaseLayout>

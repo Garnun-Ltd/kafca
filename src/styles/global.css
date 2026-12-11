@@ -24,12 +24,10 @@
   --color-ink-muted: #4d463e; /* texte secondaire, contraste ≈ 8,9:1 (AA) */
   --color-line: #e8d9bf; /* filets discrets */
   --color-placeholder: #f1e4cc; /* blocs remplaçant les photos */
-  --color-tangerine: #ff6b2c; /* pop : boutons d'achat, pastilles (texte encre) */
   --color-sky: #bfe0f7; /* pop : aplats (visuel « Drink ») */
-  --color-sun: #ffd23f; /* pop : surligneur, bandeau défilant */
-  --color-sand: #ff6b2c; /* décor (signature du pied de page) */
+  --color-sand: #bfe0f7; /* décor (filets, signature du pied de page) */
   --color-sage: #bfe0f7; /* décor (vapeur, repères) */
-  --color-accent: #b8441a; /* orange brûlé pour du texte, contraste ≈ 5,4:1 */
+  --color-accent: #1d5a85; /* bleu profond pour du texte, contraste ≈ 7:1 */
   --color-focus: #1d4ed8; /* anneau de focus clavier */
   --color-error: #9b1c1c; /* erreurs de formulaire, contraste ≈ 7,9:1 */
 
@@ -165,7 +163,7 @@
       background-color 0.3s;
   }
   .btn-pop {
-    @apply bg-tangerine;
+    @apply bg-sky;
   }
   .btn-line:hover,
   .btn-pop:hover {
@@ -192,10 +190,10 @@
   /* Cadre des visuels : coins arrondis et bordure encre. */
   /* Fonds sombres : ombre des boutons et focus clavier en jaune. */
   .on-dark {
-    --btn-shadow: var(--color-sun);
+    --btn-shadow: var(--color-sky);
   }
   .on-dark :focus-visible {
-    outline-color: var(--color-sun);
+    outline-color: var(--color-sky);
   }
 
   .media-frame {
@@ -539,7 +537,7 @@
 .ink-underline {
   /* Surligneur jaune pop sous la seconde ligne des titres. */
   --mark-h: 0.38em;
-  background-image: linear-gradient(var(--color-sun), var(--color-sun));
+  background-image: linear-gradient(var(--color-sky), var(--color-sky));
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 100% var(--mark-h);

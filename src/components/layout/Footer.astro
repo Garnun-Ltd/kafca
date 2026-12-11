@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
       <p class="font-display text-[1.9rem] leading-none font-extrabold tracking-[0.04em] md:text-5xl">
         {site.name}
       </p>
-      <p class="sticker bg-sun text-ink mt-6">{site.tagline}</p>
+      <p class="sticker bg-sky text-ink mt-6">{site.tagline}</p>
       <p class="mt-8">
         <a href="/shop/" class="btn-pop">
           Aller à la boutique <span aria-hidden="true">→</span>
@@ -24,7 +24,7 @@ const year = new Date().getFullYear();
 
     <nav aria-label="Pied de page" class="grid gap-12 sm:grid-cols-2 md:col-span-6">
       <div>
-        <p class="mb-6 text-xs font-bold tracking-[0.2em] text-sun uppercase">Univers</p>
+        <p class="mb-6 text-xs font-bold tracking-[0.2em] text-sky uppercase">Univers</p>
         <ul class="border-paper/25 border-t">
           {main.map((l) => (
             <li class="border-paper/25 border-b">
@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
                 <span>{l.label}</span>
                 <span
                   aria-hidden="true"
-                  class="bg-tangerine inline-block h-0.5 w-3 transition-all duration-700 ease-(--ease-soft) group-hover:w-8"
+                  class="bg-sky inline-block h-0.5 w-3 transition-all duration-700 ease-(--ease-soft) group-hover:w-8"
                 />
               </a>
             </li>
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
       </div>
       {(secondary.length > 0 || socials.length > 0) && (
         <div>
-          <p class="mb-6 text-xs font-bold tracking-[0.2em] text-sun uppercase">Informations</p>
+          <p class="mb-6 text-xs font-bold tracking-[0.2em] text-sky uppercase">Informations</p>
           <ul class="border-paper/25 border-t">
             {secondary.map((l) => (
               <li class="border-paper/25 border-b">
@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
   </div>
   <!-- Signature : les lettres montent une à une quand le pied de page arrive. -->
   <div aria-hidden="true" class="container-site">
-    <p class="rise-word font-display text-tangerine font-extrabold overflow-clip text-center text-[clamp(3rem,13vw,13rem)] leading-[0.95] tracking-[0.04em] pl-[0.04em] whitespace-nowrap">
+    <p class="rise-word font-display text-sky font-extrabold overflow-clip text-center text-[clamp(3rem,13vw,13rem)] leading-[0.95] tracking-[0.04em] pl-[0.04em] whitespace-nowrap">
       <SplitText text={site.name} by="char" decorative />
     </p>
   </div>

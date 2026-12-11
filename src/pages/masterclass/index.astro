@@ -24,7 +24,12 @@ import { site } from '@/config/site';
     lead="Slow coffee ou espresso : des ateliers pour pratiquer les gestes du café."
     visualAlt="Participants d’une masterclass autour d’un comptoir de préparation"
   >
-    <p class="text-ink-muted anim-fade mt-8 max-w-prose text-sm" style={{ '--delay': '800ms' }}>
+    <p class="anim-fade mt-10" style={{ '--delay': '700ms' }}>
+      <a href="#ateliers" class="btn-pop">
+        Choisir un atelier <span aria-hidden="true">↓</span>
+      </a>
+    </p>
+    <p class="text-ink-muted anim-fade mt-6 max-w-prose text-sm" style={{ '--delay': '800ms' }}>
       La réservation se fait sur Luma, depuis la fiche de chaque atelier.
     </p>
   </SectionIntro>
@@ -46,7 +51,7 @@ import { site } from '@/config/site';
         <p class="text-ink-muted reveal leading-relaxed">
           Former une équipe à la préparation du café : sur devis.
         </p>
-        <a href="/bloc-nomade/formation/" class="btn-line reveal mt-8">
+        <a href="/bloc-nomade/formation/" class="btn-pop reveal mt-8">
           Formation des équipes <span aria-hidden="true">→</span>
         </a>
       </div>
