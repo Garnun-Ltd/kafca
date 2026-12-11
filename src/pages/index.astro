@@ -9,7 +9,6 @@
  * faits vérifiables sont affichés.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Marquee from '@/components/ui/Marquee.astro';
 import SplitText from '@/components/ui/SplitText.astro';
 import Photo from '@/components/ui/Photo.astro';
 import ProductCard from '@/components/shop/ProductCard.astro';
@@ -56,7 +55,6 @@ for (const c of catalog.collections) {
   }
   if (picks.length === 4) break;
 }
-const cardTones = ['paper', 'paper', 'paper', 'paper'] as const;
 
 // Prochain atelier daté (mis en avant seulement s'il existe une vraie date).
 const ateliers = (await getAteliers()).filter((a) => !a.data.draft);
@@ -77,7 +75,7 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
   <!-- Hero : promesse courte et appel à l'achat ---------------------------->
   <section class="container-site grid items-center gap-10 py-10 md:py-16 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-7">
-      <p class="sticker bg-sky anim-fade">{site.tagline}</p>
+      <p class="eyebrow anim-fade">{site.tagline}</p>
       <h1 class="text-display mt-8">
         <SplitText text="Le café de spécialité." pieceClass="anim-word" />
       </h1>
@@ -100,29 +98,8 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
         sizes="(min-width: 1024px) 40vw, 100vw"
         eager
       />
-      <p
-        aria-hidden="true"
-        class="bg-brand text-on-brand absolute -bottom-5 -left-4 flex size-28 rotate-[-12deg] items-center justify-center rounded-full text-center text-[0.72rem] leading-tight font-extrabold tracking-[0.04em] uppercase md:size-32"
-      >
-        Cafés
-        <br />
-        Matériel
-        <br />
-        Kits
-      </p>
     </div>
   </section>
-
-  <Marquee
-    items={[
-      'Cafés de spécialité',
-      'Extraction douce',
-      'Équipement',
-      'Kits',
-      'Ateliers',
-      'Bloc Nomade',
-    ]}
-  />
 
   <!-- Acheter par catégorie ------------------------------------------------>
   <section aria-labelledby="categories" class="container-site pt-section">
@@ -143,7 +120,7 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
           {catalog.source === 'fixtures' && (
-            <p class="sticker bg-paper reveal mb-4">Produits d’exemple fictifs</p>
+            <p class="eyebrow reveal mb-4">Produits d’exemple fictifs</p>
           )}
           <h2 id="selection" class="text-title reveal">
             La <em>sélection</em>
@@ -154,13 +131,9 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
         </a>
       </div>
       <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">
-        {picks.map((p, i) => (
+        {picks.map((p) => (
           <li>
-            <ProductCard
-              product={p}
-              href={productHref(catalog, p.handle)!}
-              tone={cardTones[i % cardTones.length]}
-            />
+            <ProductCard product={p} href={productHref(catalog, p.handle)!} />
           </li>
         ))}
       </ul>
@@ -208,7 +181,7 @@ const masterclass = site.activities.find((a) => a.id === 'masterclass');
       {bloc && (
         <a
           href={bloc.href}
-          class="group bg-sky theme-bloc grid overflow-hidden rounded-(--radius-card) transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
+          class="group bg-washi theme-bloc grid overflow-hidden rounded-(--radius-card) transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
         >
           {bloc.photo && (
             <Photo

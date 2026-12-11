@@ -450,6 +450,24 @@ Demande de la consultante : le site doit vendre (e-commerce en avant), sans ital
 - **Aperçus des palettes** comparées (5465ff, 5aa9e6, 03045e/0077b6) : générés en surchargeant les trois variables. 5aa9e6 échoue au contraste AA pour du texte sur blanc.
 - Remplace les palettes des deux entrées précédentes.
 
+### Décembre 2026 — blanc et bleu Klein subtil, sobriété e-commerce
+
+Références de la consultante : Apple et Fève Coffee (sobre, orienté achat). Les palettes pastel et les autres bleus ont été présentés en aperçu, non retenus.
+
+- **Le bleu Klein ne sert qu'à l'action** :
+  - boutons principaux (`btn-pop`) ;
+  - page en cours du menu (pastille bleu très clair, texte bleu) ;
+  - compteur du panier, repères de la réassurance.
+- **Surfaces** : blanc, et un gris très clair tiré de l'encre (`washi`, 4 %) pour le pied de page, les cartes, les tuiles, les bandeaux d'action et les boutons secondaires. Plus aucun grand aplat bleu.
+- **Boutons** : pilule en aplat, casse normale, 15 px, graisse 600 ; ni contour ni ombre.
+- **Titres** : seconde partie en gris (`ink-muted`), sans soulignement.
+- **Retirés** :
+  - bandeau défilant (`Marquee`) ;
+  - pastille ronde inclinée du hero ;
+  - étiquettes en pastille remplacées par des étiquettes texte (`eyebrow`).
+- Signature du pied de page en gris très clair.
+- Toujours trois couleurs (blanc `#ffffff`, encre `#111111`, bleu Klein `#002fa7`), le reste dérivé. Remplace les choix de couleurs des entrées précédentes.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

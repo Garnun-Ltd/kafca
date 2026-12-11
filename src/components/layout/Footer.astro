@@ -8,13 +8,13 @@ const socials = Object.entries(site.social).filter(([, url]) => url.length > 0);
 const year = new Date().getFullYear();
 ---
 
-<footer class="on-dark bg-brand text-on-brand mt-section">
+<footer class="bg-washi text-ink mt-section">
   <div class="container-site grid gap-14 pt-20 pb-16 md:grid-cols-12 md:pt-28">
     <div class="md:col-span-6">
       <p class="font-display text-[1.9rem] leading-none font-extrabold tracking-[0.04em] md:text-5xl">
         {site.name}
       </p>
-      <p class="sticker bg-paper text-ink mt-6">{site.tagline}</p>
+      <p class="eyebrow mt-6">{site.tagline}</p>
       <p class="mt-8">
         <a href="/shop/" class="btn-pop">
           Aller à la boutique <span aria-hidden="true">→</span>
@@ -24,15 +24,15 @@ const year = new Date().getFullYear();
 
     <nav aria-label="Pied de page" class="grid gap-12 sm:grid-cols-2 md:col-span-6">
       <div>
-        <p class="mb-6 text-xs font-bold tracking-[0.2em] uppercase opacity-80">Univers</p>
-        <ul class="border-on-brand/25 border-t">
+        <p class="mb-6 text-xs font-bold tracking-[0.2em] uppercase text-ink-muted">Univers</p>
+        <ul class="border-line border-t">
           {main.map((l) => (
-            <li class="border-on-brand/25 border-b">
+            <li class="border-line border-b">
               <a href={l.href} class="group flex items-center justify-between py-3.5 text-sm">
                 <span>{l.label}</span>
                 <span
                   aria-hidden="true"
-                  class="bg-on-brand inline-block h-0.5 w-3 transition-all duration-700 ease-(--ease-soft) group-hover:w-8"
+                  class="bg-brand inline-block h-0.5 w-3 transition-all duration-700 ease-(--ease-soft) group-hover:w-8"
                 />
               </a>
             </li>
@@ -41,17 +41,19 @@ const year = new Date().getFullYear();
       </div>
       {(secondary.length > 0 || socials.length > 0) && (
         <div>
-          <p class="mb-6 text-xs font-bold tracking-[0.2em] uppercase opacity-80">Informations</p>
-          <ul class="border-on-brand/25 border-t">
+          <p class="mb-6 text-xs font-bold tracking-[0.2em] uppercase text-ink-muted">
+            Informations
+          </p>
+          <ul class="border-line border-t">
             {secondary.map((l) => (
-              <li class="border-on-brand/25 border-b">
+              <li class="border-line border-b">
                 <a href={l.href} class="block py-3.5 text-sm">
                   {l.label}
                 </a>
               </li>
             ))}
             {socials.map(([name, url]) => (
-              <li class="border-on-brand/25 border-b">
+              <li class="border-line border-b">
                 <a href={url} rel="noopener" class="block py-3.5 text-sm capitalize">
                   {name}
                 </a>
@@ -64,12 +66,12 @@ const year = new Date().getFullYear();
   </div>
   <!-- Signature : les lettres montent une à une quand le pied de page arrive. -->
   <div aria-hidden="true" class="container-site">
-    <p class="rise-word font-display text-on-brand font-extrabold overflow-clip text-center text-[clamp(3rem,13vw,13rem)] leading-[0.95] tracking-[0.04em] pl-[0.04em] whitespace-nowrap">
+    <p class="rise-word font-display text-line font-extrabold overflow-clip text-center text-[clamp(3rem,13vw,13rem)] leading-[0.95] tracking-[0.04em] pl-[0.04em] whitespace-nowrap">
       <SplitText text={site.name} by="char" decorative />
     </p>
   </div>
   <div class="container-site">
-    <p class="text-on-brand/80 flex justify-between border-t border-on-brand/25 py-6 text-[0.7rem] tracking-[0.16em]">
+    <p class="text-ink-muted flex justify-between border-t border-line py-6 text-[0.7rem] tracking-[0.16em]">
       <span>
         © {year} {site.name}
       </span>

@@ -20,7 +20,7 @@ const { title, highlight, text, primary, secondary, id = 'suite' } = Astro.props
 ---
 
 <section aria-labelledby={id} class="container-site pt-section">
-  <div class="on-dark bg-brand text-on-brand flex flex-col gap-8 rounded-(--radius-card) p-8 md:flex-row md:items-center md:justify-between md:p-12">
+  <div class="bg-washi text-ink flex flex-col gap-8 rounded-(--radius-card) p-8 md:flex-row md:items-center md:justify-between md:p-12">
     <div class="max-w-xl">
       <h2 id={id} class="text-title">
         {title} {highlight && <em>{highlight}</em>}

@@ -25,10 +25,12 @@
   --color-brand: #002fa7; /* bleu Klein, contraste ≈ 10,3:1 sur blanc */
   --color-on-brand: #ffffff; /* texte posé sur le bleu */
 
-  /* Dérivées (aucune nouvelle teinte). */
-  --color-washi: color-mix(in oklab, var(--color-brand) 5%, var(--color-paper));
-  --color-sky: color-mix(in oklab, var(--color-brand) 12%, var(--color-paper));
-  --color-placeholder: color-mix(in oklab, var(--color-brand) 8%, var(--color-paper));
+  /* Dérivées (aucune nouvelle teinte). Surfaces en gris très clair tiré de
+     l'encre ; le bleu reste réservé aux actions (boutons, liens, repères). */
+  --color-washi: color-mix(in oklab, var(--color-ink) 4%, var(--color-paper));
+  --color-sky: color-mix(in oklab, var(--color-brand) 8%, var(--color-paper));
+  --color-placeholder: color-mix(in oklab, var(--color-ink) 6%, var(--color-paper));
+  --color-brand-strong: color-mix(in oklab, var(--color-brand) 82%, var(--color-ink));
   --color-ink-muted: color-mix(in oklab, var(--color-ink) 74%, var(--color-paper));
   --color-line: color-mix(in oklab, var(--color-ink) 12%, var(--color-paper));
   --color-sand: var(--color-brand);
@@ -156,45 +158,33 @@
     background-size: 100% 1px;
   }
 
-  /* Boutons pilule en aplat : ni contour ni ombre.
-     Principal : bleu de marque. Secondaire : teinte claire du bleu. */
+  /* Boutons sobres (inspiration Apple, Fève) : pilule en aplat, texte en
+     casse normale, ni contour ni ombre. Principal : bleu Klein. Secondaire :
+     gris très clair. */
   .btn-line,
   .btn-pop {
-    @apply bg-sky text-ink relative inline-flex cursor-pointer items-center justify-center gap-3 rounded-full px-7 py-3.5 text-[0.78rem] font-bold tracking-[0.08em] uppercase;
+    @apply bg-washi text-ink relative inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.94rem] font-semibold;
     transition:
-      background-color 0.25s var(--ease-soft),
-      color 0.25s var(--ease-soft);
+      background-color 0.2s var(--ease-soft),
+      color 0.2s var(--ease-soft);
   }
   .btn-pop {
-    @apply bg-brand text-on-brand;
-  }
-  .btn-line:hover {
     @apply bg-brand text-on-brand;
   }
   .btn-pop:hover {
-    @apply bg-ink text-paper;
+    @apply bg-brand-strong;
+  }
+  .btn-line:hover {
+    @apply bg-line;
   }
   .btn-line:disabled,
   .btn-pop:disabled {
     @apply bg-placeholder text-ink-muted cursor-not-allowed;
   }
 
-  /* Pastille (prix, étiquettes) : aplat, sans contour. */
+  /* Pastille discrète (prix, étiquettes). */
   .sticker {
-    @apply bg-sky text-ink inline-flex items-center rounded-full px-3 py-1 text-[0.72rem] font-bold tracking-[0.06em] uppercase;
-  }
-
-  /* Fonds bleus : boutons et focus clavier inversés. */
-  .on-dark .btn-pop,
-  .on-dark .btn-line {
-    @apply bg-paper text-ink;
-  }
-  .on-dark .btn-pop:hover,
-  .on-dark .btn-line:hover {
-    @apply bg-ink text-paper;
-  }
-  .on-dark :focus-visible {
-    outline-color: var(--color-on-brand);
+    @apply bg-paper text-ink inline-flex items-center rounded-full px-3 py-1 text-[0.75rem] font-semibold;
   }
 
   /* Visuels : coins arrondis, sans cadre. */
@@ -339,16 +329,6 @@
   }
   to {
     clip-path: inset(0 0 0 0 round var(--radius-card));
-  }
-}
-
-@keyframes marquee {
-  /* Bandeau défilant : le contenu est doublé, on glisse d'une moitié. */
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
   }
 }
 
@@ -532,37 +512,16 @@
   transform-origin: center;
 }
 
-/* Filet d'encre sous les italiques des grands titres (état final, sans animation). */
 .text-display em,
 .text-title em,
 .text-subtitle em,
 .ink-underline {
-  /* Seconde partie des titres en bleu de marque, soulignée d'un trait fin
-     qui se trace. */
-  --mark-h: 0.09em;
-  color: var(--color-brand);
-  background-image: linear-gradient(var(--color-brand), var(--color-brand));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% var(--mark-h);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  /* Seconde partie des titres en gris, sans soulignement (sobriété). */
+  color: var(--color-ink-muted);
 }
-/* Sur un aplat de marque, la seconde partie du titre reste dans la couleur du texte. */
-.on-dark :is(.text-display em, .text-title em, .text-subtitle em, .ink-underline) {
-  color: inherit;
-  background-image: linear-gradient(currentColor, currentColor);
-}
-
 /* Visuels révélés au défilement : même arrondi que leur cadre. */
 .reveal-curtain {
   border-radius: var(--radius-card);
-}
-
-/* Bandeau défilant (pop) : arrêté si l'utilisateur demande moins d'animations. */
-.marquee__track {
-  display: flex;
-  width: max-content;
 }
 
 /* Morceaux de texte découpés (SplitText) : animables individuellement. */
@@ -618,12 +577,6 @@
       fade 1.4s var(--ease-soft) both,
       spin 48s linear infinite;
     animation-delay: var(--delay, 0ms), var(--delay, 0ms);
-  }
-  .marquee__track {
-    animation: marquee var(--marquee-dur, 32s) linear infinite;
-  }
-  .marquee:hover .marquee__track {
-    animation-play-state: paused;
   }
   /* Vague au survol ou au focus clavier. */
   a:hover .wave-char,

@@ -39,7 +39,7 @@ const cta = salesCta(catalog);
               aria-current={isCurrent(l.href) ? 'page' : undefined}
               class:list={[
                 'inline-flex items-center rounded-full px-3 py-1 text-[0.78rem] font-bold tracking-[0.06em] uppercase transition-colors duration-300',
-                isCurrent(l.href) ? 'bg-brand text-on-brand' : 'text-ink-muted hover:text-brand',
+                isCurrent(l.href) ? 'bg-sky text-brand' : 'text-ink-muted hover:text-ink',
               ]}
             >
               <SplitText text={l.label} by="char" pieceClass="wave-char" />
@@ -95,7 +95,7 @@ const cta = salesCta(catalog);
                   <span
                     class:list={[
                       'font-display rounded-full text-2xl font-bold',
-                      isCurrent(l.href) && 'bg-brand text-on-brand -ml-3 px-3',
+                      isCurrent(l.href) && 'bg-sky text-brand -ml-3 px-3',
                     ]}
                   >
                     {l.label}

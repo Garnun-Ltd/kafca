@@ -14,14 +14,14 @@ interface Props {
   href: string;
   eager?: boolean;
   /** Fond de la pastille de prix (couleur pop). */
-  tone?: 'sky' | 'paper' | 'washi';
+  tone?: 'paper' | 'washi';
 }
 
-const { product, href, eager, tone = 'sky' } = Astro.props;
+const { product, href, eager, tone = 'paper' } = Astro.props;
 const price = lowestPrice(product);
 const single = product.variants.length === 1 ? product.variants[0] : undefined;
 const quickAdd = single && single.availableForSale ? single : undefined;
-const toneClass = { sky: 'bg-sky', paper: 'bg-paper', washi: 'bg-washi' }[tone];
+const toneClass = { paper: 'bg-paper', washi: 'bg-washi' }[tone];
 ---
 
 <article class="group relative flex flex-col">

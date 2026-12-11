@@ -11,18 +11,18 @@ import type { PhotoKey } from '@/data/photos';
  */
 /**
  * `photo` : visuel éditorial de la tuile catégorie (registre src/data/photos.ts).
- * `tone` : couleur du bandeau de la tuile (bleu de marque ou sa teinte claire).
+ * `tone` : couleur du bandeau de la tuile (gris très clair, sobre).
  */
 export const launchCollections = [
   {
     handle: 'cafes',
     label: 'Cafés',
     photo: 'ministerio-pacamara-89',
-    tone: 'bg-brand text-on-brand',
+    tone: 'bg-washi',
   },
-  { handle: 'extraction-douce', label: 'Extraction douce', photo: 'v60', tone: 'bg-sky' },
-  { handle: 'equipement', label: 'Équipement', photo: 'carafe', tone: 'bg-brand text-on-brand' },
-  { handle: 'kits', label: 'Kits', photo: 'coffret-experience', tone: 'bg-sky' },
+  { handle: 'extraction-douce', label: 'Extraction douce', photo: 'v60', tone: 'bg-washi' },
+  { handle: 'equipement', label: 'Équipement', photo: 'carafe', tone: 'bg-washi' },
+  { handle: 'kits', label: 'Kits', photo: 'coffret-experience', tone: 'bg-washi' },
 ] as const satisfies readonly { handle: string; label: string; photo: PhotoKey; tone: string }[];
 
 export const shopSettings = {
