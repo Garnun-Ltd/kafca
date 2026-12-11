@@ -398,6 +398,28 @@ Références données par la consultante : Meiso (The Offsite), Yushi Design Stu
 - **Grand titre** : seul le h1 de l'accueil utilise `--text-display` (2,6 → 6,25 rem) ; les autres titres restent petits et gras.
 - Les mentions « KAFCA » plus haut dans ce brief sont historiques.
 
+### Décembre 2026 — DA pop rétro, orientée vente
+
+Demande de la consultante : le site doit vendre (e-commerce en avant), sans italique, avec une vibe pop et rétro.
+
+- **Palette** (`src/styles/global.css`) :
+  - paper `#fff8ec`, washi `#fdebd0`, ink `#161412`, ink-muted `#4d463e`, line `#e8d9bf` ;
+  - couleurs pop : tangerine `#ff6b2c` (orange de la veste merch), sky `#bfe0f7` (bleu du visuel « Drink »), sun `#ffd23f` ;
+  - accent texte `#b8441a` ; cartes arrondies (`--radius-card` 1,25 rem).
+- **Aucun italique** : `em, i { font-style: normal }`. La seconde ligne des titres est soulignée d'un surligneur jaune (sun) qui se trace.
+- **Composants** :
+  - boutons pilule `btn-pop` (orange) et `btn-line`, bordure encre et ombre portée franche ; dans les zones sombres, classe `on-dark` (ombre et focus en jaune) ;
+  - pastilles `sticker` ; visuels encadrés `media-frame` ;
+  - bandeau défilant `Marquee` (CSS, en pause au survol, arrêté en mouvement réduit) ;
+  - tuiles `CategoryTiles` (photo et couleur définies dans `launchCollections`, `src/data/shop.ts`).
+- **Parcours d'achat** :
+  - lien Shop en pastille dans l'en-tête ;
+  - accueil ordonné pour la vente : hero « Acheter », catégories, sélection produits, réassurance, puis Bloc Nomade et Masterclass. Cet ordre remplace la priorité BLOC d'abord pour l'accueil ;
+  - ajout direct au panier depuis les cartes produit à variante unique (`src/scripts/quick-add.ts`) ; prix en pastille sur l'image ;
+  - « Ajouter au panier » en `btn-pop`.
+- **Réassurance factuelle uniquement** : torréfacteurs nommés, paiement Shopify, guides. Pas de promesse de livraison, de délai ni de retour tant que le client ne les a pas fournis.
+- **Pied de page** sombre (ink), signature en orange.
+
 ### Contrôles automatiques
 
 `npm run audit:seo` analyse le site généré (`dist/`) et fait échouer la CI si une page ne respecte pas la section 5 :

@@ -25,7 +25,7 @@ const widths = [400, 640, 960, 1280].filter((w) => w <= src.width);
 if (!widths.includes(src.width) && src.width < 1280) widths.push(src.width);
 ---
 
-<div class:list={['bg-placeholder relative overflow-hidden', ratioClass, className]}>
+<div class:list={['media-frame bg-placeholder relative overflow-hidden', ratioClass, className]}>
   <Picture
     src={src}
     alt={alt ?? defaultAlt}

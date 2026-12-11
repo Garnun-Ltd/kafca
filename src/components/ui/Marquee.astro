@@ -1,0 +1,29 @@
+---
+/**
+ * Bandeau défilant pop (décor). Le texte lisible est donné une fois en
+ * `sr-only` ; la piste animée, doublée pour boucler, est masquée aux
+ * lecteurs d'écran. Arrêtée si l'utilisateur demande moins d'animations.
+ */
+interface Props {
+  items: string[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<div class:list={['marquee border-ink overflow-clip border-y-2 py-3', className ?? 'bg-sun']}>
+  <p class="sr-only">{items.join(', ')}</p>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul class="flex shrink-0 items-center">
+        {[...items, ...items].map((item) => (
+          <li class="flex items-center text-sm font-bold tracking-[0.06em] whitespace-nowrap uppercase md:text-base">
+            <span class="px-6">{item}</span>
+            <span class="text-ink">★</span>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

@@ -13,19 +13,23 @@
 /* Police auto-hébergée : une seule famille, Montserrat, pour les titres
    et le texte courant (deux familles maximum, brief section 5). */
 @import '@fontsource-variable/montserrat/wght.css';
-@import '@fontsource-variable/montserrat/wght-italic.css';
 
 @theme {
   /* --- Couleurs -------------------------------------------------------- */
-  --color-paper: #ffffff; /* fond principal */
-  --color-washi: #f7f5f0; /* papier washi : sections alternées, pied de page */
-  --color-ink: #1c1b19; /* encre sumi, contraste ≈ 17:1 */
-  --color-ink-muted: #5f5b54; /* texte secondaire, contraste ≈ 6,6:1 (AA) */
-  --color-line: #e4e0d8; /* filets */
-  --color-placeholder: #ecebe6; /* blocs gris remplaçant les photos */
-  --color-sand: #c0b4a2; /* décor uniquement (jamais pour du texte) */
-  --color-sage: #9a9c80; /* décor uniquement (vapeur, repères) */
-  --color-accent: #6a5442; /* brun torréfié, italiques, contraste ≈ 7,3:1 */
+  /* Direction « pop rétro », orientée vente : fond crème, encre franche,
+     trois couleurs pop en aplat (fonds, pastilles, boutons). */
+  --color-paper: #fff8ec; /* crème : fond principal */
+  --color-washi: #fdebd0; /* crème pêche : sections alternées, pied de page */
+  --color-ink: #161412; /* encre, contraste ≈ 18:1 */
+  --color-ink-muted: #4d463e; /* texte secondaire, contraste ≈ 8,9:1 (AA) */
+  --color-line: #e8d9bf; /* filets discrets */
+  --color-placeholder: #f1e4cc; /* blocs remplaçant les photos */
+  --color-tangerine: #ff6b2c; /* pop : boutons d'achat, pastilles (texte encre) */
+  --color-sky: #bfe0f7; /* pop : aplats (visuel « Drink ») */
+  --color-sun: #ffd23f; /* pop : surligneur, bandeau défilant */
+  --color-sand: #ff6b2c; /* décor (signature du pied de page) */
+  --color-sage: #bfe0f7; /* décor (vapeur, repères) */
+  --color-accent: #b8441a; /* orange brûlé pour du texte, contraste ≈ 5,4:1 */
   --color-focus: #1d4ed8; /* anneau de focus clavier */
   --color-error: #9b1c1c; /* erreurs de formulaire, contraste ≈ 7,9:1 */
 
@@ -60,7 +64,7 @@
   /* --- Espacements, rayons, largeurs ----------------------------------- */
   --spacing-gutter: clamp(1.25rem, 0.5rem + 3.2vw, 3.75rem);
   --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
-  --radius-card: 0;
+  --radius-card: 1.25rem;
   --container-site: 88rem;
   --container-prose: 38rem;
 
@@ -90,15 +94,10 @@
     font-weight: 700;
   }
 
-  em {
-    @apply text-accent;
-    font-weight: 330;
-  }
-
-  h1 em,
-  h2 em,
-  h3 em {
-    font-weight: 600;
+  /* Pas d'italique : la mise en valeur passe par le surligneur. */
+  em,
+  i {
+    font-style: normal;
   }
 
   p {
@@ -154,24 +153,53 @@
     background-size: 100% 1px;
   }
 
-  /* Bouton au filet fin, rempli à l'encre au survol. */
-  .btn-line {
-    @apply border-ink text-ink relative inline-flex items-center gap-3 overflow-hidden border px-7 py-3.5 text-[0.7rem] font-medium tracking-[0.24em] uppercase;
-    transition: color 0.6s var(--ease-soft);
-    isolation: isolate;
+  /* Boutons pilule rétro : bordure encre et ombre portée franche.
+     Au survol, le bouton « s'enfonce » vers son ombre. */
+  .btn-line,
+  .btn-pop {
+    @apply border-ink text-ink bg-paper relative inline-flex cursor-pointer items-center justify-center gap-3 rounded-full border-2 px-7 py-3.5 text-[0.78rem] font-bold tracking-[0.08em] uppercase;
+    box-shadow: 4px 4px 0 var(--btn-shadow, var(--color-ink));
+    transition:
+      transform 0.18s var(--ease-soft),
+      box-shadow 0.18s var(--ease-soft),
+      background-color 0.3s;
   }
-  .btn-line::before {
-    content: '';
-    @apply bg-ink absolute inset-0 -z-10;
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.6s var(--ease-soft);
+  .btn-pop {
+    @apply bg-tangerine;
   }
-  .btn-line:hover {
-    @apply text-paper;
+  .btn-line:hover,
+  .btn-pop:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--btn-shadow, var(--color-ink));
   }
-  .btn-line:hover::before {
-    transform: scaleY(1);
+  .btn-line:active,
+  .btn-pop:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--btn-shadow, var(--color-ink));
+  }
+  .btn-line:disabled,
+  .btn-pop:disabled {
+    @apply bg-placeholder text-ink-muted cursor-not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Pastille « sticker » rétro (prix, étiquettes). */
+  .sticker {
+    @apply border-ink inline-flex items-center rounded-full border-2 px-3 py-1 text-[0.72rem] font-bold tracking-[0.06em] uppercase;
+  }
+
+  /* Cadre des visuels : coins arrondis et bordure encre. */
+  /* Fonds sombres : ombre des boutons et focus clavier en jaune. */
+  .on-dark {
+    --btn-shadow: var(--color-sun);
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sun);
+  }
+
+  .media-frame {
+    @apply border-ink rounded-(--radius-card) border-2;
   }
 }
 
@@ -305,12 +333,22 @@
 }
 
 @keyframes curtain {
-  /* Rideau qui se lève sur l'image (inspiration Meiso). */
+  /* Rideau qui se lève sur l'image, coins arrondis conservés. */
   from {
-    clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% 0 0 0 round var(--radius-card));
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0 round var(--radius-card));
+  }
+}
+
+@keyframes marquee {
+  /* Bandeau défilant : le contenu est doublé, on glisse d'une moitié. */
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -395,12 +433,12 @@
 }
 
 @keyframes ink-draw {
-  /* Filet d'encre qui se trace sous les italiques. */
+  /* Coup de surligneur sous le mot mis en valeur. */
   from {
-    background-size: 0% 1px;
+    background-size: 0% var(--mark-h);
   }
   to {
-    background-size: 100% 1px;
+    background-size: 100% var(--mark-h);
   }
 }
 
@@ -497,13 +535,27 @@
 /* Filet d'encre sous les italiques des grands titres (état final, sans animation). */
 .text-display em,
 .text-title em,
+.text-subtitle em,
 .ink-underline {
-  background-image: linear-gradient(var(--color-sand), var(--color-sand));
+  /* Surligneur jaune pop sous la seconde ligne des titres. */
+  --mark-h: 0.38em;
+  background-image: linear-gradient(var(--color-sun), var(--color-sun));
   background-repeat: no-repeat;
-  background-position: 0 94%;
-  background-size: 100% 1px;
+  background-position: 0 88%;
+  background-size: 100% var(--mark-h);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* Visuels révélés au défilement : même arrondi que leur cadre. */
+.reveal-curtain {
+  border-radius: var(--radius-card);
+}
+
+/* Bandeau défilant (pop) : arrêté si l'utilisateur demande moins d'animations. */
+.marquee__track {
+  display: flex;
+  width: max-content;
 }
 
 /* Morceaux de texte découpés (SplitText) : animables individuellement. */
@@ -559,6 +611,12 @@
       fade 1.4s var(--ease-soft) both,
       spin 48s linear infinite;
     animation-delay: var(--delay, 0ms), var(--delay, 0ms);
+  }
+  .marquee__track {
+    animation: marquee var(--marquee-dur, 32s) linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
   }
   /* Vague au survol ou au focus clavier. */
   a:hover .wave-char,

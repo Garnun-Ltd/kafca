@@ -1,42 +1,69 @@
 ---
 /**
- * Accueil : proposition de valeur, trois portes vers les activités,
- * atelier mis en avant (prochaine date, sinon premier atelier) et quelques
- * produits si la boutique est ouverte. Pas de carrousel.
+ * Accueil orienté vente (direction « pop rétro ») :
+ * hero avec appel à l'achat, bandeau défilant, achat par catégorie,
+ * sélection de produits avec ajout direct au panier, garanties factuelles,
+ * puis Bloc Nomade et Masterclass. Pas de carrousel.
  *
- * Textes de travail tirés du cahier des charges, à valider par le client.
+ * Aucun argument commercial inventé (livraison, délais, prix) : seuls des
+ * faits vérifiables sont affichés.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ActivityCard from '@/components/ui/ActivityCard.astro';
-import Steam from '@/components/ui/Steam.astro';
+import Marquee from '@/components/ui/Marquee.astro';
 import SplitText from '@/components/ui/SplitText.astro';
-import { site } from '@/config/site';
 import Photo from '@/components/ui/Photo.astro';
-import Placeholder from '@/components/ui/Placeholder.astro';
 import ProductCard from '@/components/shop/ProductCard.astro';
+import BlocMark from '@/components/bloc/BlocMark.astro';
+import { site } from '@/config/site';
+import { launchCollections } from '@/data/shop';
+import CategoryTiles from '@/components/shop/CategoryTiles.astro';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
 import { atelierHref, formatDay, getAteliers, upcomingSessions } from '@/lib/masterclass';
-import { collectionProducts, getCatalog, productHref } from '@/lib/shop';
+import {
+  collectionHref,
+  collectionProducts,
+  getCatalog,
+  productHref,
+  shopIsOpen,
+} from '@/lib/shop';
 import type { Product } from '@/lib/shopify/types';
 
 const base = Astro.site ?? new URL(Astro.url.origin);
-
-// Atelier mis en avant : la prochaine session datée, sinon le premier atelier.
-const ateliers = (await getAteliers()).filter((a) => !a.data.draft);
-const dated = ateliers
-  .map((a) => ({ atelier: a, next: upcomingSessions(a)[0] }))
-  .filter((x) => x.next)
-  .sort((x, y) => Date.parse(x.next!.start) - Date.parse(y.next!.start));
-const featured = dated[0] ?? (ateliers[0] ? { atelier: ateliers[0], next: undefined } : null);
-
-// Quelques produits : le premier de chaque collection de lancement.
 const catalog = await getCatalog();
+const open = shopIsOpen(catalog);
+
+// Achat par catégorie : lien vers la collection si elle a des produits,
+// sinon vers l'entrée de la boutique.
+const categories = launchCollections.map((l) => {
+  const c = catalog.collections.find((x) => x.handle === l.handle);
+  const live = c && collectionProducts(catalog, c).length > 0;
+  return {
+    label: l.label,
+    href: live ? collectionHref(c) : '/shop/',
+    photo: l.photo,
+    tone: l.tone,
+  };
+});
+
+// Sélection : jusqu'à quatre produits, en parcourant les collections.
 const picks: Product[] = [];
 for (const c of catalog.collections) {
-  const p = collectionProducts(catalog, c).find((x) => !picks.includes(x));
-  if (p) picks.push(p);
-  if (picks.length === 3) break;
+  for (const p of collectionProducts(catalog, c)) {
+    if (!picks.includes(p)) picks.push(p);
+    if (picks.length === 4) break;
+  }
+  if (picks.length === 4) break;
 }
+const cardTones = ['sun', 'sky', 'tangerine', 'sun'] as const;
+
+// Prochain atelier daté (mis en avant seulement s'il existe une vraie date).
+const ateliers = (await getAteliers()).filter((a) => !a.data.draft);
+const nextAtelier = ateliers
+  .map((a) => ({ atelier: a, next: upcomingSessions(a)[0] }))
+  .filter((x) => x.next)
+  .sort((x, y) => Date.parse(x.next!.start) - Date.parse(y.next!.start))[0];
+const bloc = site.activities.find((a) => a.id === 'bloc');
+const masterclass = site.activities.find((a) => a.id === 'masterclass');
 ---
 
 <BaseLayout
@@ -45,165 +72,204 @@ for (const c of catalog.collections) {
   description={site.description}
   schema={[organizationSchema(base), websiteSchema(base)]}
 >
-  <!-- Hero ---------------------------------------------------------------->
-  <section class="relative isolate">
-    <Steam />
-    <div class="container-site relative grid min-h-[min(88svh,56rem)] grid-cols-12 content-center gap-y-12 py-16 md:py-24 lg:items-center lg:gap-x-10">
-      <div class="col-span-12 lg:col-span-7">
-        <p class="eyebrow anim-fade">{site.tagline}</p>
-        <h1 class="text-display mt-8">
-          <SplitText text="Le café de spécialité." pieceClass="anim-word" />
-        </h1>
-        <p class="text-lead text-ink-muted anim-fade mt-10" style={{ '--delay': '700ms' }}>
-          Cafés, coffee shop mobile et ateliers.
-        </p>
-      </div>
-
-      <!-- Visuel du hero : la photo prend le pas sur le texte. -->
-      <div class="anim-fade col-span-12 lg:col-span-5" style={{ '--delay': '300ms' }}>
-        <Photo
-          photo="carafe"
-          ratioClass="aspect-[4/5]"
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          eager
-        />
-      </div>
+  <!-- Hero : promesse courte et appel à l'achat ---------------------------->
+  <section class="container-site grid items-center gap-10 py-10 md:py-16 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-7">
+      <p class="sticker bg-sky anim-fade">{site.tagline}</p>
+      <h1 class="text-display mt-8">
+        <SplitText text="Le café de spécialité." pieceClass="anim-word" />
+      </h1>
+      <p class="text-lead text-ink-muted anim-fade mt-6 max-w-md" style={{ '--delay': '500ms' }}>
+        Cafés en grains, matériel et kits pour le préparer chez vous.
+      </p>
+      <p class="anim-fade mt-10 flex flex-wrap gap-4" style={{ '--delay': '700ms' }}>
+        <a href="/shop/" class="btn-pop">
+          {open ? 'Acheter' : 'Découvrir la boutique'} <span aria-hidden="true">→</span>
+        </a>
+        <a href="/masterclass/" class="btn-line">
+          Les ateliers
+        </a>
+      </p>
+    </div>
+    <div class="anim-fade relative lg:col-span-5" style={{ '--delay': '200ms' }}>
+      <Photo
+        photo="carafe"
+        ratioClass="aspect-[4/5]"
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        eager
+      />
+      <p
+        aria-hidden="true"
+        class="bg-sun border-ink absolute -bottom-5 -left-4 flex size-28 rotate-[-12deg] items-center justify-center rounded-full border-2 text-center text-[0.72rem] leading-tight font-extrabold tracking-[0.04em] uppercase md:size-32"
+      >
+        Cafés
+        <br />
+        Matériel
+        <br />
+        Kits
+      </p>
     </div>
   </section>
 
-  <!-- Piliers : cellules séparées par des filets verticaux ---------------->
-  <section aria-label="Notre approche" class="border-line border-y">
-    <ul class="container-site grid grid-cols-1 sm:grid-cols-3">
-      {site.pillars.map((p, i) => (
-        <li
-          class:list={[
-            'relative py-10 text-center sm:py-14',
-            i > 0 && 'border-line border-t sm:border-t-0',
-          ]}
-        >
-          {i > 0 && (
-            <span
-              aria-hidden="true"
-              class="reveal-rule-y bg-line absolute top-0 left-0 hidden h-full w-px sm:block"
-            />
-          )}
-          <p class="font-display reveal text-[1.5rem] leading-none md:text-[1.8rem]">{p.title}</p>
-          <p class="eyebrow reveal mt-4">{p.caption}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+  <Marquee
+    items={[
+      'Cafés de spécialité',
+      'Extraction douce',
+      'Équipement',
+      'Kits',
+      'Ateliers',
+      'Bloc Nomade',
+    ]}
+  />
 
-  <!-- Manifeste : la phrase s'encre mot à mot au défilement ----------------->
-  <section aria-label="Manifeste" class="container-site pt-section">
-    <p class="ink-words font-display text-title max-w-5xl leading-[1.18] md:text-[2.4rem]">
-      <SplitText text="Le grain, le geste, le moment partagé." />
-    </p>
-  </section>
-
-  <!-- Les trois univers ---------------------------------------------------->
-  <section aria-labelledby="univers" class="container-site pt-section">
-    <div class="grid grid-cols-12 gap-y-8">
-      <div class="col-span-12 md:col-span-6">
-        <p class="eyebrow reveal">Nos univers</p>
-        <h2 id="univers" class="text-title reveal mt-6">
-          Trois univers,
-          <br />
-          <em>une même exigence.</em>
-        </h2>
-      </div>
+  <!-- Acheter par catégorie ------------------------------------------------>
+  <section aria-labelledby="categories" class="container-site pt-section">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="categories" class="text-title reveal">
+        Acheter par <em>catégorie</em>
+      </h2>
+      <a href="/shop/" class="btn-line reveal">
+        Toute la boutique
+      </a>
     </div>
-
-    <div class="mt-16 grid gap-20 md:mt-24 md:grid-cols-3 md:gap-8 lg:gap-14">
-      {site.activities.map((a, i) => (
-        <div class:list={[i === 1 && 'md:mt-24', i === 2 && 'md:mt-12']}>
-          <ActivityCard activity={a} index={i} />
-        </div>
-      ))}
-    </div>
+    <CategoryTiles items={categories} />
   </section>
 
-  <!-- Phrase décorative qui dérive avec le défilement ---------------------->
-  <div aria-hidden="true" class="pt-section overflow-clip">
-    <p class="drift font-display text-line text-[clamp(4rem,12vw,11rem)] leading-none whitespace-nowrap italic">
-      du grain au geste · du grain au geste · du grain au geste
-    </p>
-  </div>
-
-  <!-- Atelier mis en avant -------------------------------------------------->
-  {featured && (
-    <section aria-labelledby="atelier" class="container-site pt-section">
-      <div class="grid gap-12 md:grid-cols-12 md:items-center">
-        <div class="reveal-curtain overflow-hidden md:col-span-6">
-          {featured.atelier.data.photo ? (
-            <Photo
-              photo={featured.atelier.data.photo}
-              ratioClass="aspect-[4/3]"
-              sizes="(min-width: 768px) 50vw, 100vw"
-            />
-          ) : (
-            <Placeholder ratioClass="aspect-[4/3]" />
-          )}
-        </div>
-        <div class="md:col-span-5 md:col-start-8">
-          <p class="eyebrow reveal">{featured.next ? 'Prochain atelier' : 'Masterclass'}</p>
-          <h2 id="atelier" class="text-title reveal mt-6">
-            {featured.atelier.data.title}
-            {featured.atelier.data.titleItalic && (
-              <>
-                <br />
-                <em>{featured.atelier.data.titleItalic}</em>
-              </>
-            )}
-          </h2>
-          <p class="text-ink-muted reveal mt-8 leading-relaxed">{featured.atelier.data.summary}</p>
-          <p class="reveal mt-6 text-sm">
-            {featured.next ? (
-              <time datetime={featured.next.start}>{formatDay(featured.next.start)}</time>
-            ) : (
-              'Dates à venir'
-            )}
-          </p>
-          <p class="reveal mt-10 flex flex-wrap items-center gap-8">
-            <a href={atelierHref(featured.atelier)} class="btn-line">
-              Voir l’atelier <span aria-hidden="true">→</span>
-            </a>
-            <a href="/masterclass/" class="link-underline text-sm">
-              Tous les ateliers
-            </a>
-          </p>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Quelques produits ------------------------------------------------------>
+  <!-- Sélection de produits : ajout direct au panier ------------------------>
   {picks.length > 0 && (
     <section aria-labelledby="selection" class="container-site pt-section">
-      <div class="grid grid-cols-12 gap-y-8">
-        <div class="col-span-12 md:col-span-6">
-          <p class="eyebrow reveal">
-            {catalog.source === 'fixtures' ? 'Produits d’exemple fictifs' : 'Shop'}
-          </p>
-          <h2 id="selection" class="text-title reveal mt-6">
-            La sélection,
-            <br />
-            <em>à préparer chez vous.</em>
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          {catalog.source === 'fixtures' && (
+            <p class="sticker bg-paper reveal mb-4">Produits d’exemple fictifs</p>
+          )}
+          <h2 id="selection" class="text-title reveal">
+            La <em>sélection</em>
           </h2>
         </div>
-        <p class="reveal col-span-12 self-end md:col-span-5 md:col-start-8 md:text-right">
-          <a href="/shop/" class="link-underline text-sm">
-            Toute la boutique
-          </a>
-        </p>
+        <a href="/shop/" class="btn-line reveal">
+          Voir tout
+        </a>
       </div>
-      <ul class="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-        {picks.map((p) => (
+      <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">
+        {picks.map((p, i) => (
           <li>
-            <ProductCard product={p} href={productHref(catalog, p.handle)!} />
+            <ProductCard
+              product={p}
+              href={productHref(catalog, p.handle)!}
+              tone={cardTones[i % cardTones.length]}
+            />
           </li>
         ))}
       </ul>
     </section>
   )}
+
+  <!-- Repères factuels (aucune promesse non confirmée) ---------------------->
+  <section aria-label="Pourquoi nous choisir" class="container-site pt-section">
+    <ul class="border-ink bg-washi grid gap-0 overflow-hidden rounded-(--radius-card) border-2 md:grid-cols-3">
+      <li class="border-ink border-b-2 p-6 md:border-r-2 md:border-b-0 md:p-8">
+        <p aria-hidden="true" class="text-accent text-2xl font-extrabold">
+          ★
+        </p>
+        <h3 class="mt-3 text-lg">Torréfacteurs choisis</h3>
+        <p class="text-ink-muted mt-2 text-sm">Fèves Coffee, Ministerio del Café.</p>
+      </li>
+      <li class="border-ink border-b-2 p-6 md:border-r-2 md:border-b-0 md:p-8">
+        <p aria-hidden="true" class="text-accent text-2xl font-extrabold">
+          ●
+        </p>
+        <h3 class="mt-3 text-lg">Paiement sécurisé</h3>
+        <p class="text-ink-muted mt-2 text-sm">Commande réglée sur le paiement Shopify.</p>
+      </li>
+      <li class="p-6 md:p-8">
+        <p aria-hidden="true" class="text-accent text-2xl font-extrabold">
+          ■
+        </p>
+        <h3 class="mt-3 text-lg">Bien préparer</h3>
+        <p class="text-ink-muted mt-2 text-sm">
+          <a href="/guides/" class="underline decoration-2 underline-offset-4">
+            Nos guides
+          </a>{' '}
+          et nos ateliers.
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Plus que du café : Bloc Nomade et Masterclass ------------------------->
+  <section aria-labelledby="univers" class="container-site pt-section">
+    <h2 id="univers" class="text-title reveal">
+      Plus que <em>du café</em>
+    </h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {bloc && (
+        <a
+          href={bloc.href}
+          class="group bg-sky border-ink theme-bloc grid overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
+          style={{ boxShadow: '6px 6px 0 var(--color-ink)' }}
+        >
+          {bloc.photo && (
+            <Photo
+              photo={bloc.photo}
+              ratioClass="aspect-square sm:aspect-auto sm:h-full"
+              sizes="(min-width: 768px) 25vw, 100vw"
+              class="rounded-none border-0 border-b-2 sm:border-r-2 sm:border-b-0"
+            />
+          )}
+          <span class="flex flex-col justify-between gap-8 p-6 md:p-8">
+            <span>
+              <span class="sticker bg-paper">{bloc.tagline}</span>
+              <span class="mt-5 flex items-center gap-3 text-2xl font-extrabold">
+                <BlocMark class="h-[0.8em] w-auto" />
+                {bloc.name}
+              </span>
+            </span>
+            <span class="btn-pop self-start">Demander un devis</span>
+          </span>
+        </a>
+      )}
+      {masterclass && (
+        <a
+          href={masterclass.href}
+          class="group bg-sun border-ink grid overflow-hidden rounded-(--radius-card) border-2 transition-transform duration-200 hover:-translate-y-1 sm:grid-cols-2"
+          style={{ boxShadow: '6px 6px 0 var(--color-ink)' }}
+        >
+          {masterclass.photo && (
+            <Photo
+              photo={masterclass.photo}
+              ratioClass="aspect-square sm:aspect-auto sm:h-full"
+              sizes="(min-width: 768px) 25vw, 100vw"
+              class="rounded-none border-0 border-b-2 sm:border-r-2 sm:border-b-0"
+            />
+          )}
+          <span class="flex flex-col justify-between gap-8 p-6 md:p-8">
+            <span>
+              <span class="sticker bg-paper">{masterclass.tagline}</span>
+              <span class="mt-5 block text-2xl font-extrabold">{masterclass.name}</span>
+              {nextAtelier && (
+                <span class="mt-3 block text-sm font-semibold">
+                  Prochain atelier :{' '}
+                  <time datetime={nextAtelier.next!.start}>
+                    {formatDay(nextAtelier.next!.start)}
+                  </time>
+                </span>
+              )}
+            </span>
+            <span class="btn-line self-start">Voir les ateliers</span>
+          </span>
+        </a>
+      )}
+    </div>
+    {nextAtelier && (
+      <p class="mt-6 text-sm">
+        <a
+          href={atelierHref(nextAtelier.atelier)}
+          class="underline decoration-2 underline-offset-4"
+        >
+          Réserver le prochain atelier
+        </a>
+      </p>
+    )}
+  </section>
 </BaseLayout>

@@ -1,7 +1,8 @@
 ---
 /**
  * En-tête KAFFKA, commun à tout le site (BLOC NOMADE compris).
- * Le lien de la page courante est encadré de crochets fins.
+ * Orienté vente : « Shop » en pastille orange, panier en bouton pilule.
+ * La page courante est soulignée d'un trait épais jaune.
  * Menu mobile en <details> : fonctionne sans JavaScript.
  */
 import { readyLinks, site } from '@/config/site';
@@ -19,23 +20,25 @@ const withCart = shopIsOpen(await getCatalog());
   <div class="container-site flex h-16 items-center justify-between md:h-24">
     <a
       href="/"
-      class="anim-tracking font-display text-[1.25rem] tracking-[0.32em] md:text-[1.4rem]"
+      class="font-display text-[1.35rem] font-extrabold tracking-[0.04em] md:text-[1.6rem]"
     >
       {site.name}
     </a>
 
     <nav aria-label="Navigation principale" class="hidden md:ml-auto md:block">
-      <ul class="flex items-center gap-10">
+      <ul class="flex items-center gap-7">
         {links.map((l) => (
           <li>
             <a
               href={l.href}
               aria-current={isCurrent(l.href) ? 'page' : undefined}
               class:list={[
-                'py-1 text-[0.7rem] font-medium tracking-[0.24em] uppercase transition-colors duration-500',
-                isCurrent(l.href)
-                  ? 'bracket text-ink'
-                  : 'link-underline text-ink-muted hover:text-ink',
+                'text-[0.78rem] font-bold tracking-[0.06em] uppercase transition-colors duration-300',
+                l.href === '/shop/'
+                  ? 'sticker bg-tangerine hover:bg-sun'
+                  : isCurrent(l.href)
+                    ? 'decoration-sun underline decoration-4 underline-offset-8'
+                    : 'text-ink-muted hover:text-ink',
               ]}
             >
               <SplitText text={l.label} by="char" pieceClass="wave-char" />
@@ -54,18 +57,18 @@ const withCart = shopIsOpen(await getCatalog());
           aria-haspopup="dialog"
           aria-controls="panier"
           aria-label="Panier"
-          class="flex cursor-pointer items-center gap-2 py-2 text-[0.7rem] font-medium tracking-[0.24em] uppercase"
+          class="btn-line gap-2 px-4 py-2 text-[0.72rem]"
         >
           Panier
           <span
             data-cart-count
             hidden
-            class="bg-ink text-paper inline-flex min-w-5 items-center justify-center rounded-full px-1.5 text-[0.65rem] tracking-normal"
+            class="bg-tangerine border-ink inline-flex min-w-6 items-center justify-center rounded-full border-2 px-1.5 text-[0.7rem] tracking-normal"
           />
         </button>
       )}
       <details class="group/menu md:hidden">
-        <summary class="flex cursor-pointer list-none items-center gap-3 py-2 text-[0.7rem] font-medium tracking-[0.24em] uppercase [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-center gap-3 py-2 text-[0.72rem] font-bold tracking-[0.06em] uppercase [&::-webkit-details-marker]:hidden">
           <span class="group-open/menu:hidden">Menu</span>
           <span class="hidden group-open/menu:inline">Fermer</span>
           <span aria-hidden="true" class="relative block h-2.5 w-6">
@@ -85,7 +88,14 @@ const withCart = shopIsOpen(await getCatalog());
                   aria-current={isCurrent(l.href) ? 'page' : undefined}
                   class="flex items-baseline justify-between py-5"
                 >
-                  <span class="font-display text-3xl">{l.label}</span>
+                  <span
+                    class:list={[
+                      'font-display text-2xl font-bold',
+                      l.href === '/shop/' && 'bg-sun px-2',
+                    ]}
+                  >
+                    {l.label}
+                  </span>
                   <span class="text-ink-muted text-xs tracking-[0.2em]" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -97,5 +107,5 @@ const withCart = shopIsOpen(await getCatalog());
       </details>
     </div>
   </div>
-  <div class="border-line border-b"></div>
+  <div class="border-ink border-b-2"></div>
 </header>

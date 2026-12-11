@@ -112,7 +112,7 @@ Liste générée le 11 décembre 2026 par `npm run todo:client`. Ne pas modifier
 
 ### `src/data/shop.ts`
 
-- [ ] L6 — `(/shop/<handle>/).` : créer ces collections dans Shopify avec
+- [ ] L8 — `(/shop/<handle>/).` : créer ces collections dans Shopify avec
 
 ### `src/lib/seo/index.ts`
 
@@ -124,4 +124,4 @@ Liste générée le 11 décembre 2026 par `npm run todo:client`. Ne pas modifier
 
 ### `src/styles/global.css`
 
-- [ ] L33 — valeurs à remplacer par l'identité BLOC NOMADE.
+- [ ] L37 — valeurs à remplacer par l'identité BLOC NOMADE.
